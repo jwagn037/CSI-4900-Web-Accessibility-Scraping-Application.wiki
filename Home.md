@@ -75,7 +75,7 @@ Finally, consider how to package the project so that it is accessible to other d
 
 # System architecture
 ## Overview
-At the start of the project, Django was selected as the full stack framework for this project and Beautiful Soup was selected to parse HTML documents scraped from the internet. Each framework/library has support for features we would like to explore, including robust support for HTML parsing, built-in UI support through templating, built-in database support, and extensible support for "nice to have" features such as web caching.
+At the start of the project, Flask was selected as the full stack framework for this project and Beautiful Soup was selected to parse HTML documents scraped from the internet.
 
 ## Discussion
 Per the stages discussed above, the first step in this project is choosing which frameworks and libraries to use. Technologies for the core application are concerned with:
@@ -102,10 +102,10 @@ Given that only a single web page is to be parsed per user request, and because 
 ## Backend frameworks
 Two backend frameworks were considered for this project, Flask and Django. In one exploration of the two frameworks [11], Django is described as an "all-inclusive" framework with more features available "out of the box" as compared to Flask, which is a flexible microframework requiring more customization to support advanced features. Python's official documentation [12] echoes this sentiment, listing Django as a full-stack framework and Flask as a non full-stack framework.
 
-We selected Django for this project because it has built-in support for templating (i.e. we could get started without choosing another framework for the frontend), built-in support for a variety of relational databases, and extensible support for some web caching [13] (one of the "stretch goal" features discussed previously.)
+We selected Flask for this project because of its flexibility
 
 ## Frontend frameworks
-Because Django was chosen in the previous step, the decision whether to use another frontend framework is delayed until there is a clear need to use one.
+TBD.
 
 # Citations
 [1] https://www.canada.ca/en/employment-social-development/programs/disability/arc/words-images.html (Accessed 12 January 2024)
@@ -131,8 +131,6 @@ Because Django was chosen in the previous step, the decision whether to use anot
 [11] https://blog.jetbrains.com/pycharm/2023/11/django-vs-flask-which-is-the-best-python-web-framework/ (Accessed 14 January 2024)
 
 [12] https://wiki.python.org/moin/WebFrameworks (Accessed 14 January 2024)
-
-[13] https://docs.djangoproject.com/en/5.0/topics/cache/ (Accessed 12 January 2024)
 
 Graphics were made with Canva per their Free Media License Agreement and draw.io per their usage terms:
 
