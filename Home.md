@@ -74,12 +74,28 @@ Consider the bottlenecks we identified before beginning the project. This is whe
 Finally, consider how to package the project so that it is accessible to other developers. Instructions should be clear and easy for a competent developer to download and use the WASA system. The exact implementation of this will depend on time constraints and the technologies used to design WASA (subject to change throughout development).
 
 # System architecture
-Per the stages discussed above, the first step in this project is choosing which frameworks and libraries to use for the project. Technologies for the core application are concerned with:
-1. The "frontend" of the web application.
-2. The "backend" of the web application.
-3. Scraping and HTML parsing libraries.
+Per the stages discussed above, the first step in this project is choosing which frameworks and libraries to use. Technologies for the core application are concerned with:
 
-Later stages in development dealing with serving multiple users, caching previous results, etc. also need to be considered, but are mostly beyond the scope of our current exploration. Some technologies which may be useful in these areas later are Celery or Huey (task queuing tools), Redis (an in-memory data store commonly used for caching), or some other database in addition to our backend framework.
+1. Libraries for scraping and parsing HTML.
+2. The "backend" of the web application (what we use to process user requests).
+3. The "frontend" of the web application (what the user sees). 
+
+Ideally, we should choose extensible frameworks and libraries capable of accommodating some advanced content delivery technologies. In our case, the specific we may be interested in adding support to the application for task queuing (e.g. using Celery or Huey) and response caching.
+
+## Libraries for scraping and parsing HTML
+The terms "web scraping" and "HTML parsing" are closely related (but often used interchangeably in literature). Whereas scraping describes "the process of extracting data from a specific web page," [6] HTML parsing is any process by which an HTML document is read and converted into another representation (*usually* as a part of the Document Object Model) [7]. In the context of this project, web scraping is how we extract HTML from a webpage, whereas HTML parsing is how we navigate the HTML document after it has been scraped.
+
+Python dominates the world of web scraping. Some libraries considered for this project were Beautiful Soup, Scrapy, and Selenium, three open source Python web scraping libraries.
+
+**Beautiful Soup:** "a Python library for pulling data out of HTML and XML files," [8] from a single webpage at a time.
+
+**Scrapy:** "a fast high-level web crawling and web scraping framework, used to crawl websites and extract structured data from their pages," [9] intended for medium to large scale web scraping projects.
+
+**Selenium:** "is for automating web applications for testing purposes," [10] but is a popular "last choice" scraping library for webpages that are difficult to scrape without some form of automation.
+
+Given that only a single web page is to be parsed per user request, and because the core problem in this project is extracting relevant text from HTML webpages, Beautiful Soup was chosen as a starting point for this project. Selenium is also noted here because it may be useful for building automatic testing tools for this project later (but it requires too much customization to use on arbitrary webpages).
+
+
 
 # Citations
 [1] https://www.canada.ca/en/employment-social-development/programs/disability/arc/words-images.html (Accessed 12 January 2024)
@@ -91,3 +107,13 @@ Later stages in development dealing with serving multiple users, caching previou
 [4] https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32620 (Accessed 12 January 2024)
 
 [5] https://www.w3.org/TR/WCAG22/ (Accessed 11 January 2024)
+
+[6] https://www.techopedia.com/definition/5212/web-scraping
+
+[7] https://scientyficworld.org/what-does-html-parsing-mean/
+
+[8] https://www.crummy.com/software/BeautifulSoup/bs4/doc/ (Accessed 14 January 2024)
+
+[9] https://docs.scrapy.org/en/latest/
+
+[10] https://www.selenium.dev/
