@@ -1,6 +1,8 @@
 # General notes
 This project uses:
 * Python 3.12.1
+* Flask 3.0.0
+* Beautiful Soup 4.12.2 (requires Python version 3.6 or greater)
 
 # Backend installation (steps on my machine)
 Flask should be run within a virtual environment. To create a virtual environment in Visual Studio Code, we run the commands:
@@ -15,5 +17,14 @@ On Windows devices, we can activate the environment with the command:
 
 (This command is different on macOS.)
 
-Now that we have a virtual environment for our project, we want to install Flask with the command:
-> pip install flask
+Now that we have a virtual environment for our project, we want to install Flask, the Python requests library, and Beautiful Soup 4 within that environment with the commands:
+> pip install Flask
+> pip install requests
+> pip install beautifulsoup4
+
+To run our app, we configure app.py in the same folder, save it, and run Flask with the command:
+> flask run
+
+Sample app.py that rips a webpage's HTML and prints it to a web browser. By default, this is on port 5000.
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/53a7a0b3-91f9-4ba0-b9ec-6fb20dbbd167)
+
