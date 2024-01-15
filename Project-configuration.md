@@ -25,6 +25,9 @@ Now that we have a virtual environment for our project, we want to install Flask
 To run our app, we configure app.py in the same folder, save it, and run Flask with the command:
 > flask run
 
+During development we might optionally start Flask using the following command so that Flask tries to reload when it detects changes to its code:
+> flask run --reload
+
 Sample app.py that rips a webpage's HTML and prints it to a web browser. By default, this is on port 5000.
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/53a7a0b3-91f9-4ba0-b9ec-6fb20dbbd167)
 
