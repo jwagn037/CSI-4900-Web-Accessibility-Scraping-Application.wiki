@@ -6,7 +6,20 @@ This project uses:
 
 If you are using Visual Studio Code like I am, sometimes you will need to manually set the Python interpreter path. To do this follow these steps: open VS Code -> press CTRL + shift + p -> search "Python Interpreter" -> set path to: .\backend\env\Scripts\python.exe
 
-# Backend installation (steps on my machine)
+# Backend virtual environment (using requirements.txt **recommended**)
+**In the backend folder,** install virtualenv with the command:
+> pip install virtualenv
+
+Create your new environment with the command:
+> virtualenv venv
+
+Set up the virtual environment:
+> env\Scripts\activate.bat
+
+Install dependencies:
+> pip install -r requirements.txt
+
+# Backend virtual environment (Manual steps)
 Flask should be run within a virtual environment. To create a virtual environment in Visual Studio Code, we run the commands:
 > pip install virtualenv
 
@@ -15,7 +28,7 @@ Flask should be run within a virtual environment. To create a virtual environmen
 (We can technically use any name for the virtual environment, but "venv" is conventional.)
 
 On Windows devices, we can activate the environment with the command:
-> env\Scripts\activate.bat
+> venv\Scripts\activate.bat
 
 (This command is different on macOS.)
 
