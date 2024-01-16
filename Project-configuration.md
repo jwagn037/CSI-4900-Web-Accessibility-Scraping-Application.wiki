@@ -20,7 +20,7 @@ On Windows devices, we can activate the environment with the command:
 (This command is different on macOS.)
 
 Now that we have a virtual environment for our project, we want to install Flask, the Python requests library, and Beautiful Soup 4 within that environment with the commands:
-> pip install Flask
+> pip install flask
 
 > pip install requests
 
