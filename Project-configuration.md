@@ -8,9 +8,9 @@ This project uses:
 Flask should be run within a virtual environment. To create a virtual environment in Visual Studio Code, we run the commands:
 > pip install virtualenv
 
-> virtualenv env
+> virtualenv venv
 
-(We can use any name for the virtual environment, but by convention "env" is the most popular.)
+(We can technically use any name for the virtual environment, but "venv" is conventional.)
 
 On Windows devices, we can activate the environment with the command:
 > env\Scripts\activate.bat
