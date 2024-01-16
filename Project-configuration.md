@@ -6,7 +6,9 @@ This project uses:
 
 If you are using Visual Studio Code like I am, sometimes you will need to manually set the Python interpreter path. To do this follow these steps: open VS Code -> press CTRL + shift + p -> search "Python Interpreter" -> set path to: .\backend\env\Scripts\python.exe
 
-# Backend virtual environment (using requirements.txt **recommended**)
+# Backend virtual environment (using requirements.txt)
+These are the **recommended steps** for setting up the virtual environment.
+
 **In the backend folder,** install virtualenv with the command:
 > pip install virtualenv
 
