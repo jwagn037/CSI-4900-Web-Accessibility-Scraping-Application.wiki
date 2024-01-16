@@ -3,7 +3,8 @@ This project uses:
 * Python 3.12.1
 * Flask 3.0.0
 * Beautiful Soup 4.12.2 (requires Python version 3.6 or greater)
-* If you are using Visual Studio Code like I am, sometimes you will need to manually set the Python interpreter path. To do this follow these steps: open VS Code -> press CTRL + shift + p -> search "Python Interpreter" -> set path to: .\backend\env\Scripts\python.exe
+
+If you are using Visual Studio Code like I am, sometimes you will need to manually set the Python interpreter path. To do this follow these steps: open VS Code -> press CTRL + shift + p -> search "Python Interpreter" -> set path to: .\backend\env\Scripts\python.exe
 
 # Backend installation (steps on my machine)
 Flask should be run within a virtual environment. To create a virtual environment in Visual Studio Code, we run the commands:
