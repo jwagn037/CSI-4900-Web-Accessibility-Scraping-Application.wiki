@@ -37,3 +37,8 @@ The Flask module shall be a RESTful API capable of scraping webpages from a give
 ```
 
 This could be extended to include image-type content by passing the data with a link to the original image, saving the image and defining our own internal path, or by encoding the image into text. More research is needed into doing this efficiently, but a popular option for the last option is Base 64 image encoding.
+
+## Exploration (technologies)
+### Regex parsing
+### Selenium
+### Beautiful Soup 4
