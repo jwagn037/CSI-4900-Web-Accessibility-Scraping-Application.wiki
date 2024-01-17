@@ -47,9 +47,18 @@ Research and choose relevant frameworks and libraries which shall be used for th
 Since connecting all the components will require some module for the web scraper, a dummy version of the scraper is sufficient at this point in development capable of returning some pre-loaded information for whatever request it receives (i.e. the module does no actual processing).
 The stage is completed when it can be experimentally confirmed that all modules send and receive messages appropriately. The UI does not need to be capable of building dynamic content yet but should print the information so that it is clear everything is operational. 
 
+**Status: Complete 16 January 2024.**
+
+WASA uses Flask for front and backend. Two frontend applications are under consideration for WASA: React and View. For now, the application is capable of URL validation with the validators library. The URL is queried for its HTML and this is saved in a pseudocache as a .txt file with the SHA-256 representation as the name of the file (this ensures each file has a legal, unique name). After some HTML is fetched, it is simply returned so it renders in the browser.
+
+Future queries for the same URL are read from the pseudocache to reduce load on target URLs during testing.
+
+Stage 2 is updated to specify that a frontend framework must be incorporated before moving to stage 3. We are "kicking the can down the road" so-to-speak to explore the technically hardest part of this project earlier, i.e. extracting relevant text from HTML documents.
+
 ## Stage 2
 Refine the web scraper module to work with textual elements. Simple articles are composed of text (headlines and paragraphs), images, and video, but this provides a starting point for development incorporating most of an article’s content.
-This stage is completed when the UI can print textual information from some arbitrary sample of articles. The sample of articles should include both static and dynamic webpages.
+
+This stage is completed when the UI framework is finalized can print textual information from some arbitrary sample of articles. The sample of articles should include both static and dynamic webpages.
 
 ## Stage 3
 Refine the UI to do some accessible formatting. At a bare minimum, headlines and paragraphs should be printed in large text on a user-friendly background. This is also when we can begin to consider useful features to empower the user, such as customizable accessibility options for the generated article.
