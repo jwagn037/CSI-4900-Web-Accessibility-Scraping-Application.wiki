@@ -44,6 +44,9 @@ Now that we have a virtual environment for our project, we want to install Flask
 To run our app, we configure app.py in the same folder, save it, and run Flask with the command:
 > flask run
 
+The Flask API can be navigated to with a web browser at http://127.0.0.1:5000/ to show its status, but a better approach is to use an API testing tool such as Insomnia or Postman to make queries:
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/5f035955-84d2-4362-9b73-22f5776dcac0)
+
 During development we might optionally start Flask using the following command so that Flask tries to reload when it detects changes to its code:
 > flask run --reload
 
@@ -53,3 +56,26 @@ To *stop* the virtual environment, use the command:
 Sample app.py that rips a webpage's HTML and prints it to a web browser. By default, this is on port 5000.
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/53a7a0b3-91f9-4ba0-b9ec-6fb20dbbd167)
 
+# Frontend (Angular) installatio
+See [1] for detailed Angular installation instructions. These are what worked on my machine:
+
+Install https://nodejs.org/en from their downloads page.
+
+Verify that node.js is installed correctly with the command:
+`npm -v`
+
+Install the Angular CLI globally:
+`npm install -g @Angular/cli`
+
+Start the project locally:
+`ng serve open`
+
+Navigate to http://localhost:4200/ in a web browser:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/261b14cc-144e-4091-b038-952e4b860c40)
+
+The project contained in WASA -> Frontend will use only CSR (Client Side Rendering) for now, as opposed to SSR and SSG which are superior for SEO.
+
+# Sources
+
+[1] https://angular.io/guide/setup-local
