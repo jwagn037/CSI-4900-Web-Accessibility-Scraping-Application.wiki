@@ -74,6 +74,9 @@ Navigate to http://localhost:4200/ in a web browser:
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/261b14cc-144e-4091-b038-952e4b860c40)
 
+Dependencies for this Angular project are located at frontend -> WASA-frontend -> src -> package.json and can be installed by navigating the the WASA-frontend directory and running:
+`npm install`
+
 The project contained in WASA -> Frontend will use only CSR (Client Side Rendering) for now, as opposed to SSR and SSG which are superior for SEO.
 
 # Sources
