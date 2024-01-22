@@ -68,7 +68,7 @@ Install the Angular CLI globally:
 `npm install -g @Angular/cli`
 
 Start the project locally:
-`ng serve open`
+`ng serve --open`
 
 Navigate to http://localhost:4200/ in a web browser:
 
