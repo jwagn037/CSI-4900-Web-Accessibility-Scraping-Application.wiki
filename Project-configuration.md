@@ -65,7 +65,7 @@ Verify that node.js is installed correctly with the command:
 `npm -v`
 
 Install the Angular CLI globally:
-`npm install -g @Angular/cli`
+`npm install -g @angular/cli`
 
 Start the project locally:
 `ng serve --open`
