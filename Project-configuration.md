@@ -72,7 +72,7 @@ Start the project locally:
 
 Navigate to http://localhost:4200/ in a web browser:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/261b14cc-144e-4091-b038-952e4b860c40)
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/700b904a-5c1a-456e-82e6-bc684c6cd7aa)
 
 Dependencies for this Angular project are located at frontend -> WASA-frontend -> src -> package.json and can be installed by navigating the the WASA-frontend directory and running:
 `npm install`
