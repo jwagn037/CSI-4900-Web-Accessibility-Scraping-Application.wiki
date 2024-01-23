@@ -53,8 +53,6 @@ Insomnia is an API testing tool I have been using for making manual, ad-hoc quer
 One web scraping tool that might be relevant for a wider area test would be Scrapy (to scrape a large sample of articles from the internet), but since verification of each API response still requires inspection by a human, it might be simpler to collate this sample manually.
 
 ## Next steps
-The first step to refining this tool is to build a frontend UI. Only after a frontend has been designed to parse our "basic" tag categories, next steps include refinement of the "net" for this project (e.g. are there other tags we should include other than headers and paragraphs?), including some automated testing tools for making a large number of queries across a varied sample of articles.
-
-One working idea for the "sieve" portion of the API is to train a machine learning module against the data collected during testing, but this would require also building a module to manually label each content section as "good" or "bad" text (i.e. just collecting the data in the first place represents a large amount of work. Training the model might end up being relatively simple vs. data collection, using Pandas and scikit-learn, two Python data science libraries). Another option is to seek out existing natural language libraries that might be capable of parsing, or to use some heuristics to prune common "bad" text (e.g. "quick links")
-
-**Note to self:** one Python package that has extensively worked on this problem is [Trafilatura](https://github.com/adbar/trafilatura), which might be used in conjunction with Selenium to scrape webpage content with minimal noise.
+Some ideas exist:
+1. Do something to filter noise from the initial Beautiful Soup parser (which simply captures the content of the tags h1, ..., h6, p). This may require a statistical approach, in which case I would need to build a test set to build a model.
+2. Use an existing library such as [Trafilatura](https://github.com/adbar/trafilatura), which might be used in conjunction with Selenium to scrape webpage content with minimal noise.
