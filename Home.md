@@ -10,11 +10,20 @@ As of the latest Canada Survey of Disability collected in 2022 by Statistics Can
 Multiple technology accessibility guidelines exist around the world. In 2011, the Government of Canada published their Standard of Web Accessibility [3], superseded by the Harmonize European Standard (EN 301 549) [4], in addition to the Guideline on Making Information Technology Usable by All [4]. Another pertinent disability guideline is the most recent version of Web Content Accessibility Guidelines (WCAG), which organizations are encouraged to follow for web-based project per guidance contained in [3] and [4]. The most recent version of WCAG, WCAG 2.2 [5], is used as a web disability guidance standard for this project.
 
 # Problem statement
-Many modern web applications, in particular websites hosting articles, do not follow WCAG guidelines for accessible design. The WASA system aims to address this unmet issue by providing a tool for people with disabilities to convert inaccessible web pages hosting articles into an accessible format.
+Many web applications, in particular web-hosted articles, fail to meet WCAG accessibility guidelines.
 
-One early vision for a simple "final product" is a single page web application with a URL bar and a button to submit the URL. After pressing the button, the web application scrapes data from the target URL and displays an accessible version of the webpage containing pertinent information (title, headers, text, etc.)
+# Goal
+WASA is a tool that converts inaccessible web-hosted articles into a format adhering to WCAG guidelines. Intended users for this tool are users with low technical skill who have disabilities, in particular those described under the Background section: seeing, hearing, dexterity, and memory disabilities.
 
-This problem has three key parts. First, the application must have accessible user interface (UI) for submitting URLs associated with inaccessible webpages. Second, the application must be capable of scraping these webpages for important information, serving this content back to the user. Third, the web page must be customizable enough to empower the user while also being easy enough to use that it is usable to users with low technical literacy.
+# Requirements
+WASA is a system capable of retrieving a webpage from a user, scraping content from the submitted webpage, and serving it back to the user in a WCAG-compliant format. From this description, three overarching requirements are clear:
+
+This problem has three key parts:
+1. The application must have accessible user interface (UI) for submitting URLs associated with inaccessible webpages. 
+2. WASA must be capable of scraping these webpages for important information, serving this content back to the user. 
+3. WASA generated article must be customizable enough to empower the user while also being usable to users with low technical literacy.
+
+Building on our description from before, we might describe WASA instead as a single page web application with a URL bar and a button to submit the URL. After pressing the button, the web application scrapes data from the target URL and displays an accessible version of the webpage containing pertinent information (title, headers, text, etc.)
 
 # The technical problem
 Paradoxically, the core technical problem of this project is, given a URL, to efficiently extract relevant text from the associated webpage. We say that this is the “core problem” because it is the functionality upon which the rest of the program depends, i.e. our ability to scrape a webpage and extract relevant information.
@@ -35,56 +44,13 @@ Presented another way the technical challenges for this project are the followin
 4. Upon completion of our core requirements, reconsider the bottlenecks discussed earlier. To support multiple clients, we may need to incorporate a task queueing system (e.g. Celery or Huey); to reduce response time we may need to cache previous results (necessitating a database); etc.
 5. Upon meeting our design goals, we will also need to package this project in a way that allows other developers to conveniently access the work we have done. This discussion is reserved for the end of the project.
 
-# Project roadmap
-Some questions plague all the world of software development. Is better to develop the core web scraping module on which the rest of this project depends, or to assemble all modules early? The former option allows us to choose the best tool for the job at each stage of development but does not allow for iterative development of the entire project (only for each module). The latter enables an iterative design approach early at the risk of incurring development debt if we discover we chose the wrong tools for the problem.
-
-Agonizing over either option negates the benefits of both.
-
-Given the goals and challenges discussed so far, we propose the following roadmap for project development. These are loose stages representing milestones in this project’s development, subject to change as new challenges are encountered.
-
-## Stage 1
-Research and choose relevant frameworks and libraries which shall be used for this project. Using the chosen tools, deploy a barebones “iteration 0” of the project, such that iterative development is possible. Primary design challenges deal with the web scraper module, but the UI is also too important to leave until the last second. An accessibility tool is only truly accessible if users can use it without a computer science degree.
-Since connecting all the components will require some module for the web scraper, a dummy version of the scraper is sufficient at this point in development capable of returning some pre-loaded information for whatever request it receives (i.e. the module does no actual processing).
-The stage is completed when it can be experimentally confirmed that all modules send and receive messages appropriately. The UI does not need to be capable of building dynamic content yet but should print the information so that it is clear everything is operational. 
-
-**Status: Complete 16 January 2024.**
-
-WASA uses Flask for front and backend. Two frontend applications are under consideration for WASA: React and View. For now, the application is capable of URL validation with the validators library. The URL is queried for its HTML and this is saved in a pseudocache as a .txt file with the SHA-256 representation as the name of the file (this ensures each file has a legal, unique name). After some HTML is fetched, it is simply returned so it renders in the browser.
-
-Future queries for the same URL are read from the pseudocache to reduce load on target URLs during testing.
-
-Stage 2 is updated to specify that a frontend framework must be incorporated before moving to stage 3. We are "kicking the can down the road" so-to-speak to explore the technically hardest part of this project earlier, i.e. extracting relevant text from HTML documents.
-
-## Stage 2
-Refine the web scraper module to work with textual elements. Simple articles are composed of text (headlines and paragraphs), images, and video, but this provides a starting point for development incorporating most of an article’s content.
-
-This stage is completed when the UI framework is finalized can print textual information from some arbitrary sample of articles. The sample of articles should include both static and dynamic webpages.
-
-## Stage 3
-Refine the UI to do some accessible formatting. At a bare minimum, headlines and paragraphs should be printed in large text on a user-friendly background. This is also when we can begin to consider useful features to empower the user, such as customizable accessibility options for the generated article.
-
-## Stage 4
-Incorporate user accessibility options considered in the previous stage. Consider how these options impact our ability to incorporate article elements we previously overlooked (images, videos, etc.) The application should be accessible to those with varying levels of visual impairment, so another concern is to design accessible articles to accommodate screen readers for users with severe vision impairment.
-This stage is where development can get messy, because it may necessitate concurrent updates to the UI and the web scraper module. Furthermore, there is no clear “end condition” for this stage.
-
-## Stage 5
-Given time constraints, this might be the last chance to think about “core stretch goals” for the project. If time permits, we may want to incorporate images and videos from the articles (we ignored these in stages 2-4). Advanced accessibility features (e.g. a “read to me” feature, augmented alternative text for images, etc.) should also be considered at this stage.
-
-## Stage 6
-Some form of testing should be performed to ensure that the core functionality of the project is polished and resilient. For example, what happens if:
-1. a user submits a non-URL or a URL to an unsupported website?
-2. a malicious user submits invalid
-Once again, this is at a stage in development where there is no clear “end condition” for this stage.
-
-## Stage 7
-Consider the bottlenecks we identified before beginning the project. This is when to consider our “extra stretch goals” for the project (i.e. stretch goals that do not impact core functionality for one user, but become a concern with multiple users). If time permits, consider development for a cache system (necessitates database management), task qeueuing (e.g. Celery or Huey), or something else that suits the project’s needs. Is there any opportunity to optimize what we already have?
-
-## Stage 8
-Finally, consider how to package the project so that it is accessible to other developers. Instructions should be clear and easy for a competent developer to download and use the WASA system. The exact implementation of this will depend on time constraints and the technologies used to design WASA (subject to change throughout development).
-
 # System architecture
 ## Overview
 At the start of the project, Flask was selected as the full stack framework for this project and Beautiful Soup was selected to parse HTML documents scraped from the internet.
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/7c13d3e7-f91f-4af1-b32c-18dd0c73d2f5)
+_draw.io diagram_
+
 
 ## Discussion
 Per the stages discussed above, the first step in this project is choosing which frameworks and libraries to use. Technologies for the core application are concerned with:
@@ -114,7 +80,7 @@ Two backend frameworks were considered for this project, Flask and Django. In on
 We selected Flask for this project because of its flexibility
 
 ## Frontend frameworks
-TBD.
+Angular was selected as the frontend framework for this project.
 
 # Citations
 [1] https://www.canada.ca/en/employment-social-development/programs/disability/arc/words-images.html (Accessed 12 January 2024)
