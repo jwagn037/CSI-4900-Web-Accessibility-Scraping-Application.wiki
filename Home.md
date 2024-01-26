@@ -18,25 +18,27 @@ WASA is a tool that converts inaccessible web-hosted articles into a format adhe
 # Requirements
 WASA is a system capable of retrieving a webpage from a user, scraping content from the submitted webpage, and serving it back to the user in a WCAG-compliant format. From this description, three overarching requirements are clear:
 
-This problem has three key parts:
 1. The application must have accessible user interface (UI) for submitting URLs associated with inaccessible webpages. 
 2. WASA must be capable of scraping these webpages for important information, serving this content back to the user. 
 3. WASA generated article must be customizable enough to empower the user while also being usable to users with low technical literacy.
 
-Building on our description from before, we might describe WASA instead as a single page web application with a URL bar and a button to submit the URL. After pressing the button, the web application scrapes data from the target URL and displays an accessible version of the webpage containing pertinent information (title, headers, text, etc.)
+Building on our description from before, we might describe WASA instead as an SPA (Single Page Application) with a URL submission field and a button. After pressing the button, the web application scrapes data from the target URL and displays an accessible version of the webpage containing pertinent information (title, headers, text, etc.):
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/47a0020f-043d-4cdc-b35e-f7777c743cc4)
+_figma diagram_
 
 # The technical problem
-Paradoxically, the core technical problem of this project is, given a URL, to efficiently extract relevant text from the associated webpage. We say that this is the “core problem” because it is the functionality upon which the rest of the program depends, i.e. our ability to scrape a webpage and extract relevant information.
-The secondary technical problem is to serve this text back to the user in a more readable format, given some user preferences.
+Suppose that we already have a system for collecting URLs from the user. Then, the technical problem becomes centered on what to do with the supplied URL.
 
-In other words, the core module of this project is a web scraper that takes a URL, identifies important elements on the associated webpage, and returns them in a format recognizable by whatever framework we choose to build the UI (User Interface). The secondary “module” is the part of the project the user interacts with.
-Another consideration at this stage is to think about possible bottlenecks for the WASA system. Some examples for this project is the time taken by WASA to:
+In other words, the core problem to this project is efficiently extracting relevant text from a target webpage. Secondly, we need to serve this content back to the user in a readable format. In point form, we might describe this whole process as:
 
 1. Get an HTTP response from a submitted URL.
 2. Parse HTML for relevant elements.
 3. Build an accessible webpage for the user. 
 
-Presented another way the technical challenges for this project are the following:
+Therefore, this project can be broken down into two primary modules. The first module is the frontend module, responsible for providing the user with a UI, collecting target URLs, and generating accessible articles from received JSON. The second module is a backend module capable of taking a target URL, scraping important contents, and serving the information back in a standard format. Some activities we are in
+
+Stemming from that description of the problem, some technical challenges for this project are the following:
 
 1. Build a web scraper module capable of taking a URL, scraping the target webpage, and returning relevant information in an understandable format.
 2. Build a UI (the “frontend”) capable of collecting URLs from the user, sending this to the scraper module, parsing the response, and displaying an accessible version of each submitted webpage.
