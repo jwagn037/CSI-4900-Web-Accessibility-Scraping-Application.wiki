@@ -1,11 +1,19 @@
 # Description
 The frontend UI (User Interface) is an SPA (Single Page Application) capable of receiving a target URL from the user, querying the Flask web scraping API for a JSON representation of that webpage, and building an accessible version of the webpage from the provided JSON displayed on the user's browser.
 
-## Why Angular?
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/705a8f9c-aae9-4bbb-a8f9-7f74c309e320)
 
-Angular was selected for two reasons. First, it is a well-defined, well-supported framework. Second, I had some experience with Angular already, and the time constraint imposed by this project (spanning just four months) are worth keeping in-mind.
+## Frontend frameworks
 
-## Architecture
+Angular was selected as the frontend framework for this project with plain Bootstrap styling. Atkinson Hyperlegible was provided by the Braille Institute as a typeface intended to support improved readability for users with low vision.
+
+Angular was selected to support this project because it is a well-defined, well-supported framework, with an active development team continually improving it (i.e. it is unlikely to become "abandonware.") Second to that, I had some experience working with Angular and Bootstrap already.
+
+Given that the rest of this project is set up to be highly modular (frontend vs. backend; Angular's component-driven architecture), there is an argument to be made that a "utility-first" CSS framework such as Tailwind CSS should be used since it is easier to scale. However, I reject the notion that scalability is a primary concern for this specific project. Accessibility software becomes _less_ useful to users with low technical ability when it is allowed to grow too far beyond solving a handful of well-defined use cases. Moreover, Tailwind CSS's main advantage of working on small teams is moot since there is only one developer working on this project.
+
+Paired with some features in Angular, Bootstrap's pre-built components also allowed for rapidly building a component for dynamically generating accessible articles from some provided JSON. With minimal to no work on the frontend of the application, the backend can be refined as a lone module, as was intended from the onset of the project.
+
+## Angular architecture
 In summary, the Angular SPA consists of four components:
 * App: the root component responsible for routing between components.
 * Landing: a simple landing page consisting of the components UrlSubmission and DynamicArticle.
@@ -16,3 +24,15 @@ In addition, two service classes exist to facilitate different operations by Url
 * HandleUrlService: handles click events on the submission form by checking that the URL is valid. Sometimes we repeat ourselves elsewhere for simple URL checks, but alerts are made solely through this service to avoid duplication.
 * ConfigService: handles (1) communication between the Angular application and the Flask API by by making GET requests in the appropriate format to receive JSON, and (2) passing of data between UrlSubmissionForm and DynamicArticle. This is a shared singleton service; queries by UrlSubmissionForm update the service's internal state to store the JSON returned by the last Flask API request and DynamicArticle subscribes to the service to get the stored JSON. This JSON is used by DynamicArticle to build its HTML on the SPA.
 
+## Accessibility considerations
+### Font
+Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ede237c3-fd7d-473a-bd4b-d78ee3ad289d)
+
+(image from [1])
+
+This typeface was selected because it was designed for users with low vision, incorporating recognizable footprints, differentiated letterforms, unambiguous characters, in addition to other techniques [1].
+
+# Citations
+[1] https://brailleinstitute.org/freefont (Accessed 29 January 2024)
