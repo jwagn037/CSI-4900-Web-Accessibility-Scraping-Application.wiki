@@ -20,6 +20,7 @@ The WASA "proof of concept" that retrieves relevant text improves on some inacce
 Features listed in this section are for ideas that are harder to implement, in the sense that they are less testable and more prone to failure as a result. These can be thought of as exploratory accessibility features which would need refinement over the course of WASA's life.
 
 * For images scraped by WASA, identifies alt-text and evaluate whether the alt-text is "good" according to accessibility best-practice. For images that should have alt-text, replace the alt-text with something better if the alt text is bad.
+> A COTS product for writing alt-text might be most appropriate. The [Google Cloud Vision API](https://cloud.google.com/vision?hl=en) is one option. Another competitor is [Azure AI Vision](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-describing-images). There are some specific tools for this task, but they look like wrapper apps for the "big dogs" in AI.
 
 * Provide a built-in screen reader.
 
