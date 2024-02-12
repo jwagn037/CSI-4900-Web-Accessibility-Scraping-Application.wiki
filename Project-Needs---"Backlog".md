@@ -53,6 +53,8 @@ This section is for specific concerns that are outside of the technical/accessib
 
 * Is there a best practice for insulating users from data collected by WASA? For example, it may be necessary to cache webpages users visit. What user data SHOULD WASA save, and what SHOULD it NOT save?
 
+* Many features so far are focused on just vision impairment. Are there features that could help other users? There must be existing literature on this.
+
 # References
 
 [1] https://www.a11yproject.com/checklist/ (Accessed 12 February 2024)
