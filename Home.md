@@ -7,7 +7,7 @@ Language used herein follows guidance from the Government of Canada's *A Way wit
 # Background
 As of the latest Canada Survey of Disability collected in 2022 by Statistics Canada [1], 27% of Canadians aged 15 or older reported having some form of disability, according to the most recent Canada Survey on Disability reported by Statistics Canada. The single largest cohort of people with disabilities identified by the report were seniors aged 65 or older, of which 40.4% reported living with at least one disability. The study considered 10 types of disabilities, of which four are identified as a particular interest to this project: seeing (7.4% of Canadians), hearing (5.6%), dexterity (5.0%), and memory disabilities (4.9%).
 
-Multiple technology accessibility guidelines exist around the world. In 2011, the Government of Canada published their Standard of Web Accessibility [3], superseded by the Harmonize European Standard (EN 301 549) [4], in addition to the Guideline on Making Information Technology Usable by All [4]. Another pertinent disability guideline is the most recent version of Web Content Accessibility Guidelines (WCAG), which organizations are encouraged to follow for web-based project per guidance contained in [3] and [4]. The most recent version of WCAG, WCAG 2.2 [5], is used as a web disability guidance standard for this project.
+Multiple technology accessibility guidelines exist around the world. In 2011, the Government of Canada published their Standard of Web Accessibility [3], superseded by the Harmonize European Standard (EN 301 549) [4], in addition to the Guideline on Making Information Technology Usable by All [4]. Another pertinent disability guideline is the most recent version of Web Content Accessibility Guidelines (WCAG), which organizations are encouraged to follow for web-based project per guidance contained in [3] and [4]. In Ontario, the AODA (Accessibility for Ontarians with Disabilities Act) requires compliance with WCAG 2.0 AA success criteria [5]. The most recent version of WCAG, WCAG 2.2 [6], is used as a web disability guidance standard for this project.
 
 # Problem statement
 Many web applications, in particular web-hosted articles, fail to meet WCAG accessibility guidelines.
@@ -64,20 +64,20 @@ Per the stages discussed above, the first step in this project is choosing which
 Ideally, we should choose extensible frameworks and libraries capable of accommodating some advanced content delivery technologies. In our case, the specific we may be interested in adding support to the application for task queuing (e.g. using Celery or Huey) and response caching.
 
 ## Libraries for scraping and parsing HTML
-The terms "web scraping" and "HTML parsing" are closely related (but often used interchangeably in literature). Whereas scraping describes "the process of extracting data from a specific web page," [6] HTML parsing is any process by which an HTML document is read and converted into another representation (*usually* as a part of the Document Object Model) [7]. In the context of this project, web scraping is how we extract HTML from a webpage, whereas HTML parsing is how we navigate the HTML document after it has been scraped.
+The terms "web scraping" and "HTML parsing" are closely related (but often used interchangeably in literature). Whereas scraping describes "the process of extracting data from a specific web page," [8] HTML parsing is any process by which an HTML document is read and converted into another representation (*usually* as a part of the Document Object Model) [8]. In the context of this project, web scraping is how we extract HTML from a webpage, whereas HTML parsing is how we navigate the HTML document after it has been scraped.
 
 Python dominates the world of web scraping. Some libraries considered for this project were Beautiful Soup, Scrapy, and Selenium, three open source Python web scraping libraries.
 
-**Beautiful Soup:** "a Python library for pulling data out of HTML and XML files," [8] from a single webpage at a time.
+**Beautiful Soup:** "a Python library for pulling data out of HTML and XML files," [9] from a single webpage at a time.
 
-**Scrapy:** "a fast high-level web crawling and web scraping framework, used to crawl websites and extract structured data from their pages," [9] intended for medium to large scale web scraping projects.
+**Scrapy:** "a fast high-level web crawling and web scraping framework, used to crawl websites and extract structured data from their pages," [10] intended for medium to large scale web scraping projects.
 
-**Selenium:** "is for automating web applications for testing purposes," [10] but is a popular "last choice" scraping library for webpages that are difficult to scrape without some form of automation.
+**Selenium:** "is for automating web applications for testing purposes," [11] but is a popular "last choice" scraping library for webpages that are difficult to scrape without some form of automation.
 
 Given that only a single web page is to be parsed per user request, and because the core problem in this project is extracting relevant text from HTML webpages, Beautiful Soup was chosen as a starting point for this project. Selenium is also noted here because it may be useful for building automatic testing tools for this project later (but it requires too much customization to use on arbitrary webpages).
 
 ## Backend frameworks
-Two backend frameworks were considered for this project, Flask and Django. In one exploration of the two frameworks [11], Django is described as an "all-inclusive" framework with more features available "out of the box" as compared to Flask, which is a flexible microframework requiring more customization to support advanced features. Python's official documentation [12] echoes this sentiment, listing Django as a full-stack framework and Flask as a non full-stack framework.
+Two backend frameworks were considered for this project, Flask and Django. In one exploration of the two frameworks [12], Django is described as an "all-inclusive" framework with more features available "out of the box" as compared to Flask, which is a flexible microframework requiring more customization to support advanced features. Python's official documentation [13] echoes this sentiment, listing Django as a full-stack framework and Flask as a non full-stack framework.
 
 We selected Flask for this project because of its flexibility
 
@@ -93,19 +93,21 @@ Angular was selected as the frontend framework for this project.
 
 [4] https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32620 (Accessed 12 January 2024)
 
-[5] https://www.w3.org/TR/WCAG22/ (Accessed 11 January 2024)
+[5] https://www.ontario.ca/page/how-make-websites-accessible (Accessed 10 February 2024)
 
-[6] https://www.techopedia.com/definition/5212/web-scraping (Accessed 14 January 2024)
+[6] https://www.w3.org/TR/WCAG22/ (Accessed 11 January 2024)
 
-[7] https://scientyficworld.org/what-does-html-parsing-mean/ (Accessed 14 January 2024)
+[7] https://www.techopedia.com/definition/5212/web-scraping (Accessed 14 January 2024)
 
-[8] https://www.crummy.com/software/BeautifulSoup/bs4/doc/ (Accessed 14 January 2024)
+[8] https://scientyficworld.org/what-does-html-parsing-mean/ (Accessed 14 January 2024)
 
-[9] https://docs.scrapy.org/en/latest/ (Accessed 14 January 2024)
+[9] https://www.crummy.com/software/BeautifulSoup/bs4/doc/ (Accessed 14 January 2024)
 
-[10] https://www.selenium.dev/ (Accessed 14 January 2024)
+[10] https://docs.scrapy.org/en/latest/ (Accessed 14 January 2024)
 
-[11] https://blog.jetbrains.com/pycharm/2023/11/django-vs-flask-which-is-the-best-python-web-framework/ (Accessed 14 January 2024)
+[11] https://www.selenium.dev/ (Accessed 14 January 2024)
+
+[12] https://blog.jetbrains.com/pycharm/2023/11/django-vs-flask-which-is-the-best-python-web-framework/ (Accessed 14 January 2024)
 
 [12] https://wiki.python.org/moin/WebFrameworks (Accessed 14 January 2024)
 
