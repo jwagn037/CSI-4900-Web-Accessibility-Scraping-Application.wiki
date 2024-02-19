@@ -39,12 +39,15 @@ Each WASA theme is comprised of specialized CSS classes for styling primary, sec
 ❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
 
 To meet WCAG AAA compliance, all text must have a contrast of 5:1 or greater with its background colour for large text, and 7:1 or greater for all other text. We exceed these ratios for every text + background colour combination in all of our themes:
+
 ❌ We need a table here to show all of the colour contrast scores for text + background colour and how we obtained them.
 
 One area where we exceed the WCAG AAA standard is by ensuring that there is also high colour contrast for shapes on the page. For example, textboxes, buttons, and text containers also have a contrast exceeding 5:1 so users with some visual impairment have an easier time seeing these shapes:
+
 ❌ We need a table showing the contrast score of these elements.
 
 ###Colour considerations for users with colour blindness
+
 ❌ todo -- this has special considerations and might necessitate its own theming options [2]
 
 # Citations
