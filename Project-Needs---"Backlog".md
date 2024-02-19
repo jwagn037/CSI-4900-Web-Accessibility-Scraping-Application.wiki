@@ -76,6 +76,14 @@ Features in this section are those that impact the feel of the application, but 
 
 * ❌ For "notable" elements that WASA  cannot scrape, detect that this has occurred and notify the user. For example, videos are outside of the scope of WASA. An element is "notable" if it is likely to provide considerable information in the original article but cannot be displayed in the generated article.
 
+## User Interface requirements
+
+* ❌ WASA formatting responds to small viewport devices such as mobile phones.
+
+* ✅  WASA formatting responds to medium viewport devices such as mobile phones.
+
+* ✅ WASA formatting responds to large viewport devices such as mobile phones.
+
 # User personas and user stories
 User stories fill a gap in our requirements to illustrate how WASA should look, feel, and operate from the perspective of our target users. For this purpose, we will:
 * design user personas.
