@@ -70,6 +70,11 @@ Features in this section are those that impact the feel of the application, but 
 
 * ❌ For elements that WASA  cannot scrape, detect that this has occurred and notify the user. For example, videos are outside of the scope of WASA.
 
+# User personas and user stories
+User stories fill a gap in our requirements to illustrate how WASA should look, feel, and operate from the perspective of our target users. For this purpose, we will:
+* design user personas.
+* Using these personas, we describe how the user would like to use WASA using user stories.
+
 # Open concerns regarding testing and user privacy
 
 This section is for specific concerns that are outside of the technical/accessibility scope of the project.
