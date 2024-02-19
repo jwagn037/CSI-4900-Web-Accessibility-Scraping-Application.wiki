@@ -1,8 +1,24 @@
 # Goal
 The final project will consist of two main modules. The first modules is a UI framework like Flask or Vue to handle user-side interaction. The second (described here) is the "main module" handling text extraction from target URLs.
 
+# Challenges in HTML text extraction
+The most technically challenging part of this project is to extract relevant information from articles on the internet. Although we are only scraping a single URL at a time, the HTML makeup of each URL is likely to be unique from the last. Some website design choices which are relevant to this project are:
+
+* Whether a website is static of dynamic. Static websites are usually easier to scrape since their resources are returned to the requester as a bundle of HTML, CSS, and JS files, whereas dynamic websites are harder to scrape because their content can change during runtime. [1]
+
+* Whether a website employs "lazy loading." Lazy loading is a technique where critical elements of a webpage are loaded immediately so that the webpage can appear to load faster, before then some trigger (usually user input like scrolling) causes the rest of the webpage to load. Naively scraping these websites could result in WASA missing relevant information, for example if parts of the article itself are lazily loaded. One common workaround to this problem is to pre-load the website in a scraper running a headless (no browser) web session of the website [2]
+
+* Whether a website was developed "by hand" (where a human decided how to structure the HTML) or with a frontend framework. Depending on how the website is developed, the HTML structure for elements on the page are different.
+
+* What is the best way to handle different website structures, i.e. what is there on a website to differentiate article text, headers, pictures, and other relevant content from extraneous details (advertisements, other article anchors, etc.)?
+
+# Ideas for overcoming these challenges
+* Some tools might be better-suited to different types of content or to different frameworks. One approach could be to identify different use cases as above (i.e. organize this challenge into sub-challenges: "scrape a static website," "scrape a dynamic website," "website deployed with React," etc.) and develop code that (1) identifies which case we are in (2) runs scraper code tailors to that use case. Two clear downsides to this approach is that it would be impossible to cover every use case (what if there are use-cases we did not consider?) in addition to increased workload from needing to tailor code to each use case.
+
+* Use a combination of libraries to capture and scrape content. Selenium is one library we initially disregarded because capturing content with this tool needs to be tailored to each webpage, however, it might be useful to load a page in Selenium before scraping that content with another tool (the tool we chose to start with was Beautiful Soup.)
+
 ## RESTful API
-The Flask module shall be a RESTful API capable of scraping webpages from a given target URL, returning data in JSON to be consumed by the frontend module. There are several ways the data could be structured, but our basic use case involves just headers, sub-headers, and text, so a "first steps" JSON format is:
+The Flask module shall be a RESTful API capable of scraping webpages from a given target URL, returning data in JSON to be consumed by the frontend module. There are several ways the data could be structured, but our basic use case involves just headers, sub-headers, and text. The JSON format used now is of the form:
 
 ```
 {
@@ -14,6 +30,12 @@ The Flask module shall be a RESTful API capable of scraping webpages from a give
       {
         "type": "h1",
         "text": "Elmo captured alive!"
+      },
+      {
+        "type": "img",
+        "alt-text": "Elmo, 44, handcuffed in the custody of two police officers wearing blue U.S. State Trooper uniforms."
+        "meta-info": "Original alt-text" / "Generated alt-text"
+        "path": "https://original-img-path.com/subpath/123456"
       },
       {
         "type": "h2",
@@ -36,23 +58,29 @@ The Flask module shall be a RESTful API capable of scraping webpages from a give
 }
 ```
 
-This could be extended to include image-type content by passing the data with a link to the original image, saving the image and defining our own internal path, or by encoding the image into text. More research is needed into doing this efficiently, but a popular option for the last option is Base 64 image encoding.
-
-## Description of the API
+## Current parsing strategy for textual elements
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
 
 Next, the API checks if the target webpage's HTML is already saved in a "pseudocache" folder. If it is, then the HTML is read from that folder to reduce the number of queries made to test webpages. If an html file does not exist, then it makes a request using the request Python library and saves the received HTML to the pseudocache. In the pseudocache, each HTML .txt file is named using a SHA-256 hash of the URL to ensure that each document name is legal and unique.
 
-Whether the HTML is read from the pseudocache or by querying the target URL, the API takes the HTML and parses it. The vision is to have a "net" (catching all "good" text even if we include some "bad" text) and a "sieve" (to remove the "bad" text after we have made sure to catch all of the "good" text). At present, the "net" is relatively complete by naively using Beautiful Soup 4 to capture all text associated with header or paragraph tags.
+Whether the HTML is read from the pseudocache or by querying the target URL, the API takes the HTML and parses it. At this stage, the Flask API has two modes for parsing the HTML:
+1. BS4 (Beautiful Soup 4) parsing, where all text contained within \<h1\>, \<h2\>, \<h3\>, \<h4\>, \<h5\>, \<h6\> and \<p\> tags are captured from the HTML file. This is a naïve approach to scraping a target URL in the sense that it usually succeeds at capturing all of the relevant text, but it also captures a lot of irrelevant text ("noise.")
+2. Trafilatura parsing, where text is captured using the Trafilatura library. This is an improvement over BS4 alone, because Trafilatura is designed to extract as much relevant text as possible while filtering out noise.
 
-Finally, this information is passed to a module that converts the captured text into a JSON format as described in the previous section
+After parsing, the parsed text is passed to a function that converts the captured text into the appropriate JSON format.
+
+## Image parsing
+Many requirements in the project requirements log ("backlog) pertain to image parsing. The JSON format above shows how passing an image in JSON could be achieved by passing along a link to the original parsed image.
+
+Other options exist. We could save the image ourselves, perhaps providing another microservice or by caching the image e.g. in a Redis database. Alternatively, we might want to save images and embed them in the JSON using B64 image encoding. We are really trying to manage a few different competing problems: efficiency, technical debt, digital stewardship (we go out of our way to cache webpages. Shouldn't we also do this for images?), and "future proofing" so that we can develop the frontend separately from the backend as much as possible.
+
+One final concern related to our last problem in the previous paragraph is how we provide alt-text to the caller of the API, since we would like to allow users to get generated alt-text when an image has no good alt-text already. The 'meta-info' tag in the JSON could be used to pass along extra information in case the caller needs to use it for those users.
 
 ## Testing tools
 Insomnia is an API testing tool I have been using for making manual, ad-hoc queries to the Flask API. Another tool to be considered in the future is Postman, which provides similar features. The correct testing tool for this job should be simple to use but also capable of making multiple automatic queries, so that I can test many API calls across multiple organizations' articles.
 
 One web scraping tool that might be relevant for a wider area test would be Scrapy (to scrape a large sample of articles from the internet), but since verification of each API response still requires inspection by a human, it might be simpler to collate this sample manually.
 
-## Next steps
-Some ideas exist:
-1. Do something to filter noise from the initial Beautiful Soup parser (which simply captures the content of the tags h1, ..., h6, p). This may require a statistical approach, in which case I would need to build a test set to build a model.
-2. Use an existing library such as [Trafilatura](https://github.com/adbar/trafilatura), which might be used in conjunction with Selenium to scrape webpage content with minimal noise.
+[1] https://www.promptcloud.com/blog/data-extraction-from-dynamic-websites-challenges-and-solutions/
+
+[2] https://blog.diffbot.com/hardest-pages-to-web-scrape-with-workarounds/#lazy
