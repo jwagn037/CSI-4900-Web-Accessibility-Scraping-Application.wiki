@@ -24,7 +24,7 @@ In addition, two service classes exist to facilitate different operations by Url
 * HandleUrlService: handles click events on the submission form by checking that the URL is valid. Sometimes we repeat ourselves elsewhere for simple URL checks, but alerts are made solely through this service to avoid duplication.
 * ConfigService: handles (1) communication between the Angular application and the Flask API by by making GET requests in the appropriate format to receive JSON, and (2) passing of data between UrlSubmissionForm and DynamicArticle. This is a shared singleton service; queries by UrlSubmissionForm update the service's internal state to store the JSON returned by the last Flask API request and DynamicArticle subscribes to the service to get the stored JSON. This JSON is used by DynamicArticle to build its HTML on the SPA.
 
-## Accessibility considerations
+## Accessibility features
 ### Font
 Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
 
@@ -34,5 +34,19 @@ Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-pro
 
 This typeface was selected because it was designed for users with low vision, incorporating recognizable footprints, differentiated letterforms, unambiguous characters, in addition to other techniques [1].
 
+### Colour contrast for users with visual disabilities
+Each WASA theme is comprised of specialized CSS classes for styling primary, secondary, accent, and highlight. These are each associated with a main background colour and whichever text colour is most appropriate (white or black) to maximize colour contrast:
+❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
+
+To meet WCAG AAA compliance, all text must have a contrast of 5:1 or greater with its background colour for large text, and 7:1 or greater for all other text. We exceed these ratios for every text + background colour combination in all of our themes:
+❌ We need a table here to show all of the colour contrast scores for text + background colour and how we obtained them.
+
+One area where we exceed the WCAG AAA standard is by ensuring that there is also high colour contrast for shapes on the page. For example, textboxes, buttons, and text containers also have a contrast exceeding 5:1 so users with some visual impairment have an easier time seeing these shapes:
+❌ We need a table showing the contrast score of these elements.
+
+###Colour considerations for users with colour blindness
+❌ todo -- this has special considerations and might necessitate its own theming options [2]
+
 # Citations
 [1] https://brailleinstitute.org/freefont (Accessed 29 January 2024)
+[2] https://www.accessibilitychecker.org/blog/color-blind-accessibility/ (Accessed 19 February 2024)
