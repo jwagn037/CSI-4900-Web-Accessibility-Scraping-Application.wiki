@@ -26,6 +26,8 @@ Features listed here here are for well-defined accessibility requirements. These
 
 * ✅ WASA provides users with a way to change the theme of the application.
 
+* ❌ WASA provides users with a way to see which theme is selected.
+
 * ❌ WASA provides users with a way to change font size.
 
 * ❌ WASA can be used using a keyboard only.
