@@ -24,6 +24,8 @@ For the purpose of this section, the A11y ("Accessibility") Project provides a u
 
 Features listed here here are for well-defined accessibility requirements. These are considered core features because they are well defined in the WCAG and are less likely to accidentally hinder accessibility than novel accessibility features can be.
 
+* ❌ WASA produces articles that can be read by a screen reader.
+
 * ✅ WASA provides users with a way to change the theme of the application.
 
 * ❌ WASA provides users with a way to see which theme is selected.
