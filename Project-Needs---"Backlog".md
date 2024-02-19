@@ -1,59 +1,97 @@
-This page serves as a living (actively updated) document for desired WASA features. These sections are _loosely _listed by order of importance to the project.
+This page serves as a living (actively updated) document for desired WASA features. For features that are hard to describe as requirements, we also use user stories to describe what the user sees.
 
-# Core technical features
-WASA is a technical project requiring advanced software engineering techniques, including web scraping and web design. Literally every other aspect of the project depends on providing a service that works as it should.
+# Requirements
 
-Features in this section are for those concerning the core function of WASA. These features should be specific, they should concern technology used for the project
+## Technical requirements
+WASA is a technical project requiring advanced software engineering techniques. Some of these include web scraping and website design. Every other aspect of this project relies on providing a service that works properly.
 
-* WASA must be capable of scraping relevant images from a target URL, displaying these pictures back to the user.
+Features in this section are for those concerning the core function of WASA. These features need to be specific, concerning the technology used for the project.
 
-# Core accessibility features
-WASA strives to meet WCAG compliance. There is no perfect requirement for this, and yet it is at the core of the project. The A11y ("Accessibility") Project provides a useful checklist for WCAG success criterion [1]. By the end of the project, the goal is to meet as many of these as possible, with a retrospective analysis of what criteria WASA meets, exceeds, or falls short of.
+* ✅ WASA must be capable of scraping relevant textual content from a target URL.
 
-Features listed here here are for well-defined accessibility features (WCAG compliance and accessibility widgets). These are considered core features because they are less likely to hinder accessibility than novel accessibility features.
+* ✅ WASA must display scraped textual content to the user.
 
-* Provide users with an accessibility widget to change color scheme and font size.
+* ❌ WASA must be capable of scraping relevant images from a target URL.
 
-# Accessibility "nice to haves"
-The WASA "proof of concept" that retrieves relevant text improves on some inaccessible websites that have poor color contrast, small text sizing, or some other design decision hindering accessible users. We have also enumerated how there exist many "tried and true" features for accessibility.
+* ❌ WASA must display scraped images to the user.
+
+* ❌ WASA is WCAG AA conformant.
+
+* ❌ WASA is WCAG AAA conformant for all possible criteria. For example, it is outside of project scope that videos are captioned, so WCAG AAA video captioning criteria are irrelevant.
+
+## Core accessibility requirements
+For the purpose of this section, the A11y ("Accessibility") Project provides a useful checklist for WCAG success criterion [1].
+
+Features listed here here are for well-defined accessibility requirements. These are considered core features because they are well defined in the WCAG and are less likely to accidentally hinder accessibility than novel accessibility features can be.
+
+* ✅ WASA provides users with a way to change the theme of the application.
+
+* ❌ WASA provides users with a way to change font size.
+
+* ❌ WASA can be used using a keyboard only.
+
+* ❌ WASA provides a textual equivalent for scraped images.
+
+* ❌ All WASA themes pass a colourblindness report.
+
+* ❌ All WASA themes are WCAG AAA compliant in regards to colour contrast.
+
+* ❌ WASA provides users with instructions conveyed through text.
+
+* ❌ WASA provides users with instructions accessible by screen readers.
+
+## Accessibility "nice to haves"
+WASA aspires to meet WCAG AA/AAA compliance by providing users with extra accessibility features, in particular, for sight, dexterity, and memory disabilities.
 
 Features listed in this section are for ideas that are harder to implement, in the sense that they are less testable and more prone to failure as a result. These can be thought of as exploratory accessibility features which would need refinement over the course of WASA's life.
 
-* For images scraped by WASA, identifies alt-text and evaluate whether the alt-text is "good" according to accessibility best-practice. For images that should have alt-text, replace the alt-text with something better if the alt text is bad.
-> A COTS product for writing alt-text might be most appropriate. The [Google Cloud Vision API](https://cloud.google.com/vision?hl=en) is one option. Another competitor is [Azure AI Vision](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-describing-images). There are some specific tools for this task, but they look like wrapper apps for the "big dogs" in AI.
+* ❌ When a user requests "enhanced alt-text," WASA shall evaluate the alt-text from scraped images and replace it with computer-generated alt-text if computer-generated alt-text has a higher score.
+> A commercial product for writing alt-text might be most appropriate. The [Google Cloud Vision API](https://cloud.google.com/vision?hl=en) is one option. Another competitor is [Azure AI Vision](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-describing-images). There are some specific tools for this task, but they look like wrapper apps for the "big dogs" in AI.
 
-* Provide a built-in screen reader.
+* ❌ WASA provides users with a built-in screen reader.
 
-# Other "nice to haves"
+* ❌ Features described in this section must be selected by the user for them to be used. Otherwise, these features are disabled.
+> The purpose of this requirement is to not interfere with accessibility tools the user is already using. For example, WASA's screen reader function could interfere with the proper operation of a user's preferred screen reader.
+
+## Other "nice to haves"
 Features in this section are those that impact the feel of the application, but are not vital for its technical effectiveness (e.g. functional performance metrics) or accessibility.
 
-* Provide users with some feedback when they submit a URL.
+* ❌ WASA provides users with visual feedback when they submit a URL.
 
-* Provide users with some way of saving their accessibility preferences.
+* ❌ WASA provides users who have visual disabilities with audio feedback when they submit a URL.
 
-* Provide users with some way of returning to a previously visited target URL.
+* ✅ Provide users with some way of saving their accessibility preferences. This is implemented as a theme switcher.
 
-* For content that is relevant but impossible for WASA to scrape, notify the user that this has occurred. For example, videos are outside of the scope of WASA.
+* ❌ Automatically use light mode or dark mode depending on the user's system settings.
 
-# Testing, privacy, and other concerns
+* ❌ If a user has selected a theme in the past, automatically use this theme in the future when the user visits WASA.
+
+* ❌ Provide users with some way of returning to a previously visited target URL.
+
+* ❌ For elements that WASA  cannot scrape, detect that this has occurred and notify the user. For example, videos are outside of the scope of WASA.
+
+# Open concerns regarding testing and user privacy
 
 This section is for specific concerns that are outside of the technical/accessibility scope of the project.
 
-* Incorporate an allow list/block list to the Flask API to prevent requests to bad webpages (and to optionally always allow requests to some known safe webpages).
+* ❌ Incorporate an allow list/block list to the Flask API to prevent requests to bad webpages (and to optionally always allow requests to some known safe webpages).
 
-* Incorporate some error JSON templates into the Flask backend for error responses. These are default responses for malformed requests, requests to blocked domains, etc.
+* ❌ Incorporate some error JSON templates into the Flask backend for error responses. These are default responses for malformed requests, requests to blocked domains, etc.
 
-* How should WASA be tested for accessibility?
+* ❓ How should WASA be tested for accessibility?
 
-* How should WASA code be tested using unit tests?
+* ❓ How should WASA code be tested using unit tests?
 
-* How should the Flask API be tested?
+* ❓ How should the Flask API be tested?
+> Current testing has been "ad hoc" using Insomnia.
 
-* What information does WASA cache about users? How are users informed about this so that they know what happens with their data?
+* ❓ What information should WASA cache about users? How are users informed about this so that they know what happens with their data?
+> ❗ This has regulatory implications e.g. with GDPR compliance for European users.
 
-* Is there a best practice for insulating users from data collected by WASA? For example, it may be necessary to cache webpages users visit. What user data SHOULD WASA save, and what SHOULD it NOT save?
+* ❓ Is there a best practice for insulating users from data collected by WASA? For example, it may be necessary to cache webpages users visit. What user data SHOULD WASA save, and what SHOULD it NOT save?
 
-* Many features so far are focused on just vision impairment. Are there features that could help other users? There must be existing literature on this.
+❓ Many features so far are focused on just vision impairment. Are there features that could help other users
+> There must be existing literature on this.
 
 # References
 
