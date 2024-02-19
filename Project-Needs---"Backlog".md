@@ -15,9 +15,9 @@ Features in this section are for those concerning the core function of WASA. The
 
 * ❌ WASA must display scraped images to the user.
 
-* ❌ WASA is WCAG AA conformant.
+* ❌ WASA is WCAG AA compliant.
 
-* ❌ WASA is WCAG AAA conformant for all possible criteria. For example, it is outside of project scope that videos are captioned, so WCAG AAA video captioning criteria are irrelevant.
+* ❌ WASA is WCAG AAA compliant for all _possible _criteria. For example, video content is outside of project scope, so WCAG AAA video captioning criteria is irrelevant. However, WCAG colour contrast criteria are pertinent through the project, so these parts must be WCAG AAA compliant.
 
 ## Core accessibility requirements
 For the purpose of this section, the A11y ("Accessibility") Project provides a useful checklist for WCAG success criterion [1].
