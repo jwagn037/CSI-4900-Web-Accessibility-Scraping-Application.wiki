@@ -15,14 +15,14 @@ Features in this section are for those concerning the core function of WASA. The
 
 * ❌ WASA must display scraped images to the user.
 
-* ❌ WASA is WCAG AA compliant.
-
-* ❌ WASA is WCAG AAA compliant for all _possible _criteria. For example, video content is outside of project scope, so WCAG AAA video captioning criteria is irrelevant. However, WCAG colour contrast criteria are pertinent through the project, so these parts must be WCAG AAA compliant.
-
 ## Core accessibility requirements
 For the purpose of this section, the A11y ("Accessibility") Project provides a useful checklist for WCAG success criterion [1].
 
 Features listed here here are for well-defined accessibility requirements. These are considered core features because they are well defined in the WCAG and are less likely to accidentally hinder accessibility than novel accessibility features can be.
+
+* ❌ WASA is WCAG AA compliant.
+
+* ❌ WASA is WCAG AAA compliant for all _possible _criteria. For example, video content is outside of project scope, so WCAG AAA video captioning criteria is irrelevant. However, WCAG colour contrast criteria are pertinent through the project, so these parts must be WCAG AAA compliant.
 
 * ❌ WASA produces articles that can be read by a screen reader.
 
@@ -94,6 +94,8 @@ User stories fill a gap in our requirements to illustrate how WASA should look, 
 This section is for specific concerns that are outside of the technical/accessibility scope of the project.
 
 * ❌ Incorporate an allow list/block list to the Flask API to prevent requests to bad webpages (and to optionally always allow requests to some known safe webpages).
+
+* ❌ Incorporate usage statistics on which websites users are querying, including date accessed and some visualization of the data. This could be generated as a report from the API, or it could exist in some port of administrator panel.
 
 * ❌ Incorporate some error JSON templates into the Flask backend for error responses. These are default responses for malformed requests, requests to blocked domains, etc.
 
