@@ -36,7 +36,7 @@ This typeface was selected because it was designed for users with low vision, in
 
 ### Colour contrast for users with visual disabilities
 Each WASA theme is comprised of specialized CSS classes for styling primary, secondary, accent, and highlight. These are each associated with a main background colour and whichever text colour is most appropriate (white or black) to maximize colour contrast:
-❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
+> ❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
 
 To meet WCAG AAA compliance, all text must have a contrast of 5:1 or greater with its background colour for large text, and 7:1 or greater for all other text. We exceed these ratios for every text + background colour combination in all of our themes:
 > ❌ We need a table here to show all of the colour contrast scores for text + background colour and how we obtained them.
