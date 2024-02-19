@@ -34,9 +34,11 @@ Features listed here here are for well-defined accessibility requirements. These
 
 * ❌ All WASA themes pass a colourblindness report.
 
-* ❌ All WASA themes are WCAG AAA compliant in regards to colour contrast.
+* ❌ All WASA themes colour contrast is WCAG AAA compliant for text.
 
-* ❌ WASA provides users with instructions conveyed through text.
+* ❌ All WASA themes colour contrast exceed WCAG AAA compliance for contrast between shapes, in particular, between containers and their parents' background colour.
+
+* ✅  WASA provides users with instructions conveyed through text.
 
 * ❌ WASA provides users with instructions accessible by screen readers.
 
@@ -58,17 +60,17 @@ Features in this section are those that impact the feel of the application, but 
 
 * ❌ WASA provides users with visual feedback when they submit a URL.
 
-* ❌ WASA provides users who have visual disabilities with audio feedback when they submit a URL.
+* ❌ WASA provides users with visual disabilities with accessible feedback when they submit a URL.
 
 * ✅ Provide users with some way of saving their accessibility preferences. This is implemented as a theme switcher.
 
-* ❌ Automatically use light mode or dark mode depending on the user's system settings.
+* ✅  Automatically use light mode or dark mode depending on the user's system settings.
 
-* ❌ If a user has selected a theme in the past, automatically use this theme in the future when the user visits WASA.
+* ✅  If a user has selected a theme in the past, automatically use this theme in the future when the user visits WASA.
 
 * ❌ Provide users with some way of returning to a previously visited target URL.
 
-* ❌ For elements that WASA  cannot scrape, detect that this has occurred and notify the user. For example, videos are outside of the scope of WASA.
+* ❌ For "notable" elements that WASA  cannot scrape, detect that this has occurred and notify the user. For example, videos are outside of the scope of WASA. An element is "notable" if it is likely to provide considerable information in the original article but cannot be displayed in the generated article.
 
 # User personas and user stories
 User stories fill a gap in our requirements to illustrate how WASA should look, feel, and operate from the perspective of our target users. For this purpose, we will:
