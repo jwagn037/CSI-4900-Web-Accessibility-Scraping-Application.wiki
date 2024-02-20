@@ -8,11 +8,11 @@ Claudette, 70, is a retired secondary school teacher residing in an assisted liv
 
 Claudette tries to limit her screen time to 1 hour a day, but she often runs over this time limit as a self-described "tech geek." She rarely requires assistance with using her computer or tablet, except when she uses software that interferes with her disability. On a day-to-day basis, Claudette enjoys browsing the latest tech news, emailing her family and former colleagues, and browsing Facebook. Finally, she regularly uses her tablet for health monitoring apps synced with her smart watch and her pacemaker.
 
-# Persona 2: Carl
+# Persona 2: Matt
 
-Carl, 20, is a third-year university student pursuing his Honours BA in History at the University of Ottawa. Carl experienced progressive loss of vision starting in early childhood into his teens. He is completely blind from the age of 15. He uses a JAWS screen reader with his laptop to complete assignments and readings. Carl is advanced at using the internet and at using his screen reader. When he uses the internet, he uses Google Chrome as his primary browser.
+Matt, 20, is a third-year university student pursuing his Honours BA in History at the University of Ottawa. Matt experienced progressive loss of vision starting in early childhood into his teens. He is completely blind from the age of 15. He uses a JAWS screen reader with his laptop to complete assignments and readings. Matt is advanced at using the internet and at using his screen reader. When he uses the internet, he uses Google Chrome as his primary browser.
 
-It is Carl's dream to work as a sports writer upon graduation. He is an avid consumer of news content, especially hockey news about his family's favourite teams.
+It is Matt's dream to work as a sports writer upon graduation. He is an avid consumer of news content, especially hockey news about his family's favourite teams.
 
 # Persona 3: Russel and Desmond
 
