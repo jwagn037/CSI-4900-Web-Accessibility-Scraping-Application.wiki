@@ -84,11 +84,6 @@ Features in this section are those that impact the feel of the application, but 
 
 * ✅ WASA formatting responds to large viewport devices such as mobile phones.
 
-# User personas and user stories
-User stories fill a gap in our requirements to illustrate how WASA should look, feel, and operate from the perspective of our target users. For this purpose, we will:
-* design user personas.
-* Using these personas, we describe how the user would like to use WASA using user stories.
-
 # Open concerns regarding testing and user privacy
 
 This section is for specific concerns that are outside of the technical/accessibility scope of the project.
