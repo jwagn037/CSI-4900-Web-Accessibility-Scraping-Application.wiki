@@ -1,5 +1,7 @@
 # Goal
-The final project will consist of two main modules. The first modules is a UI framework like Flask or Vue to handle user-side interaction. The second (described here) is the "main module" handling text extraction from target URLs.
+WASA consists of two models. The first module is a frontend module using Angular to provide clients with access to the application. The second module, described here, is a Flask-based web scraping API responsible for scraping target URLs and handling the associated data. 
+
+In particular, we need an API capable of scraping relevant images and text from a target URL and returning this data to the client. This module is also responsible for interfacing with any relevant databases and invalidating old data.
 
 # Challenges in HTML text extraction
 The most technically challenging part of this project is to extract relevant information from articles on the internet. Although we are only scraping a single URL at a time, the HTML makeup of each URL is likely to be unique from the last. Some relevant factors are:
