@@ -98,18 +98,22 @@ Here, we have a unique "root" table for each JSON response, webpage_json. We use
 
 For each webpage_json entry, we maintain an entry in the content table. This entry is associated to many elements. Each element has an index to maintain order. Since an element could represent either a text_element or an image_element, each element is mapped in a one-to-one relationship with a text_element or image_element. An advantage to this approach is that it could be extended to support other element types in the future that have their own complex data associations, for example, video elements.
 
-# Current parsing strategy for textual elements
+# Scraping strategy
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
 
 Next, the API checks if the target webpage's HTML is already saved in a "pseudocache" folder. If it is, then the HTML is read from that folder to reduce the number of queries made to test webpages. If an html file does not exist, then it makes a request using the request Python library and saves the received HTML to the pseudocache. In the pseudocache, each HTML .txt file is named using a SHA-256 hash of the URL to ensure that each document name is legal and unique.
 
-Whether the HTML is read from the pseudocache or by querying the target URL, the API takes the HTML and parses it. At this stage, the Flask API has two modes for parsing the HTML:
+After the required HTML is received, the API parses data according to its type.
+
+## Textual parsing
+
+The Flask API has two modes for parsing the HTML:
 1. BS4 (Beautiful Soup 4) parsing, where all text contained within \<h1\>, \<h2\>, \<h3\>, \<h4\>, \<h5\>, \<h6\> and \<p\> tags are captured from the HTML file. This is a naïve approach to scraping a target URL in the sense that it usually succeeds at capturing all of the relevant text, but it also captures a lot of irrelevant text ("noise.")
 2. Trafilatura parsing, where text is captured using the Trafilatura library. This is an improvement over BS4 alone, because Trafilatura is designed to extract as much relevant text as possible while filtering out noise.
 
 After parsing, the parsed text is passed to a function that converts the captured text into the appropriate JSON format.
 
-# Image parsing
+#& Image parsing
 Many requirements in the project requirements log ("backlog) pertain to image parsing. The JSON format above shows how passing an image in JSON could be achieved by passing along a link to the original parsed image.
 
 Other options exist. We could save the image ourselves, perhaps providing another microservice or by caching the image e.g. in a Redis database. Alternatively, we might want to save images and embed them in the JSON using B64 image encoding. We are really trying to manage a few different competing problems: efficiency, technical debt, digital stewardship (we go out of our way to cache webpages. Shouldn't we also do this for images?), and "future proofing" so that we can develop the frontend separately from the backend as much as possible.
