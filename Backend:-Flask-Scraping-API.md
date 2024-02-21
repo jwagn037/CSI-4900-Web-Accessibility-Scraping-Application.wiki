@@ -88,6 +88,12 @@ Two options we compared were PostgreSQL ("Postgres") and Redis. Postgres is a re
 
 Given these requirements, Postgres is the clear winner since it supports long-term storage and simple cache invalidation by checking a timestamp. Without testing the performance of Postgres vs. Redis for this application, it is also unknown whether the extra hardware requirements for running a Redis instance is justifiable. Properly designed relational databases are already fast. Finally, if performance remains a concern, Redis can be incorporated late in the project in conjunction with the Postgres database.
 
+## Postgres relational design
+
+The Postgres database uses the following relational model:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/04535428-a556-4fa1-9adf-3596a253e31d)
+
 # Current parsing strategy for textual elements
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
 
