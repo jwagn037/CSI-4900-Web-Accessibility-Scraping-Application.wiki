@@ -92,7 +92,7 @@ Given these requirements, Postgres is the clear winner since it supports long-te
 
 The Postgres database uses the following relational model:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/04535428-a556-4fa1-9adf-3596a253e31d)
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/2ee0d912-a447-43a0-b8a2-17728e611d76)
 
 # Current parsing strategy for textual elements
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
