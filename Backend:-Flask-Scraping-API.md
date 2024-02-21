@@ -1,5 +1,5 @@
 # Goal
-WASA consists of two models. The first module is a frontend module using Angular to provide clients with access to the application. The second module, described here, is a Flask-based web scraping API responsible for scraping target URLs and handling the associated data. 
+WASA consists of two modules. The first module is a frontend module using Angular to provide clients with access to the application. The second module, described here, is a Flask-based web scraping API responsible for scraping target URLs and handling the associated data. 
 
 In particular, we need an API capable of scraping relevant images and text from a target URL and returning this data to the client. This module is also responsible for interfacing with any relevant databases and invalidating old data.
 
