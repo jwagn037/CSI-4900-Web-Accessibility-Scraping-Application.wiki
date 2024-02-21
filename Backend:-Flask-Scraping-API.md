@@ -92,7 +92,7 @@ Given these requirements, Postgres is the clear winner since it supports long-te
 
 The Postgres database uses the following relational model:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/88d5ba22-1965-4eb1-bdc6-9e793e92f46e)
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/10ae04ee-16a6-4d42-93ab-8a98f98320f1)
 
 Here, we have a unique "root" table for each JSON response, webpage_json. We use a surrogate key indexed by webpage_association to map the unique webpage_id key of webpage_json to its URL. There are 2 reasons for this. First, this allows us to maintain records associated with a particular URL even if the JSON entry is deleted. Secondly, integer-type primary keys can be faster to search for than a wider address space.
 
