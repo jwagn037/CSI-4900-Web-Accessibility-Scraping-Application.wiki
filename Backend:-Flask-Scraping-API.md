@@ -120,7 +120,7 @@ Other options exist. We could save the image ourselves, perhaps providing anothe
 
 One final concern related to our last problem in the previous paragraph is how we provide alt-text to the caller of the API, since we would like to allow users to get generated alt-text when an image has no good alt-text already. The 'meta-info' tag in the JSON could be used to pass along extra information in case the caller needs to use it for those users.
 
-## Testing tools
+# Testing tools
 Insomnia is an API testing tool I have been using for making manual, ad-hoc queries to the Flask API. Another tool to be considered in the future is Postman, which provides similar features. The correct testing tool for this job should be simple to use but also capable of making multiple automatic queries, so that I can test many API calls across multiple organizations' articles.
 
 One web scraping tool that might be relevant for a wider area test would be Scrapy (to scrape a large sample of articles from the internet), but since verification of each API response still requires inspection by a human, it might be simpler to collate this sample manually.
