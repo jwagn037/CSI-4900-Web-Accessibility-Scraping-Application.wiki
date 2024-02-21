@@ -2,13 +2,15 @@
 The final project will consist of two main modules. The first modules is a UI framework like Flask or Vue to handle user-side interaction. The second (described here) is the "main module" handling text extraction from target URLs.
 
 # Challenges in HTML text extraction
-The most technically challenging part of this project is to extract relevant information from articles on the internet. Although we are only scraping a single URL at a time, the HTML makeup of each URL is likely to be unique from the last. Some website design choices which are relevant to this project are:
+The most technically challenging part of this project is to extract relevant information from articles on the internet. Although we are only scraping a single URL at a time, the HTML makeup of each URL is likely to be unique from the last. Some relevant factors are:
 
 * Whether a website is static of dynamic. Static websites are usually easier to scrape since their resources are returned to the requester as a bundle of HTML, CSS, and JS files, whereas dynamic websites are harder to scrape because their content can change during runtime. [1]
 
 * Whether a website employs "lazy loading." Lazy loading is a technique where critical elements of a webpage are loaded immediately so that the webpage can appear to load faster, before then some trigger (usually user input like scrolling) causes the rest of the webpage to load. Naively scraping these websites could result in WASA missing relevant information, for example if parts of the article itself are lazily loaded. One common workaround to this problem is to pre-load the website in a scraper running a headless (no browser) web session of the website [2]
 
-* Whether a website was developed "by hand" (where a human decided how to structure the HTML) or with a frontend framework. Depending on how the website is developed, the HTML structure for elements on the page are different.
+* How a website was developed. Web frameworks such as Angular, React, and Vue may have a different HTML framework compared to a website developed "by hand."
+
+* Whether a website has malformed HTML.
 
 * What is the best way to handle different website structures, i.e. what is there on a website to differentiate article text, headers, pictures, and other relevant content from extraneous details (advertisements, other article anchors, etc.)?
 
