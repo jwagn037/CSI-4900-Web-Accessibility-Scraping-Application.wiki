@@ -51,9 +51,9 @@ Navigate to the frontend Angular project folder. This is at /frontend/WASA-front
 Start the project:
 `ng serve --open`
 
-Navigate to http://localhost:4200/ in a web browser:
+Navigate to http://localhost:4200/ in a web browser. You will see the light or dark theme version of the project depending on your computer's theme settings. The following is an example of the light theme:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/c16e23e2-bd13-4ee1-859d-19de540b2227)
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/35f5b46c-cd92-416f-9a6e-2c3bc38133ae)
 
 Dependencies for this Angular project are located at frontend -> WASA-frontend -> src -> package.json and can be installed by navigating the project folder and running:
 `npm install`
