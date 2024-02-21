@@ -22,7 +22,7 @@ Several Python libraries exist for scaping web-based content. Some of these that
 
 One disadvantage to using Beautiful Soup for scraping data is that it includes a lot of noise in the data it scrapes (e.g. irrelevant header text.) Therefore, we incorporated Trafilatura, a Python text extraction library designed to extract relevant text from a webpage.
 
-## RESTful API
+# RESTful API
 The Flask module shall be a RESTful API capable of scraping webpages from a given target URL, returning data in JSON to be consumed by the frontend module. There are several ways the data could be structured, but our basic use case involves just headers, sub-headers, and text. The JSON format used now is of the form:
 
 ```
@@ -63,7 +63,32 @@ The Flask module shall be a RESTful API capable of scraping webpages from a give
 }
 ```
 
-## Current parsing strategy for textual elements
+# Database design
+
+## Database selection
+
+Scraping webpages politely necessitates some method for caching previous requests. In an early mockup of the project, our cache solution was a simple "pseudocache" folder where the API would read/write retrieved HTML pages to. Webpages are saved using the SHA-256 encryption of their URL, meaning that each filename is unique and legal. Using this solution, we could make a single request to a webpage for its HTML and then use this HTML for each subsequent request for the same URL.
+
+This approach is simple, fast, and inelegant. It provides no structure for associating HTML webpages with its images, and it provides no mechanism for invalidating old data. We also waste time and storage space. Why are we re-processing requests from HTML after we have done this work in the first request? Why are we saving the whole HTML file when we only return a subset of this data to the client?
+
+We needed a better solution. These are the requirements we decided the cache needed to satisfy:
+1. The cache must we capable of storing previously constructed JSON responses, such that all related content elements are clearly associated with the request.
+2. The cache must be capable of storing both images and textual data.
+3. The cache must store some bare-level usage data, in particular, which websites users are requesting and when these websites were requested.
+4. The cache must provide some means for invalidating old responses (however, it does not need to do this automatically. Incorporating this is considered a stretch goal.)
+
+Two options we compared were PostgreSQL ("Postgres") and Redis. Postgres is a relational database management system selected for its close compliance with SQL standards, whereas Redis is an in-memory data store that was selected for its speed and extensive caching capabilities. With our requirements in mind, we can make some salient comparisons:
+
+| Requirement |                                                                                             PostgreSQL                                                                                            |                                                              Redis                                                              |
+|:-----------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------:|
+|      1      |                                            Postgres is capable of this, but we would need to develop a relational architecture to store JSON properly.                                            |                Implementing this is easier with Redis, because Redis has native support for storing JSON strings.               |
+|      2      |                                              Textual data is easy to store. Images could be stored as Base64 strings, as paths, or in a Blob object.                                              |                                    The same considerations exist for Redis as with Postgres.                                    |
+|      3      | SQL is designed for long-term storage. With the appropriate database structure for collecting usage statistics, we can collect whatever data we want over whatever period of time we have stored. | Redis is not intended for long-term storage, so it could only provide short-term statistics about whatever is currently cached. |
+|      4      |                                                             This can be achieved simply by attaching a timestamp to each JSON object.                                                             |        Redis has extensive cache invalidation support. The only data we would want to store in Redis would be fresh data.       |
+
+Given these requirements, Postgres is the clear winner since it supports long-term storage and simple cache invalidation by checking a timestamp. Without testing the performance of Postgres vs. Redis for this application, it is also unknown whether the extra hardware requirements for running a Redis instance is justifiable. Properly designed relational databases are already fast. Finally, if performance remains a concern, Redis can be incorporated late in the project in conjunction with the Postgres database.
+
+# Current parsing strategy for textual elements
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
 
 Next, the API checks if the target webpage's HTML is already saved in a "pseudocache" folder. If it is, then the HTML is read from that folder to reduce the number of queries made to test webpages. If an html file does not exist, then it makes a request using the request Python library and saves the received HTML to the pseudocache. In the pseudocache, each HTML .txt file is named using a SHA-256 hash of the URL to ensure that each document name is legal and unique.
@@ -74,7 +99,7 @@ Whether the HTML is read from the pseudocache or by querying the target URL, the
 
 After parsing, the parsed text is passed to a function that converts the captured text into the appropriate JSON format.
 
-## Image parsing
+# Image parsing
 Many requirements in the project requirements log ("backlog) pertain to image parsing. The JSON format above shows how passing an image in JSON could be achieved by passing along a link to the original parsed image.
 
 Other options exist. We could save the image ourselves, perhaps providing another microservice or by caching the image e.g. in a Redis database. Alternatively, we might want to save images and embed them in the JSON using B64 image encoding. We are really trying to manage a few different competing problems: efficiency, technical debt, digital stewardship (we go out of our way to cache webpages. Shouldn't we also do this for images?), and "future proofing" so that we can develop the frontend separately from the backend as much as possible.
