@@ -92,7 +92,11 @@ Given these requirements, Postgres is the clear winner since it supports long-te
 
 The Postgres database uses the following relational model:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ee1ab7d3-0de4-4ec8-9a01-15c085e40520)
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/88d5ba22-1965-4eb1-bdc6-9e793e92f46e)
+
+Here, we have a unique "root" table for each JSON response, webpage_json. We use a surrogate key indexed by webpage_association to map the unique webpage_id key of webpage_json to its URL. There are 2 reasons for this. First, this allows us to maintain records associated with a particular URL even if the JSON entry is deleted. Secondly, integer-type primary keys can be faster to search for than a wider address space.
+
+For each webpage_json entry, we maintain an entry in the content table. This entry is associated to many elements. Each element has an index to maintain order. Since an element could represent either a text_element or an image_element, each element is mapped in a one-to-one relationship with a text_element or image_element. An advantage to this approach is that it could be extended to support other element types in the future that have their own complex data associations, for example, video elements.
 
 # Current parsing strategy for textual elements
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
