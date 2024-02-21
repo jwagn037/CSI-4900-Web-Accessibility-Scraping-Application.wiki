@@ -16,10 +16,11 @@ The most technically challenging part of this project is to extract relevant inf
 
 * What is the best way to handle different website structures, i.e. what is there on a website to differentiate article text, headers, pictures, and other relevant content from extraneous details (advertisements, other article anchors, etc.)?
 
-# Ideas for overcoming these challenges
-* Some tools might be better-suited to different types of content or to different frameworks. One approach could be to identify different use cases as above (i.e. organize this challenge into sub-challenges: "scrape a static website," "scrape a dynamic website," "website deployed with React," etc.) and develop code that (1) identifies which case we are in (2) runs scraper code tailors to that use case. Two clear downsides to this approach is that it would be impossible to cover every use case (what if there are use-cases we did not consider?) in addition to increased workload from needing to tailor code to each use case.
+# Technologies used
 
-* Use a combination of libraries to capture and scrape content. Selenium is one library we initially disregarded because capturing content with this tool needs to be tailored to each webpage, however, it might be useful to load a page in Selenium before scraping that content with another tool (the tool we chose to start with was Beautiful Soup.)
+Several Python libraries exist for scaping web-based content. Some of these that we considered were Selenium, Scrapy, and Beautiful Soup. Beautiful Soup was chosen as the basis for the API for its "no-frills" offerings, allowing us to rapidly prototype a mockup of the project.
+
+One disadvantage to using Beautiful Soup for scraping data is that it includes a lot of noise in the data it scrapes (e.g. irrelevant header text.) Therefore, we incorporated Trafilatura, a Python text extraction library designed to extract relevant text from a webpage.
 
 ## RESTful API
 The Flask module shall be a RESTful API capable of scraping webpages from a given target URL, returning data in JSON to be consumed by the frontend module. There are several ways the data could be structured, but our basic use case involves just headers, sub-headers, and text. The JSON format used now is of the form:
