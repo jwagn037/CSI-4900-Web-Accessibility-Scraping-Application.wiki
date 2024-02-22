@@ -98,6 +98,10 @@ Here, we have a unique "root" table for each JSON response, webpage_json. We use
 
 For each webpage_json entry, we maintain an entry in the content table. This entry is associated to many elements. Each element has an index to maintain order. Since an element could represent either a text_element or an image_element, each element is mapped in a one-to-one relationship with a text_element or image_element. An advantage to this approach is that it could be extended to support other element types in the future that have their own complex data associations, for example, video elements.
 
+After choosing some (sane) Postgres datatypes and new column names to comply with Postgres, we get:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/329394ed-c484-42b9-a705-2fb91bf7262a)
+
 # Scraping strategy
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
 
