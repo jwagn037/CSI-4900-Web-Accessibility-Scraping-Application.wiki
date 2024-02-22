@@ -92,15 +92,11 @@ Given these requirements, Postgres is the clear winner since it supports long-te
 
 The Postgres database uses the following relational model:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/10ae04ee-16a6-4d42-93ab-8a98f98320f1)
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/295b375a-f79a-4a44-a025-d2edce42f809)
 
-Here, we have a unique "root" table for each JSON response, webpage_json. We use a surrogate key indexed by webpage_association to map the unique webpage_id key of webpage_json to its URL. There are 2 reasons for this. First, this allows us to maintain records associated with a particular URL even if the JSON entry is deleted. Secondly, integer-type primary keys can be faster to search for than a wider address space.
+Here, we have a unique "root" table for each JSON response, webpage_json. We use another table webpage_src to map each webpage_json.webpage_id to its source URL. There are 2 reasons for this. First, this allows us to maintain entries in request_record for a particular URL even if the original JSON response is deleted. Secondly, integer-type primary keys can be faster to search for than if we used the URL for the primary key of webpage_json.
 
-For each webpage_json entry, we maintain an entry in the content table. This entry is associated to many elements. Each element has an index to maintain order. Since an element could represent either a text_element or an image_element, each element is mapped in a one-to-one relationship with a text_element or image_element. An advantage to this approach is that it could be extended to support other element types in the future that have their own complex data associations, for example, video elements.
-
-After choosing some (sane) Postgres datatypes and new column names to comply with Postgres, we get:
-
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/329394ed-c484-42b9-a705-2fb91bf7262a)
+We associate many elements with each webpage_json entry. Each element has an index to maintain order. Since an element could represent either a text_element or an image_element, each element is mapped in a one-to-one relationship with a text_element or image_element. An advantage to this approach is that it could be extended to support other element types in the future that would need to store different data than text elements or images, for example, if we added support for video elements.
 
 # Scraping strategy
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
