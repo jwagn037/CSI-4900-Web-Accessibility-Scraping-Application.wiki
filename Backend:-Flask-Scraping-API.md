@@ -67,17 +67,19 @@ The Flask module shall be a RESTful API capable of scraping webpages from a give
 
 ## Database selection
 
-Scraping webpages politely necessitates some method for caching previous requests. In an early mockup of the project, our cache solution was a simple "pseudocache" folder where the API would read/write retrieved HTML pages to. Webpages are saved using the SHA-256 encryption of their URL, meaning that each filename is unique and legal. Using this solution, we could make a single request to a webpage for its HTML and then use this HTML for each subsequent request for the same URL.
+Scraping webpages requires us to save information received by our previous requests: it is impolite to query a webpage 100 times when 1 request would do.
+
+In an early mockup of the project, our cache solution was a simple "pseudocache" folder where the API would read/write retrieved HTML pages to using Python's os module. Webpage files were named using the SHA-256 encryption of their URL such that each filename is unique and legal. Using this solution, we could make a single request to a webpage for its HTML, and then use this HTML for each subsequent request for the same URL. An incidental advantage of this approach is that because we save the received HTML, it could be re-processed using many different parsing libraries.
 
 This approach is simple, fast, and inelegant. It provides no structure for associating HTML webpages with its images, and it provides no mechanism for invalidating old data. We also waste time and storage space. Why are we re-processing requests from HTML after we have done this work in the first request? Why are we saving the whole HTML file when we only return a subset of this data to the client?
 
-We needed a better solution. These are the requirements we decided the cache needed to satisfy:
+We needed a better solution. These are the requirements we decided a replacement for the pseudocache needed to satisfy:
 1. The cache must we capable of storing previously constructed JSON responses, such that all related content elements are clearly associated with the request.
 2. The cache must be capable of storing both images and textual data.
 3. The cache must store some bare-level usage data, in particular, which websites users are requesting and when these websites were requested.
 4. The cache must provide some means for invalidating old responses (however, it does not need to do this automatically. Incorporating this is considered a stretch goal.)
 
-Two options we compared were PostgreSQL ("Postgres") and Redis. Postgres is a relational database management system selected for its close compliance with SQL standards, whereas Redis is an in-memory data store that was selected for its speed and extensive caching capabilities. With our requirements in mind, we can make some salient comparisons:
+Two options we compared were PostgreSQL ("Postgres") and Redis. Postgres is a relational database management system selected for consideration because of its close compliance with SQL standards, whereas Redis is an in-memory data store that was selected for its speed and extensive caching capabilities. With our requirements in mind, we can make some salient comparisons:
 
 | Requirement |                                                                                             PostgreSQL                                                                                            |                                                              Redis                                                              |
 |:-----------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------:|
@@ -86,9 +88,9 @@ Two options we compared were PostgreSQL ("Postgres") and Redis. Postgres is a re
 |      3      | SQL is designed for long-term storage. With the appropriate database structure for collecting usage statistics, we can collect whatever data we want over whatever period of time we have stored. | Redis is not intended for long-term storage, so it could only provide short-term statistics about whatever is currently cached. |
 |      4      |                                                             This can be achieved simply by attaching a timestamp to each JSON object.                                                             |        Redis has extensive cache invalidation support. The only data we would want to store in Redis would be fresh data.       |
 
-Given these requirements, Postgres is the clear winner since it supports long-term storage and simple cache invalidation by checking a timestamp. Without testing the performance of Postgres vs. Redis for this application, it is also unknown whether the extra hardware requirements for running a Redis instance is justifiable. Properly designed relational databases are already fast. Finally, if performance remains a concern, Redis can be incorporated late in the project in conjunction with the Postgres database.
+Given these requirements, Postgres is the clear winner since it supports both long-term storage and simple cache invalidation by checking a timestamp. Without testing the performance of Postgres vs. Redis for this application, it is also unknown whether the extra hardware requirements for running a Redis instance is justifiable. Properly designed relational databases are already fast. Finally, if performance remains a concern, Redis can be incorporated late in the project in conjunction with the Postgres database.
 
-## Postgres relational design
+## Postgres relational database design
 
 The Postgres database uses the following relational model:
 
@@ -97,6 +99,21 @@ The Postgres database uses the following relational model:
 Here, we have a unique "root" table for each JSON response, webpage_json. We use another table webpage_src to map each webpage_json.webpage_id to its source URL. There are 2 reasons for this. First, this allows us to maintain entries in request_record for a particular URL even if the original JSON response is deleted. Secondly, integer-type primary keys can be faster to search for than if we used the URL for the primary key of webpage_json.
 
 We associate many elements with each webpage_json entry. Each element has an index to maintain order. Since an element could represent either a text_element or an image_element, each element is mapped in a one-to-one relationship with a text_element or image_element. An advantage to this approach is that it could be extended to support other element types in the future that would need to store different data than text elements or images, for example, if we added support for video elements.
+
+## Integration with the main API
+
+To make queries to the database, we used psycogp2, a popular PostgreSQL adapter for making PostgreSQL queries using Python [3]. All of the database logic for the project is kept separate from the core scraping logic in app.py by placing the functions needed to read and write to the database in a separate wasa_db_handler.py module. Enforcing this is up to the programmer: since Python does not have true private methods, we follow the convention that functions intended as private begin with underscores.
+
+The database handler module has two "public" methods used by app.py. One method is used to read from the database, and another to write to it. The following diagram describes how the entire system works together:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/6c787a41-edd3-4e0f-8ee1-05901f108138)
+
+Designing the database handler like this allows for seamlessly switching from the pseudocache solution to using the relational database because only minimal changes in app.py are necessary for the API to use the new database.
+
+The Postgres database is noticeably faster than the pseudocache solution, both for data we save the first time _and_ data we read from the cache. There are multiple possible reasons for this:
+1. SHA256 hashing is an expensive operation. Whenever we accessed or saved data to the pseudocache, we needed to calculate the SHA256 hash for the requested URL.
+2. Parsing HTML is an expensive operation. Saving the HTML associated with a webpage allows us to re-process data using the same URL, but it also means that we are parsing data multiple times when we do not need to. The Postgres database only stores parsed data.
+3. Reading from the filesystem _can_ be slower than querying a database.
 
 # Scraping strategy
 When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
@@ -113,7 +130,7 @@ The Flask API has two modes for parsing the HTML:
 
 After parsing, the parsed text is passed to a function that converts the captured text into the appropriate JSON format.
 
-#& Image parsing
+## Image parsing
 Many requirements in the project requirements log ("backlog) pertain to image parsing. The JSON format above shows how passing an image in JSON could be achieved by passing along a link to the original parsed image.
 
 Other options exist. We could save the image ourselves, perhaps providing another microservice or by caching the image e.g. in a Redis database. Alternatively, we might want to save images and embed them in the JSON using B64 image encoding. We are really trying to manage a few different competing problems: efficiency, technical debt, digital stewardship (we go out of our way to cache webpages. Shouldn't we also do this for images?), and "future proofing" so that we can develop the frontend separately from the backend as much as possible.
@@ -128,3 +145,5 @@ One web scraping tool that might be relevant for a wider area test would be Scra
 [1] https://www.promptcloud.com/blog/data-extraction-from-dynamic-websites-challenges-and-solutions/
 
 [2] https://blog.diffbot.com/hardest-pages-to-web-scrape-with-workarounds/#lazy
+
+[3] https://pypi.org/project/psycopg2/
