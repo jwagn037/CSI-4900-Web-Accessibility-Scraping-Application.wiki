@@ -11,6 +11,10 @@ Features in this section are for those concerning the core function of WASA. The
 
 * ✅ WASA must display scraped textual content to the user.
 
+* ✅ WASA must cache previously parsed requests in a format that can be returned upon future requests for the same URL.
+
+* ❌ The WASA cache must invalidate old cached responses based on the age of the old cache.
+
 * ❌ WASA must be capable of scraping relevant images from a target URL.
 
 * ❌ WASA must display scraped images to the user.
@@ -56,8 +60,7 @@ Features listed in this section are for ideas that are harder to implement, in t
 
 * ❌ WASA provides users with a built-in screen reader.
 
-* ❌ Features described in this section must be selected by the user for them to be used. Otherwise, these features are disabled.
-> The purpose of this requirement is to not interfere with accessibility tools the user is already using. For example, WASA's screen reader function could interfere with the proper operation of a user's preferred screen reader.
+* ❌ Accessibility features that are not described in WCAG do not interfere with common accessibility tools the user might already be using. For example: a built-in screen reader function must not interfere with the proper functionality of a user's screen reader used to access WASA.
 
 ## Other "nice to haves"
 Features in this section are those that impact the feel of the application, but are not vital for its technical effectiveness (e.g. functional performance metrics) or accessibility.
@@ -74,7 +77,7 @@ Features in this section are those that impact the feel of the application, but 
 
 * ❌ Provide users with some way of returning to a previously visited target URL.
 
-* ❌ For "notable" elements that WASA  cannot scrape, detect that this has occurred and notify the user. For example, videos are outside of the scope of WASA. An element is "notable" if it is likely to provide considerable information in the original article but cannot be displayed in the generated article.
+* ❌ For "notable" elements that WASA cannot scrape, detect that this has occurred and notify the user. For example, videos are outside of the scope of WASA. An element is "notable" if it is likely to provide considerable information in the original article but cannot be displayed in the generated article.
 
 ## User Interface requirements
 
@@ -88,7 +91,9 @@ Features in this section are those that impact the feel of the application, but 
 
 This section is for specific concerns that are outside of the technical/accessibility scope of the project.
 
-* ❌ Incorporate an allow list/block list to the Flask API to prevent requests to bad webpages (and to optionally always allow requests to some known safe webpages).
+* ❌ Incorporate a block list to the Flask API to disallow requests to webpage on the block list.
+
+* ❌ Incorporate an allow list to the Flask API to allow requests to webpages on the allow list.
 
 * ❌ Incorporate usage statistics on which websites users are querying, including date accessed and some visualization of the data. This could be generated as a report from the API, or it could exist in some port of administrator panel.
 
@@ -103,10 +108,12 @@ This section is for specific concerns that are outside of the technical/accessib
 
 * ❓ What information should WASA cache about users? How are users informed about this so that they know what happens with their data?
 > ❗ This has regulatory implications e.g. with GDPR compliance for European users.
+> ✅ The WASA cache does not collect data on users. It does collect basic usage statistics: in particular, which websites were requested and when these websites were requested.
 
 * ❓ Is there a best practice for insulating users from data collected by WASA? For example, it may be necessary to cache webpages users visit. What user data SHOULD WASA save, and what SHOULD it NOT save?
+> ❗ See "requirement" above.
 
-❓ Many features so far are focused on just vision impairment. Are there features that could help other users
+❓ Many features so far are focused on just vision impairment. Are there features that could help other users?
 > There must be existing literature on this.
 
 # References
