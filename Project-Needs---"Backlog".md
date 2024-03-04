@@ -15,9 +15,11 @@ Features in this section are for those concerning the core function of WASA. The
 
 * ❌ The WASA cache must invalidate old cached responses based on the age of the old cache.
 
-* ❌ WASA must be capable of scraping relevant images from a target URL.
+* ✅ WASA must be capable of scraping relevant images from a target URL.
 
-* ❌ WASA must display scraped images to the user.
+* ✅ WASA must display scraped images to the user.
+
+* ❌ WASA must include relevant alt-text for displayed images.
 
 ## Core accessibility requirements
 For the purpose of this section, the A11y ("Accessibility") Project provides a useful checklist for WCAG success criterion [1].
@@ -38,9 +40,9 @@ Features listed here here are for well-defined accessibility requirements. These
 
 * ❌ WASA can be used using a keyboard only.
 
-* ❌ WASA provides a textual equivalent for scraped images.
+* ❌ WASA provides alt-text for scraped images.
 
-* ❌ All WASA themes pass a colourblindness report.
+* ❌ All WASA themes pass a colour blindness report.
 
 * ❌ All WASA themes colour contrast is WCAG AAA compliant for text.
 
@@ -87,13 +89,27 @@ Features in this section are those that impact the feel of the application, but 
 
 * ✅ WASA formatting responds to large viewport devices such as mobile phones.
 
-# Open concerns regarding testing and user privacy
+# Low-priority items
 
-This section is for specific concerns that are outside of the technical/accessibility scope of the project.
+This section is for specific concerns that are arguably outside of the scope of the project, but would also be nice if I have the time.
+
+## Admin Panel
+* ❌ WASA provides an admin panel.
+
+* ❌ The WASA admin panel (WASAAP) provides a GUI for shallow delete and deep delete operations on specific stored webpages.
+
+* ❌ WASAAP provides a GUI for modifying the allow list.
+
+* ❌ WASAAP provides a GUI for modifying the blocklist list.
+
+* ❌ WASAAP provides a GUI for modifying the adserver list.
+
+## Miscellaneous tasks
 
 * ❌ Incorporate a block list to the Flask API to disallow requests to webpage on the block list.
 
 * ❌ Incorporate an allow list to the Flask API to allow requests to webpages on the allow list.
+> WASA includes a module for loading an adserver list, blocklist, and allowlist from memory. Incorporating these into the rest of the application is trivial, but low concern.
 
 * ❌ Incorporate usage statistics on which websites users are querying, including date accessed and some visualization of the data. This could be generated as a report from the API, or it could exist in some port of administrator panel.
 
