@@ -30,12 +30,10 @@ In addition, two service classes exist to facilitate different operations by Url
 WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version of the WCAG standard [1]. These sections contain checklists demonstrating how WASA complies with these accessibility standards. Each section corresponds to a WCAG 2.2 section, organized in the order they appear in the guideline and grouped in order of A, AA, and AAA compliance.
 
 ### 1.1.1 [Level A] Non-text Content
+> Non-text content that is presented to the user has a text alternative that serves the equivalent purpose, with some exceptions.
 
-### 1.2.1 [Level A] Audio-only and Video-only (Pre-recorded)
-
-### 1.2.2 [Level A] Captions (Pre-recorded)
-
-### 1.2.3 [Level A] Audio Description or Media Alternative (Pre-recorded)
+### 1.2: Time-based media ✅ 
+This WCAG section primarily pertains to audiovisual content, including requirements for providing equivalent alternatives to this content. WASA does not support audiovisual media, and is thus compliant with the entire section.
 
 ### 1.3.1 [Level A] Info and Relationships
 
@@ -91,10 +89,6 @@ WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version 
 
 ### 4.1.2 [Level A] Name, Role, Value
 
-### 1.2.4 [Level AA] Captions (Live)
-
-### 1.2.5 [Level AA] Audio Description (Prerecorded)
-
 ### 1.3.4 [Level AA] Orientation
 
 ### 1.3.5 [Level AA] Identify Input Purpose
@@ -138,14 +132,6 @@ WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version 
 ### 3.3.8 [Level AA] Accessible Authentication (Minimum)
 
 ### 4.1.3 [Level AA] Status Messages
-
-### 1.2.6 [Level AAA] Sign Language (Prerecorded)
-
-### 1.2.7 [Level AAA] Extended Audio Description (Prerecorded)
-
-### 1.2.8 [Level AAA] Media Alternative (Prerecorded)
-
-### 1.2.9 [Level AAA] Audio-only (Live)
 
 ### 1.3.6 [Level AAA] Identify Purpose
 
