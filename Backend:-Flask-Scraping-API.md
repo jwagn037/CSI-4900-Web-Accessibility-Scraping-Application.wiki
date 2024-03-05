@@ -131,11 +131,11 @@ The Flask API has two modes for parsing the HTML:
 After parsing, the parsed text is passed to a function that converts the captured text into the appropriate JSON format.
 
 ## Image parsing
-Many requirements in the project requirements log ("backlog) pertain to image parsing. The JSON format above shows how passing an image in JSON could be achieved by passing along a link to the original parsed image.
+Images are encoded in base64 before being saved to the database or served to the requester as JSON. Trafilatura conveniently offers an option for scraping relevant images at the same time we scrape text, but using this alone includes some noise (mainly pertaining to the webpage itself: author headshots, website logos, etc.) 
 
-Other options exist. We could save the image ourselves, perhaps providing another microservice or by caching the image e.g. in a Redis database. Alternatively, we might want to save images and embed them in the JSON using B64 image encoding. We are really trying to manage a few different competing problems: efficiency, technical debt, digital stewardship (we go out of our way to cache webpages. Shouldn't we also do this for images?), and "future proofing" so that we can develop the frontend separately from the backend as much as possible.
+To remove this noise, we apply some heuristics suggested by the literature review of [4] taking into account the size, number of pixels, and aspect ratio of each image. In the API, this is a simple linter function that amends the JSON provided by the database before returning the data to the user.
 
-One final concern related to our last problem in the previous paragraph is how we provide alt-text to the caller of the API, since we would like to allow users to get generated alt-text when an image has no good alt-text already. The 'meta-info' tag in the JSON could be used to pass along extra information in case the caller needs to use it for those users.
+Alt-text is saved to the database if it is available on the original image. The database includes a field identifying what "type" of alt-text is stored. The purpose for this is that we may want to expand the capability of the application to generate alt-text for the user.
 
 # Testing tools
 Insomnia is an API testing tool I have been using for making manual, ad-hoc queries to the Flask API. Another tool to be considered in the future is Postman, which provides similar features. The correct testing tool for this job should be simple to use but also capable of making multiple automatic queries, so that I can test many API calls across multiple organizations' articles.
@@ -147,3 +147,5 @@ One web scraping tool that might be relevant for a wider area test would be Scra
 [2] https://blog.diffbot.com/hardest-pages-to-web-scrape-with-workarounds/#lazy
 
 [3] https://pypi.org/project/psycopg2/
+
+[4] http://www.jetwi.us/uploadfile/2014/1210/20141210032207869.pdf
