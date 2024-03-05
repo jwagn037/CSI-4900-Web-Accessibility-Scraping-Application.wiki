@@ -39,35 +39,57 @@ WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version 
 
 ### 1.3.1 [Level A] Info and Relationships
 
-### 1.3.2 [Level A] 
+### 1.3.2 [Level A] Meaningful Sequence
 
-### 1.3.3 [Level A] 
+### 1.3.3 [Level A] Sensory Characteristics
 
-### 1.4.1 [Level A] 
+### 1.4.1 [Level A] Use of Color
 
-### 1.4.2 [Level A] 
+### 1.4.2 [Level A] Audio Control
 
-### 2.1.1 [Level A] 
+### 2.1.1 [Level A] Keyboard
 
-### 2.1.2 [Level A] 
+### 2.1.2 [Level A] No Keyboard Trap
 
-### 2.1.4 [Level A] 
+### 2.1.4 [Level A] Character Key Shortcuts
 
-### 2.2.1 [Level A] 
+### 2.2.1 [Level A] Timing Adjustable
 
-### 2.2.2 [Level A] 
+### 2.2.2 [Level A] Pause, Stop, Hide
 
-### 2.3.1 [Level A] 
+### 2.3.1 [Level A] Three Flashes of Below Threshold
 
-### 2.4.1 [Level A] 
+### 2.4.1 [Level A] Bypass Blocks
 
-### 2.4.2 [Level A] 
+### 2.4.2 [Level A] Page Titled
 
-### 2.4.2 [Level A] 
+### 2.4.3 [Level A] Focus Order
 
-### 2.4.2 [Level A] 
+### 2.4.4 [Level A] Link Purpose (In Context)
 
-### 2.4.2 [Level A] 
+### 2.5.1 [Level A] Pointer Gestures
+
+### 2.5.2 [Level A] Pointer Cancellation
+
+### 2.5.3 [Level A] Label in Name
+
+### 2.5.4 [Level A] Motion Actuation
+
+### 3.1.1 [Level A] Language of Page
+
+### 3.2.1 [Level A] On Focus
+
+### 3.2.2 [Level A] On Input
+
+### 3.2.6 [Level A] Consistent Help
+
+### 3.3.1 [Level A] Error Identification
+
+### 3.3.2 [Level A] Labels of Instructions
+
+### 3.3.7 [Level A] Redundant Entry
+
+### 4.1.2 [Level A] Name, Role, Value
 
 ## Font
 Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
