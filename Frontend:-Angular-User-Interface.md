@@ -222,5 +222,9 @@ One area where we exceed the WCAG AAA standard is by ensuring that there is also
 > ❌ todo -- this has special considerations and might necessitate its own theming options [3]
 
 # Citations
-[1] https://brailleinstitute.org/freefont (Accessed 29 January 2024)
-[2] https://www.accessibilitychecker.org/blog/color-blind-accessibility/ (Accessed 19 February 2024)
+
+[1] https://www.w3.org/TR/WCAG22/
+
+[2] https://brailleinstitute.org/freefont (Accessed 29 January 2024)
+
+[3] https://www.accessibilitychecker.org/blog/color-blind-accessibility/ (Accessed 19 February 2024)
