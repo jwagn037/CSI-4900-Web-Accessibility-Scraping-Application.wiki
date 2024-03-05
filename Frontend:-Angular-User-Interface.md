@@ -119,9 +119,25 @@ WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version 
 
 ### 2.4.7 [Level AA] Focus Visible
 
-### 2.4.7 [Level AA] 
+### 2.4.11 [Level AA] Focus Not Obscured (Minimum)
 
-### 2.4.7 [Level AA] 
+### 2.5.7 [Level AA] Dragging Movements
+
+### 2.5.8 [Level AA] Target Size (Minimum)
+
+### 3.1.2 [Level AA] Language of Parts
+
+### 3.2.3 [Level AA] Consistent Navigation
+
+### 3.2.4 [Level AA] Consistent Identification
+
+### 3.3.3 [Level AA] Error Suggestion
+
+### 3.3.4 [Level AA] Error Prevention (Legal, Financial, Data)
+
+### 3.3.8 [Level AA] Accessible Authentication (Minimum)
+
+### 4.1.3 [Level AA] Status Messages
 
 ## Font
 Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
