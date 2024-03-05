@@ -139,6 +139,66 @@ WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version 
 
 ### 4.1.3 [Level AA] Status Messages
 
+### 1.2.6 [Level AAA] Sign Language (Prerecorded)
+
+### 1.2.7 [Level AAA] Extended Audio Description (Prerecorded)
+
+### 1.2.8 [Level AAA] Media Alternative (Prerecorded)
+
+### 1.2.9 [Level AAA] Audio-only (Live)
+
+### 1.3.6 [Level AAA] Identify Purpose
+
+### 1.4.6 [Level AAA] Contrast (Enhanced)
+
+### 1.4.7 [Level AAA] Low or No Background Audio
+
+### 1.4.8 [Level AAA] Visual Presentation
+
+### 1.4.9 [Level AAA] Images of Text (No Exception)
+
+### 2.1.3 [Level AAA] Keyboard (No Exception)
+
+### 2.2.3 [Level AAA] No Timing
+
+### 2.2.4 [Level AAA] Interruptions
+
+### 2.2.5 [Level AAA] Re-authenticating
+
+### 2.2.6 [Level AAA] Timeouts
+
+### 2.3.2 [Level AAA] Three Flashes
+
+### 2.3.3 [Level AAA] Animation from Interactions
+
+### 2.4.8 [Level AAA] Location
+
+### 2.4.9 [Level AAA] Link Purpose (Link Only)
+
+### 2.4.12 [Level AAA] Focus Not Obscured (Enhanced)
+
+### 2.4.13 [Level AAA] Focus Appearance
+
+### 2.5.5 [Level AAA] Section Headings
+
+### 2.5.6 [Level AAA] Concurrent Input Mechanisms
+
+### 3.1.3 [Level AAA] Unusual Words
+
+### 3.1.4 [Level AAA] Pronunciation
+
+### 3.1.5 [Level AAA] Reading Level
+
+### 3.1.6 [Level AAA] Pronunciation
+
+### 3.2.5 [Level AAA] Change on Request
+
+### 3.3.5 [Level AAA] Help
+
+### 3.3.6 [Level AAA] Error Prevention (All)
+
+### 3.3.9 [Level AAA] Accessible Authentication (Enhanced)
+
 ## Font
 Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
 
