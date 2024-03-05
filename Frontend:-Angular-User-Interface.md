@@ -24,17 +24,61 @@ In addition, two service classes exist to facilitate different operations by Url
 * HandleUrlService: handles click events on the submission form by checking that the URL is valid. Sometimes we repeat ourselves elsewhere for simple URL checks, but alerts are made solely through this service to avoid duplication.
 * ConfigService: handles (1) communication between the Angular application and the Flask API by by making GET requests in the appropriate format to receive JSON, and (2) passing of data between UrlSubmissionForm and DynamicArticle. This is a shared singleton service; queries by UrlSubmissionForm update the service's internal state to store the JSON returned by the last Flask API request and DynamicArticle subscribes to the service to get the stored JSON. This JSON is used by DynamicArticle to build its HTML on the SPA.
 
-## Accessibility features
-### Font
+# Accessibility
+## WCAG 2.2
+
+WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version of the WCAG standard [1]. These sections contain checklists demonstrating how WASA complies with these accessibility standards. Each section corresponds to a WCAG 2.2 section, organized in the order they appear in the guideline and grouped in order of A, AA, and AAA compliance.
+
+### 1.1.1 [Level A] Non-text Content
+
+### 1.2.1 [Level A] Audio-only and Video-only (Pre-recorded)
+
+### 1.2.2 [Level A] Captions (Pre-recorded)
+
+### 1.2.3 [Level A] Audio Description or Media Alternative (Pre-recorded)
+
+### 1.3.1 [Level A] Info and Relationships
+
+### 1.3.2 [Level A] 
+
+### 1.3.3 [Level A] 
+
+### 1.4.1 [Level A] 
+
+### 1.4.2 [Level A] 
+
+### 2.1.1 [Level A] 
+
+### 2.1.2 [Level A] 
+
+### 2.1.4 [Level A] 
+
+### 2.2.1 [Level A] 
+
+### 2.2.2 [Level A] 
+
+### 2.3.1 [Level A] 
+
+### 2.4.1 [Level A] 
+
+### 2.4.2 [Level A] 
+
+### 2.4.2 [Level A] 
+
+### 2.4.2 [Level A] 
+
+### 2.4.2 [Level A] 
+
+## Font
 Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ede237c3-fd7d-473a-bd4b-d78ee3ad289d)
 
 (image from [1])
 
-This typeface was selected because it was designed for users with low vision, incorporating recognizable footprints, differentiated letterforms, unambiguous characters, in addition to other techniques [1].
+This typeface was selected because it was designed for users with low vision, incorporating recognizable footprints, differentiated letterforms, unambiguous characters, in addition to other techniques [2].
 
-### Colour contrast for users with visual disabilities
+## Colour contrast for users with visual disabilities
 Each WASA theme is comprised of specialized CSS classes for styling primary, secondary, accent, and highlight. These are each associated with a main background colour and whichever text colour is most appropriate (white or black) to maximize colour contrast:
 > ❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
 
@@ -45,7 +89,7 @@ One area where we exceed the WCAG AAA standard is by ensuring that there is also
 > ❌ We need a table showing the contrast score of these elements.
 
 ### Colour considerations for users with colour blindness
-> ❌ todo -- this has special considerations and might necessitate its own theming options [2]
+> ❌ todo -- this has special considerations and might necessitate its own theming options [3]
 
 # Citations
 [1] https://brailleinstitute.org/freefont (Accessed 29 January 2024)
