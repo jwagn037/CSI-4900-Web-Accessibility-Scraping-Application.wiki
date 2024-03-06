@@ -34,6 +34,10 @@ WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version 
 * ✅ The requirement is within scope and met by WASA.
 * ❌ The requirement is within scope and is not met by WASA.
 
+## WCAG 2.2: Level A Compliance
+
+Compliance with all of the crtieria in this section is sufficient to achieve Level A WCAG compliance.
+
 ### 1.1.1 [Level A] Non-text Content
 > Non-text content that is presented to the user has a text alternative that serves the equivalent purpose, with some exceptions.
 
@@ -131,6 +135,10 @@ Another approach adhering to the standard is technique G80, wherein the user cou
 
 ### 4.1.2 [Level A] Name, Role, Value
 
+## WCAG 2.2: Level AA Compliance
+
+In addition to Level A compliance, compliance with all of the criteria in this section is sufficient to achieve Level AA WCAG compliance.
+
 ### 1.3.4 [Level AA] Orientation
 
 ### 1.3.5 [Level AA] Identify Input Purpose
@@ -174,6 +182,10 @@ Another approach adhering to the standard is technique G80, wherein the user cou
 ### 3.3.8 [Level AA] Accessible Authentication (Minimum)
 
 ### 4.1.3 [Level AA] Status Messages
+
+## WCAG 2.2: Level AAA Compliance
+
+In addition to Level A and Level B compliance, compliance with all of the criteria in this section is sufficient to achieve Level AA WCAG compliance.
 
 ### 1.3.6 [Level AAA] Identify Purpose
 
