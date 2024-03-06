@@ -60,14 +60,24 @@ WASA has four components with user-interactable content: a Welcome card, an Opti
 ### 1.4.2 [Level A] Audio Control ⚠️
 WASA does not support audio content.
 
-### 2.1.1 [Level A] Keyboard
+### 2.1.1 [Level A] Keyboard ❌
+* Requirement: WASA must be keyboard navigable before a user submits a URL.
+* Requirement: WASA must be keyboard navigable after a user submits an invalid URL.
+* Requirement: WASA must be keyboard navigable after a user submits a valid URL.
 
-### 2.1.2 [Level A] No Keyboard Trap
+### 2.1.2 [Level A] No Keyboard Trap ❌
+This is considered failed until WASA is tested for section 2.1.1. These issues clear themselves up at the same time.
+
+* WASA must contain no "keyboard traps"
 
 ### 2.2 Enough Time ⚠️
 The section pertains to timed content. WASA does not implement any kind of time limits on the user, excepting emergent interruptions (in the form of an alert) for invalid URLs. Thus, this section is considered out-of-scope.
 
-### 2.3.1 [Level A] Three Flashes of Below Threshold
+### 2.3.1 [Level A] Three Flashes of Below Threshold ❌
+Accessible webpages should not contain flashing content that flashes more than three times in one second. WASA does not inherently contain flashing content, but could fail this criteria if the user switched between themes more than three times in one second.
+
+WASA passing criteria:
+* WASA blocks theme switches to once per second. ❌
 
 ### 2.4.1 [Level A] Bypass Blocks
 
