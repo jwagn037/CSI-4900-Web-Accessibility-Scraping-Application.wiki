@@ -33,13 +33,21 @@ WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version 
 > Non-text content that is presented to the user has a text alternative that serves the equivalent purpose, with some exceptions.
 
 ### 1.2: Time-based media ✅ 
-This WCAG section primarily pertains to audiovisual content, including requirements for providing equivalent alternatives to this content. WASA does not support audiovisual media, and is thus compliant with the entire section.
+This section pertains to audiovisual content. WASA does not support audiovisual media, and is thus compliant with the entire section.
 
 ### 1.3.1 [Level A] Info and Relationships
 
 ### 1.3.2 [Level A] Meaningful Sequence
 
-### 1.3.3 [Level A] Sensory Characteristics
+### 1.3.3 [Level A] Sensory Characteristics ❌
+Accessible webpages should not solely rely on shape, colour, or other graphical information to convey information. Neither should applications solely rely on graphical information to provide instructions to the user.
+
+WASA has four components with user-interactable content: a Welcome card, an Options card a URL submission card, and finally, the dynamically generated article. We describe here how each of these components meets or fails this requirement:
+* ✅ The Welcome card has an anchor tag to jump to the URL submission card. The anchor tag is marked according to its purpose: "Click here to try it."
+* ✅ The generated article has an identical anchor tag allowing the user to return to the URL submission card from the bottom of the application.
+* ✅ The Options card provides textual information on how to use buttons to change the application's theme and radio buttons to change how the dynamic article is generated.
+* ❌ The Options card does not provide adequate information on what each content option does.
+* ✅ The URL submission card provides clear textual information on how to submit a URL and what will happen once a user submits a URL.
 
 ### 1.4.1 [Level A] Use of Color
 
