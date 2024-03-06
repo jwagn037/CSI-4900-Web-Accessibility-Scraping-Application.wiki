@@ -39,7 +39,9 @@ This section pertains to audiovisual content. WASA does not support audiovisual 
 
 ### 1.3.2 [Level A] Meaningful Sequence
 
-### 1.3.3 [Level A] Sensory Characteristics ❌
+### 1.3.3 [Level A] Sensory Characteristics
+
+### 1.4.1 [Level A] Use of Color ❌
 Accessible webpages should not solely rely on shape, colour, or other graphical information to convey information. Neither should applications solely rely on graphical information to provide instructions to the user.
 
 WASA has four components with user-interactable content: a Welcome card, an Options card a URL submission card, and finally, the dynamically generated article. We describe here how each of these components meets or fails this requirement:
@@ -49,8 +51,6 @@ WASA has four components with user-interactable content: a Welcome card, an Opti
 * ✅ The Options card provides textual information in the "Content Options" subsection on how to use radio buttons to change how the dynamic article is generated.
 * ❌ The Options card does not provide adequate information on what each content option does.
 * ✅ The URL submission card provides clear textual information on how to submit a URL and what will happen once a user submits a URL.
-
-### 1.4.1 [Level A] Use of Color
 
 ### 1.4.2 [Level A] Audio Control
 
