@@ -105,11 +105,21 @@ WASA fulfills this requirement by not executing anything on a down-event until a
 
 ### 2.5.4 [Level A] Motion Actuation
 
-### 3.1.1 [Level A] Language of Page
+### 3.1.1 [Level A] Language of Page ✅
 
-### 3.2.1 [Level A] On Focus
+WASA identifies its language with the lang attribute of an html element, meeting this criterion per technique H57.
 
-### 3.2.2 [Level A] On Input
+### 3.2.1 [Level A] On Focus ✅
+
+The intention of this criterion is for navigation to be predictable: components that can change context should not when they are simply focused on by the user (for example, if a keyboard user tabs between links in a navigation bar, this should not automatically trigger a navigation event.)
+
+WASA meets this criteria by not initiating a change of context without user confirmation.
+
+### 3.2.2 [Level A] On Input ✅
+
+The intent of this criterion is similar to 3.2.1: when a user changes a setting, it should not automatically apply. WASA passes this criterion by the exception that settings can automatically apply if the user is notified first: for example, users are advised that by changing the theme with one of the theme buttons, the colour scheme of the webpage will immediately change. This exception is described in technique G13.
+
+Another approach adhering to the standard is technique G80, wherein the user could be provided with submission buttons on the Options card before applying changes. We opt not to do this so that the application can be easier to use for low-mobility users -- one button press is easier than two -- and so the application is easier to use for users with low technical skills (who may not understand they need to "submit" a settings change.)
 
 ### 3.2.6 [Level A] Consistent Help
 
