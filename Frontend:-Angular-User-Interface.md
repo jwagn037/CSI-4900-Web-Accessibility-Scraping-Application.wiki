@@ -79,13 +79,19 @@ Accessible webpages should not contain flashing content that flashes more than t
 WASA passing criteria:
 * WASA blocks theme switches to once per second. ❌
 
-### 2.4.1 [Level A] Bypass Blocks
+### 2.4.1 [Level A] Bypass Blocks ✅
 
-### 2.4.2 [Level A] Page Titled
+WASA is a single page application. Using technique G1, WASA meets this criterion by providing the user with an anchor tag linked to the URL submission form.
+
+### 2.4.2 [Level A] Page Titled ✅
+
+WASA provides a title at the top of the Landing component, which is the main component of the single page application. This is sufficient to meet this criterion by technique G88.
 
 ### 2.4.3 [Level A] Focus Order
 
-### 2.4.4 [Level A] Link Purpose (In Context)
+### 2.4.4 [Level A] Link Purpose (In Context) ✅
+
+WASA has two links, both of which bring the user to the URL submission field. These links provide text that describe the purpose of the link. This is sufficient to meet this criterion by technique G91.
 
 ### 2.5.1 [Level A] Pointer Gestures
 
