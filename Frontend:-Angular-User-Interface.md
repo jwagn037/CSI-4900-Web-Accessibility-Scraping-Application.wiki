@@ -1,7 +1,7 @@
 # Description
 The frontend UI (User Interface) is an SPA (Single Page Application) capable of receiving a target URL from the user, querying the Flask web scraping API for a JSON representation of that webpage, and building an accessible version of the webpage from the provided JSON displayed on the user's browser.
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/945afaf1-6e10-4d3e-a994-455a244fb775)
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/b69e60fc-0177-4e82-b2b0-04d9ef975b04)
 
 ## Frontend frameworks
 
