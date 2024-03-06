@@ -58,7 +58,7 @@ WASA has four components with user-interactable content: a Welcome card, an Opti
 * ✅ The URL submission card provides clear textual information on how to submit a URL and what will happen once a user submits a URL.
 
 ### 1.4.2 [Level A] Audio Control ⚠️
-WASA meets this requirement by not using
+WASA does not support audio content.
 
 ### 2.1.1 [Level A] Keyboard
 
