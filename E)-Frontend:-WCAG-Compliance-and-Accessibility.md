@@ -19,6 +19,9 @@ Images returned by WASA are not always compliant with this section. Some require
 * ❌ WASA only returns images with alt-text.
 * ❌ When the user requests all relevant images, WASA generates alt-text for relevant images that do not already have scraped alt-text.
 
+As an extension of 1.4.5, we also have the requirement that:
+* ❌ WASA identifies images of text and attaches appropriate alt-text if it is not available.
+
 ### ⚠️ 1.2: Time-based media
 This section pertains to audiovisual content. WASA does not support audiovisual media, and is thus compliant with the entire section.
 
@@ -63,27 +66,23 @@ Accessible webpages should not contain flashing content that flashes more than t
 
 WASA passing criteria:
 * ❌ WASA blocks theme switches to once per second. 
-
 ### ✅ 2.4.1 Bypass Blocks 
 
 WASA is a single page application. Using technique G1, WASA meets this criterion by providing the user with an anchor tag linked to the URL submission form.
 
 ### ✅ 2.4.2 Page Titled
-
 WASA provides a title at the top of the Landing component, which is the main component of the single page application. This is sufficient to meet this criterion by technique G88.
 
 ### ❌ 2.4.3 Focus Order
 More information is required.
 
 ### ✅ 2.4.4 [Level A] Link Purpose (In Context)
-
 WASA has two links, both of which bring the user to the URL submission field. These links provide text that describe the purpose of the link. This is sufficient to meet this criterion by technique G91.
 
 ### ❌ 2.5.1 Pointer Gestures
 More information is required.
 
 ### ✅ 2.5.2 [Level A] Pointer Cancellation
-
 The purpose of this criterion is to provide users operating an application with a "single pointer" (such as clicking with a mouse or tapping a screen with a finger) the operating is reversible. In particular, functionality operated with a single pointer must meet one of the following criteria: (1) it is not executed on a down-event, (2) an abort or undo operation is provided, (3) the up-event reverses the outcome of the previous down-event, (4) completing the function of the down-event is essential.
 
 WASA fulfills this requirement by not executing anything on a down-event until after an up-event occurs within the trigger area. This is standard functionality of the buttons and radio buttons provided in the Options card and the URL submission card.
@@ -95,64 +94,66 @@ More information is required.
 More information is required.
 
 ### ✅ 3.1.1 Language of Page
-
 WASA identifies its language with the lang attribute of an html element, meeting this criterion per technique H57.
 
 ### ✅ 3.2.1 On Focus
-
 The intention of this criterion is for navigation to be predictable: components that can change context should not when they are simply focused on by the user (for example, if a keyboard user tabs between links in a navigation bar, this should not automatically trigger a navigation event.)
 
 WASA meets this criteria by not initiating a change of context without user confirmation.
 
 ### ✅ 3.2.2 On Input
-
 The intent of this criterion is similar to 3.2.1: when a user changes a setting, it should not automatically apply. WASA passes this criterion by the exception that settings can automatically apply if the user is notified first: for example, users are advised that by changing the theme with one of the theme buttons, the colour scheme of the webpage will immediately change. This exception is described in technique G13.
 
 Another approach adhering to the standard is technique G80, wherein the user could be provided with submission buttons on the Options card before applying changes. We opt not to do this so that the application can be easier to use for low-mobility users -- one button press is easier than two -- and so the application is easier to use for users with low technical skills (who may not understand they need to "submit" a settings change.)
 
 ### ✅ 3.2.6 Consistent Help
-
 The intention of this criterion is for help mechanisms to appear in the same order regardless of the webpage the help mechanism is located on.
 
 As an SPA, WASA is passes this criterion by default. The criterion specifically refers to the order in which data is serialized. Although a user could initiate a change in layout by triggering a CSS breakpoint or resizing the page, care has been taken that each section in WASA is essentially a self-contained card element appearing in the same order regardless of device.
 
 ### ❌ 3.3.1 Error Identification
-
 This criterion specifies that input errors must be identified and described to the user in text. Currently, the application passes this criterion using an alert. However, this section is marked with a warning sign so that it can be revisited in the future since (1) our method for alerting errors is subject to change, (2) our error identification might be inaccessible for screen readers.
 
 ### ❌ 3.3.2 Labels of Instructions
-
 This criterion specifies that user input fields need to provide the user with labels or instructions. WASA achieves the criterion by providing labels and instructions for each input in the Options card and URL submission card, but this section is marked with a warning sign so that it can be revisited after extending better support for screen readers.
 
 ### ❌ 3.3.7 Redundant Entry
-
 This criterion specifies that accessible applications must provide previously entered input to the user, either by auto-population of the data or by making the data available for the user to select. An exception applies in our case to the URL submission field, since previously entered information for this field is not assumed to be valid.
 
 The Options card contains several pertinent fields to meet this criterion. The application uses localStorage to remember which theme the user has selected in the past, but it does not remember content customization options. Therefore, this section has not been met until after those features are implemented and WASA can remember these selections between sessions.
 
 ### ❌ 4.1.2 Name, Role, Value
-
 More information is required.
 
 ## WCAG 2.2: Level AA Compliance
-
 In addition to Level A compliance, compliance with all of the criteria in this section is sufficient to achieve Level AA WCAG compliance.
 
-### 1.3.4 [Level AA] Orientation
+### ❌ 1.3.4 Orientation
+WASA is responsive to different screen orientations for screens with 440px width or greater. However, it is desirable to accommodate screens as small as 320px wide, so this criteria should be revisited after WASA can do that.
 
-### 1.3.5 [Level AA] Identify Input Purpose
+* ❌ Requirement: WASA formatting performs as expected for screens at least as wide as 320px.
 
-### 1.4.3 [Level AA] Contrast (Minimum)
+### ❌ 1.3.5 [Level AA] Identify Input Purpose
+More information required. This criterion should be revisited with screen readers in-mind.
+
+### ✅ 1.4.3 [Level AA] Contrast (Minimum)
+Regular-sized text must have a contrast of 4.5:1 for regular sized text and 3:1 for large text. This requirement applies to all WASA themes, so discussion is saved for the _Colour contrast for users with visual disabilities_ section on this page.
 
 ### 1.4.4 [Level AA] Resize Text
 
-### 1.4.5 [Level AA] Images of Text
+### ⚠️ 1.4.5 [Level AA] Images of Text
+We tie this criterion in with 1.1.1 for non-text content. WASA does not natively include any images of text, so the only source for images of text are from URLs submitted by users. Should these images include text, then WASA should either attach appropriate alt-text to the image, or omit the image if it is irrelevant to the webpage.
 
-### 1.4.10 [Level AA] Reflow
+### ✅ 1.4.10 [Level AA] Reflow
+This criterion is intended to reduce the amount of scrolling a user has to do in two-dimensions. WASA meets the requirement by providing all content in a vertical center column that adjusts to fit all content in one dimension (i.e. the user does not need to scroll left or right on the screen.)
 
-### 1.4.11 [Level AA] Non-text Contrast
+### ✅ 1.4.11 [Level AA] Non-text Contrast
+The criterion specifies that visual presentations must have a contrast of at least 3:1 against adjacent colours. This requirement especially relates to our Welcome, Options, and URL submission cards. It also impacts all four themes offered by WASA.
 
-### 1.4.12 [Level AA] Text Spacing
+Like with criterion 1.4.3, we reserve discussion about these contrast requirements for the _Colour contrast for users with visual disabilities_ section further down on this page.
+
+### ❌ 1.4.12 [Level AA] Text Spacing
+More testing is required.
 
 ### 1.4.13 [Level AA] Content on Hover or Focus
 
