@@ -64,12 +64,8 @@ WASA does not support audio content.
 
 ### 2.1.2 [Level A] No Keyboard Trap
 
-### 2.1.4 [Level A] Character Key Shortcuts ⚠️
-WASA does not implement keyboard shortcuts.
-
-### 2.2.1 [Level A] Timing Adjustable
-
-### 2.2.2 [Level A] Pause, Stop, Hide
+### 2.2 Enough Time ⚠️
+The section pertains to timed content. WASA does not implement any kind of time limits on the user, excepting emergent interruptions (in the form of an alert) for invalid URLs. Thus, this section is considered out-of-scope.
 
 ### 2.3.1 [Level A] Three Flashes of Below Threshold
 
