@@ -43,9 +43,10 @@ This section pertains to audiovisual content. WASA does not support audiovisual 
 Accessible webpages should not solely rely on shape, colour, or other graphical information to convey information. Neither should applications solely rely on graphical information to provide instructions to the user.
 
 WASA has four components with user-interactable content: a Welcome card, an Options card a URL submission card, and finally, the dynamically generated article. We describe here how each of these components meets or fails this requirement:
-* ✅ The Welcome card has an anchor tag to jump to the URL submission card. The anchor tag is marked according to its purpose: "Click here to try it."
-* ✅ The generated article has an identical anchor tag allowing the user to return to the URL submission card from the bottom of the application.
-* ✅ The Options card provides textual information on how to use buttons to change the application's theme and radio buttons to change how the dynamic article is generated.
+* ✅ The Welcome card has an anchor tag to jump to the URL submission card. The anchor tag is marked according to its purpose: "Click or tap here to try it."
+* ✅ The generated article has a stylistically identical anchor tag allowing the user to return to the URL submission card from the bottom of the application. The text conveys the purpose of the anchor tag: "Click or tap here to return to the URL submission field."
+* ✅ The Options card provides textual information in the "Themes" subsection on how to use buttons to change the application's theme.
+* ✅ The Options card provides textual information in the "Content Options" subsection on how to use radio buttons to change how the dynamic article is generated.
 * ❌ The Options card does not provide adequate information on what each content option does.
 * ✅ The URL submission card provides clear textual information on how to submit a URL and what will happen once a user submits a URL.
 
