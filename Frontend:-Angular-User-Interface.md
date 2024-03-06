@@ -239,7 +239,9 @@ In addition to Level A and Level B compliance, compliance with all of the criter
 
 ### 3.3.9 [Level AAA] Accessible Authentication (Enhanced)
 
-## Font
+## Accessibility beyond WCAG
+
+### Font
 Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ede237c3-fd7d-473a-bd4b-d78ee3ad289d)
@@ -248,7 +250,7 @@ Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-pro
 
 This typeface was selected because it was designed for users with low vision, incorporating recognizable footprints, differentiated letterforms, unambiguous characters, in addition to other techniques [2].
 
-## Colour contrast for users with visual disabilities
+### Colour contrast for users with visual disabilities
 Each WASA theme is comprised of specialized CSS classes for styling primary, secondary, accent, and highlight. These are each associated with a main background colour and whichever text colour is most appropriate (white or black) to maximize colour contrast:
 > ❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
 
