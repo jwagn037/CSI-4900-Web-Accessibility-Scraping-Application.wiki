@@ -95,7 +95,11 @@ WASA has two links, both of which bring the user to the URL submission field. Th
 
 ### 2.5.1 [Level A] Pointer Gestures
 
-### 2.5.2 [Level A] Pointer Cancellation
+### 2.5.2 [Level A] Pointer Cancellation ✅
+
+The purpose of this criterion is to provide users operating an application with a "single pointer" (such as clicking with a mouse or tapping a screen with a finger) the operating is reversible. In particular, functionality operated with a single pointer must meet one of the following criteria: (1) it is not executed on a down-event, (2) an abort or undo operation is provided, (3) the up-event reverses the outcome of the previous down-event, (4) completing the function of the down-event is essential.
+
+WASA fulfills this requirement by not executing anything on a down-event until after an up-event occurs within the trigger area. This is standard functionality of the buttons and radio buttons provided in the Options card and the URL submission card.
 
 ### 2.5.3 [Level A] Label in Name
 
