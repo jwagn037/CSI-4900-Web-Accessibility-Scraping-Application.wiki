@@ -44,11 +44,14 @@ Compliance with all of the crtieria in this section is sufficient to achieve Lev
 ### 1.2: Time-based media ⚠️
 This section pertains to audiovisual content. WASA does not support audiovisual media, and is thus compliant with the entire section.
 
-### 1.3.1 [Level A] Info and Relationships
+### 1.3.1 [Level A] Info and Relationships ❌
+More information is required.
 
-### 1.3.2 [Level A] Meaningful Sequence
+### 1.3.2 [Level A] Meaningful Sequence ❌
+More information is required.
 
-### 1.3.3 [Level A] Sensory Characteristics
+### 1.3.3 [Level A] Sensory Characteristics ❌
+More information is required.
 
 ### 1.4.1 [Level A] Use of Color ❌
 Accessible webpages should not solely rely on shape, colour, or other graphical information to convey information. Neither should applications solely rely on graphical information to provide instructions to the user.
@@ -91,13 +94,15 @@ WASA is a single page application. Using technique G1, WASA meets this criterion
 
 WASA provides a title at the top of the Landing component, which is the main component of the single page application. This is sufficient to meet this criterion by technique G88.
 
-### 2.4.3 [Level A] Focus Order
+### 2.4.3 [Level A] Focus Order ❌
+More information is required.
 
 ### 2.4.4 [Level A] Link Purpose (In Context) ✅
 
 WASA has two links, both of which bring the user to the URL submission field. These links provide text that describe the purpose of the link. This is sufficient to meet this criterion by technique G91.
 
-### 2.5.1 [Level A] Pointer Gestures
+### 2.5.1 [Level A] Pointer Gestures ❌
+More information is required.
 
 ### 2.5.2 [Level A] Pointer Cancellation ✅
 
@@ -105,9 +110,11 @@ The purpose of this criterion is to provide users operating an application with 
 
 WASA fulfills this requirement by not executing anything on a down-event until after an up-event occurs within the trigger area. This is standard functionality of the buttons and radio buttons provided in the Options card and the URL submission card.
 
-### 2.5.3 [Level A] Label in Name
+### 2.5.3 [Level A] Label in Name ❌
+More information is required.
 
-### 2.5.4 [Level A] Motion Actuation
+### 2.5.4 [Level A] Motion Actuation ❌
+More information is required.
 
 ### 3.1.1 [Level A] Language of Page ✅
 
@@ -125,15 +132,29 @@ The intent of this criterion is similar to 3.2.1: when a user changes a setting,
 
 Another approach adhering to the standard is technique G80, wherein the user could be provided with submission buttons on the Options card before applying changes. We opt not to do this so that the application can be easier to use for low-mobility users -- one button press is easier than two -- and so the application is easier to use for users with low technical skills (who may not understand they need to "submit" a settings change.)
 
-### 3.2.6 [Level A] Consistent Help
+### 3.2.6 [Level A] Consistent Help ✅
 
-### 3.3.1 [Level A] Error Identification
+The intention of this criterion is for help mechanisms to appear in the same order regardless of the webpage the help mechanism is located on.
 
-### 3.3.2 [Level A] Labels of Instructions
+As an SPA, WASA is passes this criterion by default. The criterion specifically refers to the order in which data is serialized. Although a user could initiate a change in layout by triggering a CSS breakpoint or resizing the page, care has been taken that each section in WASA is essentially a self-contained card element appearing in the same order regardless of device.
 
-### 3.3.7 [Level A] Redundant Entry
+### 3.3.1 [Level A] Error Identification ❌
 
-### 4.1.2 [Level A] Name, Role, Value
+This criterion specifies that input errors must be identified and described to the user in text. Currently, the application passes this criterion using an alert. However, this section is marked with a warning sign so that it can be revisited in the future since (1) our method for alerting errors is subject to change, (2) our error identification might be inaccessible for screen readers.
+
+### 3.3.2 [Level A] Labels of Instructions ❌
+
+This criterion specifies that user input fields need to provide the user with labels or instructions. WASA achieves the criterion by providing labels and instructions for each input in the Options card and URL submission card, but this section is marked with a warning sign so that it can be revisited after extending better support for screen readers.
+
+### 3.3.7 [Level A] Redundant Entry ❌
+
+This criterion specifies that accessible applications must provide previously entered input to the user, either by auto-population of the data or by making the data available for the user to select. An exception applies in our case to the URL submission field, since previously entered information for this field is not assumed to be valid.
+
+The Options card contains several pertinent fields to meet this criterion. The application uses localStorage to remember which theme the user has selected in the past, but it does not remember content customization options. Therefore, this section has not been met until after those features are implemented and WASA can remember these selections between sessions.
+
+### 4.1.2 [Level A] Name, Role, Value ❌
+
+More information is required.
 
 ## WCAG 2.2: Level AA Compliance
 
