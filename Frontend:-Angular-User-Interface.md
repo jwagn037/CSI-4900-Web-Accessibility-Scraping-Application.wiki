@@ -64,7 +64,8 @@ WASA does not support audio content.
 
 ### 2.1.2 [Level A] No Keyboard Trap
 
-### 2.1.4 [Level A] Character Key Shortcuts
+### 2.1.4 [Level A] Character Key Shortcuts ⚠️
+WASA does not implement keyboard shortcuts.
 
 ### 2.2.1 [Level A] Timing Adjustable
 
