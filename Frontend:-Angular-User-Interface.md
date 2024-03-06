@@ -29,10 +29,15 @@ In addition, two service classes exist to facilitate different operations by Url
 
 WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version of the WCAG standard [1]. These sections contain checklists demonstrating how WASA complies with these accessibility standards. Each section corresponds to a WCAG 2.2 section, organized in the order they appear in the guideline and grouped in order of A, AA, and AAA compliance.
 
+### Icon legend
+* ⚠️ The requirement is "met" in the sense that it is outside of the scope of WASA.
+* ✅ The requirement is within scope and met by WASA.
+* ❌ The requirement is within scope and is not met by WASA.
+
 ### 1.1.1 [Level A] Non-text Content
 > Non-text content that is presented to the user has a text alternative that serves the equivalent purpose, with some exceptions.
 
-### 1.2: Time-based media ✅ 
+### 1.2: Time-based media ⚠️
 This section pertains to audiovisual content. WASA does not support audiovisual media, and is thus compliant with the entire section.
 
 ### 1.3.1 [Level A] Info and Relationships
@@ -52,7 +57,8 @@ WASA has four components with user-interactable content: a Welcome card, an Opti
 * ❌ The Options card does not provide adequate information on what each content option does.
 * ✅ The URL submission card provides clear textual information on how to submit a URL and what will happen once a user submits a URL.
 
-### 1.4.2 [Level A] Audio Control
+### 1.4.2 [Level A] Audio Control ⚠️
+WASA meets this requirement by not using
 
 ### 2.1.1 [Level A] Keyboard
 
