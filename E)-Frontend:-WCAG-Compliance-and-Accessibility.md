@@ -4,9 +4,9 @@
 WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version of the WCAG standard [1]. These sections contain checklists demonstrating how WASA complies with these accessibility standards. Each section corresponds to a WCAG 2.2 section, organized in the order they appear in the guideline and grouped in order of A, AA, and AAA compliance.
 
 ### Icon legend
-* ⚠️ The requirement is "met" in the sense that it is outside of the scope of WASA.
-* ✅ The requirement is within scope and met by WASA.
-* ❌ The requirement is within scope and is not met by WASA.
+* ⚠️ The criterion is outside of the scope of WASA.
+* ✅ The criterion is within scope and met by WASA.
+* ❌ The criterion is within scope and is not met by WASA.
 
 ## WCAG 2.2: Level A Compliance
 
