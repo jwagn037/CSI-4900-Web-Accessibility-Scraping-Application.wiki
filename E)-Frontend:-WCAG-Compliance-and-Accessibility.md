@@ -155,9 +155,13 @@ Like with criterion 1.4.3, we reserve discussion about these contrast requiremen
 ### ❌ 1.4.12 [Level AA] Text Spacing
 More testing is required.
 
-### 1.4.13 [Level AA] Content on Hover or Focus
+### ✅  1.4.13 [Level AA] Content on Hover or Focus
+For content that becomes available by hovering, the content should be dismissible (the user can dismiss the additional content), hoverable (hovering over the additional content does not dismiss it), and persistent (the additional content remains until focus is removed).
 
-### 2.4.5 [Level AA] Multiple Ways
+This is pertinent to a CSS styling rule used by WASA to allow the user to underline hovered text in the dynamically generated article. This styling is is applied until the user moves their cursor off of the hovered text. This feature is not dismissible, but WASA still meets this criterion by an exception to the dismissible requirement that only content that obscures or replaces other content needs to be dismissible.
+
+### ⚠️ 2.4.5 [Level AA] Multiple Ways
+Because WASA is an SPA, this is criterion is outside of scope. The purpose of this criterion is to provide multiple ways of locating a webpage within a set of webpages. Some common ways to meet this requirement are by providing a table of contents (technique 64), a site map (G63), or providing a search function (G161).
 
 ### 2.4.6 [Level AA] Headings and Labels
 
