@@ -163,7 +163,16 @@ This is pertinent to a CSS styling rule used by WASA to allow the user to underl
 ### ⚠️ 2.4.5 [Level AA] Multiple Ways
 Because WASA is an SPA, this is criterion is outside of scope. The purpose of this criterion is to provide multiple ways of locating a webpage within a set of webpages. Some common ways to meet this requirement are by providing a table of contents (technique 64), a site map (G63), or providing a search function (G161).
 
-### 2.4.6 Headings and Labels
+### ❌  2.4.6 Headings and Labels
+The intention of this criterion is that header and label elements on a webpage should be clearly named. An incidental advantage of using Angular is that to meet this requirement, it is sufficient to check that headers and labels are appropriately used within each component's HTML:
+* ✅ App component: the app component is a redundant routing component that does not use any labels or headers.
+* ✅ URL submission form component: the URL submission form has an h1 element marked "Submit your URL here" and a labeled input field for the user-supplied URL. The label reads: "Enter the URL of your inaccessible webpage here and we will fix the format for you!"
+* ✅ Dynamic article component: the dynamic article component generates many different header tags depending on the scraped web content. The content of these headers depends on the article submitted by the user. An improvement made on this component is the addition of an h1 tag to name the entire section.
+* ❌ Landing component: the landing component consists of three main cards with user-navigable content. Each card has a header defining a clear purpose of the card. The Options card is worth consideration because it contains multiple inputs and associated labels. These labels clearly define what each input does, but the radio buttons for content customization options require further explanation.
+
+From these, the following requirements need fulfillment:
+* ❌ Requirement: The options card must provide explanation for each content customization option. Each explanation must be accessible for screen readers and sighted users.
+* ⚠️ Requirement: WASA provides the user with an option to re-write headers in a declarative style.
 
 ### 2.4.7 Focus Visible
 
@@ -193,8 +202,9 @@ In addition to Level A and Level B compliance, compliance with all of the criter
 
 ### 1.3.6 [Level AAA] Identify Purpose
 
-### 1.4.6 ✅  Contrast (Enhanced)
+### 1.4.6 ❌ Contrast (Enhanced)
 Regular-sized text must have a contrast of 7:1 for regular sized text and 4.5:1 for large text. This requirement applies to all WASA themes, so discussion is saved for the _Colour contrast for users with visual disabilities_ section on this page.
+* Criterion completion is subject to review
 
 ### 1.4.7 ⚠️ Low or No Background Audio
 WASA does not support audiovisual content, so this is out-of-scope.
