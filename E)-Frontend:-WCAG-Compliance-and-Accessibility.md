@@ -163,29 +163,29 @@ This is pertinent to a CSS styling rule used by WASA to allow the user to underl
 ### ⚠️ 2.4.5 [Level AA] Multiple Ways
 Because WASA is an SPA, this is criterion is outside of scope. The purpose of this criterion is to provide multiple ways of locating a webpage within a set of webpages. Some common ways to meet this requirement are by providing a table of contents (technique 64), a site map (G63), or providing a search function (G161).
 
-### 2.4.6 [Level AA] Headings and Labels
+### 2.4.6 Headings and Labels
 
-### 2.4.7 [Level AA] Focus Visible
+### 2.4.7 Focus Visible
 
-### 2.4.11 [Level AA] Focus Not Obscured (Minimum)
+### 2.4.11 Focus Not Obscured (Minimum)
 
-### 2.5.7 [Level AA] Dragging Movements
+### 2.5.7 Dragging Movements
 
-### 2.5.8 [Level AA] Target Size (Minimum)
+### 2.5.8 Target Size (Minimum)
 
-### 3.1.2 [Level AA] Language of Parts
+### 3.1.2 Language of Parts
 
-### 3.2.3 [Level AA] Consistent Navigation
+### 3.2.3 Consistent Navigation
 
-### 3.2.4 [Level AA] Consistent Identification
+### 3.2.4 Consistent Identification
 
-### 3.3.3 [Level AA] Error Suggestion
+### 3.3.3 Error Suggestion
 
-### 3.3.4 [Level AA] Error Prevention (Legal, Financial, Data)
+### 3.3.4 Error Prevention (Legal, Financial, Data)
 
-### 3.3.8 [Level AA] Accessible Authentication (Minimum)
+### 3.3.8 Accessible Authentication (Minimum)
 
-### 4.1.3 [Level AA] Status Messages
+### 4.1.3 Status Messages
 
 ## WCAG 2.2: Level AAA Compliance
 
@@ -193,55 +193,57 @@ In addition to Level A and Level B compliance, compliance with all of the criter
 
 ### 1.3.6 [Level AAA] Identify Purpose
 
-### 1.4.6 [Level AAA] Contrast (Enhanced)
+### 1.4.6 ✅  Contrast (Enhanced)
+Regular-sized text must have a contrast of 7:1 for regular sized text and 4.5:1 for large text. This requirement applies to all WASA themes, so discussion is saved for the _Colour contrast for users with visual disabilities_ section on this page.
 
-### 1.4.7 [Level AAA] Low or No Background Audio
+### 1.4.7 ⚠️ Low or No Background Audio
+WASA does not support audiovisual content, so this is out-of-scope.
 
-### 1.4.8 [Level AAA] Visual Presentation
+### 1.4.8 Visual Presentation
 
-### 1.4.9 [Level AAA] Images of Text (No Exception)
+### 1.4.9 Images of Text (No Exception)
 
-### 2.1.3 [Level AAA] Keyboard (No Exception)
+### 2.1.3 Keyboard (No Exception)
 
-### 2.2.3 [Level AAA] No Timing
+### 2.2.3 No Timing
 
-### 2.2.4 [Level AAA] Interruptions
+### 2.2.4 Interruptions
 
-### 2.2.5 [Level AAA] Re-authenticating
+### 2.2.5 Re-authenticating
 
-### 2.2.6 [Level AAA] Timeouts
+### 2.2.6 Timeouts
 
-### 2.3.2 [Level AAA] Three Flashes
+### 2.3.2 Three Flashes
 
-### 2.3.3 [Level AAA] Animation from Interactions
+### 2.3.3 Animation from Interactions
 
-### 2.4.8 [Level AAA] Location
+### 2.4.8 Location
 
-### 2.4.9 [Level AAA] Link Purpose (Link Only)
+### 2.4.9 Link Purpose (Link Only)
 
-### 2.4.12 [Level AAA] Focus Not Obscured (Enhanced)
+### 2.4.12 Focus Not Obscured (Enhanced)
 
-### 2.4.13 [Level AAA] Focus Appearance
+### 2.4.13 Focus Appearance
 
-### 2.5.5 [Level AAA] Section Headings
+### 2.5.5 Section Headings
 
-### 2.5.6 [Level AAA] Concurrent Input Mechanisms
+### 2.5.6 Concurrent Input Mechanisms
 
-### 3.1.3 [Level AAA] Unusual Words
+### 3.1.3 Unusual Words
 
-### 3.1.4 [Level AAA] Pronunciation
+### 3.1.4 Pronunciation
 
-### 3.1.5 [Level AAA] Reading Level
+### 3.1.5 Reading Level
 
-### 3.1.6 [Level AAA] Pronunciation
+### 3.1.6 Pronunciation
 
-### 3.2.5 [Level AAA] Change on Request
+### 3.2.5 Change on Request
 
-### 3.3.5 [Level AAA] Help
+### 3.3.5 Help
 
-### 3.3.6 [Level AAA] Error Prevention (All)
+### 3.3.6 Error Prevention (All)
 
-### 3.3.9 [Level AAA] Accessible Authentication (Enhanced)
+### 3.3.9 Accessible Authentication (Enhanced)
 
 ## Accessibility beyond WCAG
 
