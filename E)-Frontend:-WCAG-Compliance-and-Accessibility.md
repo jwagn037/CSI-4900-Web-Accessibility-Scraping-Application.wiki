@@ -15,12 +15,7 @@ Compliance with all of the crtieria in this section is sufficient to achieve Lev
 ### ❌ 1.1.1 Non-text Content
 > Non-text content that is presented to the user has a text alternative that serves the equivalent purpose, with some exceptions.
 
-Images returned by WASA are not always compliant with this section. Some requirements stemming from this:
-* ❌ WASA only returns images with alt-text.
-* ❌ When the user requests all relevant images, WASA generates alt-text for relevant images that do not already have scraped alt-text.
-
-As an extension of 1.4.5, we also have the requirement that:
-* ❌ WASA identifies images of text and attaches appropriate alt-text if it is not available.
+* Requirements added to main requirements list..
 
 ### ⚠️ 1.2: Time-based media
 This section pertains to audiovisual content. WASA does not support audiovisual media, and is thus compliant with the entire section.
@@ -37,26 +32,16 @@ More information is required.
 ### ❌ 1.4.1 Use of Color
 Accessible webpages should not solely rely on shape, colour, or other graphical information to convey information. Neither should applications solely rely on graphical information to provide instructions to the user.
 
-WASA has four components with user-interactable content: a Welcome card, an Options card a URL submission card, and finally, the dynamically generated article. We describe here how each of these components meets or fails this requirement:
-* ✅ The Welcome card has an anchor tag to jump to the URL submission card. The anchor tag is marked according to its purpose: "Click or tap here to try it."
-* ✅ The generated article has a stylistically identical anchor tag allowing the user to return to the URL submission card from the bottom of the application. The text conveys the purpose of the anchor tag: "Click or tap here to return to the URL submission field."
-* ✅ The Options card provides textual information in the "Themes" subsection on how to use buttons to change the application's theme.
-* ✅ The Options card provides textual information in the "Content Options" subsection on how to use radio buttons to change how the dynamic article is generated.
-* ❌ The Options card does not provide adequate information on what each content option does.
-* ✅ The URL submission card provides clear textual information on how to submit a URL and what will happen once a user submits a URL.
+* Requirements added to main requirements list.
 
 ### ⚠️ 1.4.2 Audio Control
 WASA does not support audio content.
 
 ### ❌ 2.1.1 Keyboard
-* Requirement: WASA must be keyboard navigable before a user submits a URL.
-* Requirement: WASA must be keyboard navigable after a user submits an invalid URL.
-* Requirement: WASA must be keyboard navigable after a user submits a valid URL.
+* Requirements added to main requirements list.
 
 ### ❌ 2.1.2 No Keyboard Trap
-This is considered failed until WASA is tested for section 2.1.1. These issues clear themselves up at the same time.
-
-* WASA must contain no "keyboard traps"
+* Requirements added to main requirements list.
 
 ### ⚠️ 2.2 Enough Time 
 The section pertains to timed content. WASA does not implement any kind of time limits on the user, excepting emergent interruptions (in the form of an alert) for invalid URLs. Thus, this section is considered out-of-scope.
@@ -64,10 +49,9 @@ The section pertains to timed content. WASA does not implement any kind of time 
 ### ❌ 2.3.1 Three Flashes of Below Threshold 
 Accessible webpages should not contain flashing content that flashes more than three times in one second. WASA does not inherently contain flashing content, but could fail this criteria if the user switched between themes more than three times in one second.
 
-WASA passing criteria:
-* ❌ WASA blocks theme switches to once per second. 
-### ✅ 2.4.1 Bypass Blocks 
+* Requirements added to main requirements list.
 
+### ✅ 2.4.1 Bypass Blocks 
 WASA is a single page application. Using technique G1, WASA meets this criterion by providing the user with an anchor tag linked to the URL submission form.
 
 ### ✅ 2.4.2 Page Titled
@@ -114,13 +98,19 @@ As an SPA, WASA is passes this criterion by default. The criterion specifically 
 ### ❌ 3.3.1 Error Identification
 This criterion specifies that input errors must be identified and described to the user in text. Currently, the application passes this criterion using an alert. However, this section is marked with a warning sign so that it can be revisited in the future since (1) our method for alerting errors is subject to change, (2) our error identification might be inaccessible for screen readers.
 
+* Requirements added to main requirements list.
+
 ### ❌ 3.3.2 Labels of Instructions
 This criterion specifies that user input fields need to provide the user with labels or instructions. WASA achieves the criterion by providing labels and instructions for each input in the Options card and URL submission card, but this section is marked with a warning sign so that it can be revisited after extending better support for screen readers.
+
+* Requirements added to main requirements list.
 
 ### ❌ 3.3.7 Redundant Entry
 This criterion specifies that accessible applications must provide previously entered input to the user, either by auto-population of the data or by making the data available for the user to select. An exception applies in our case to the URL submission field, since previously entered information for this field is not assumed to be valid.
 
 The Options card contains several pertinent fields to meet this criterion. The application uses localStorage to remember which theme the user has selected in the past, but it does not remember content customization options. Therefore, this section has not been met until after those features are implemented and WASA can remember these selections between sessions.
+
+* Requirements added to main requirements list.
 
 ### ❌ 4.1.2 Name, Role, Value
 More information is required.
@@ -131,7 +121,7 @@ In addition to Level A compliance, compliance with all of the criteria in this s
 ### ❌ 1.3.4 Orientation
 WASA is responsive to different screen orientations for screens with 440px width or greater. However, it is desirable to accommodate screens as small as 320px wide, so this criteria should be revisited after WASA can do that.
 
-* ❌ Requirement: WASA formatting performs as expected for screens at least as wide as 320px.
+* Requirement: WASA formatting is contained within the display window with consistent formatting for screens at least as wide as 320px.
 
 ### ❌ 1.3.5 [Level AA] Identify Input Purpose
 More information required. This criterion should be revisited with screen readers in-mind.
@@ -140,6 +130,7 @@ More information required. This criterion should be revisited with screen reader
 Regular-sized text must have a contrast of 4.5:1 for regular sized text and 3:1 for large text. This requirement applies to all WASA themes, so discussion is saved for the _Colour contrast for users with visual disabilities_ section on this page.
 
 ### 1.4.4 [Level AA] Resize Text
+More information required.
 
 ### ⚠️ 1.4.5 [Level AA] Images of Text
 We tie this criterion in with 1.1.1 for non-text content. WASA does not natively include any images of text, so the only source for images of text are from URLs submitted by users. Should these images include text, then WASA should either attach appropriate alt-text to the image, or omit the image if it is irrelevant to the webpage.
