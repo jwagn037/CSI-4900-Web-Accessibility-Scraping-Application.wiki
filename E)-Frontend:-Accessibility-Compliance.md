@@ -45,7 +45,7 @@ Our reasoning for allowing the Astral and Pickle themes to fail this success cri
 
 One area WCAG provides no direct criteria for is criteria for improving content access for colourblind users, because (1) the previous criteria discussed in this section often incidentally benefits colourblind users, and (2) colourblindness describes a wide range of conditions which can be counterintuitive to design for. For two colourblind users, the same colour palette can be perceived entirely differently.
 
-Designing for colourblind users is a current area of concern. Instead of pre-optimizing all of our themes, the Pickle theme is a current candidate for replacement by a colourblindness friendly theme such as [7] _or_ the application's theme options could be modified to allow users to choose their own theme colours; the main reason for not doing this in the first place is that manually selecting website colours is a frustrating task!
+Designing for colourblind users is a current area of concern. Instead of pre-optimizing all of our themes, the Pickle theme is a current candidate for replacement by a colourblindness friendly theme such as those described in [7], _or,_ the application's theme options could be modified to allow users to choose their own theme colours. The main reason for not doing this in the first place is that manually selecting website colours is a frustrating task!
 
 # Font
 Notably, WCAG specifies no specific font or font size. The purpose for this may be because there is no consensus on what constitutes an accessible font amongst accessibility experts [8].
@@ -333,7 +333,7 @@ WASA does not support audiovisual content, so this is out-of-scope.
 
 [6] https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html
 
-[7] https://brailleinstitute.org/freefont
+[7] https://davidmathlogic.com/colorblind/#%23D81B60-%231E88E5-%23FFC107-%23004D40
 
 [8] https://webaim.org/techniques/fonts/
 
