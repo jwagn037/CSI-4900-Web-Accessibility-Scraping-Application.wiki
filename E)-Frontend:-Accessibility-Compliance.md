@@ -2,7 +2,7 @@
 Accessibility is not just a buzzword: it is the soul of this project. The purpose of this page is to provide context on the accessibility design decisions that shaped WASA's development. Some accessibility guidelines we kept in mind for this project were to:
 
 1. Adhere to accessibility guidelines as prescribed by law. In Ontario, developers should be Level AA WCAG (Web Content Accessibility Guidelines) compliant. WCAG 2.2 is the current "stable" version of the WCAG standard [1].
-2. Listen to advice and recommendations made by the disability community, in particular, advice from organizations focused on accessible web design. Two organizations which provided valuable information for this project were the A11y Project [2] and the Braille Institute [3].
+2. Listen to advice and recommendations made by the disability community, in particular, advice from organizations focused on accessible web design. Two organizations which provided valuable information for this project were the A11y Project [2] and WebAIM [3].
 3. Use the latest best practices in accessible design as described by professional organizations. The Mozilla Development Network [4] provided many useful technical articles for applying accessibility techniques.
 4. Define clear, actionable, testable accessibility design requirements based on the previous considerations.
 
@@ -308,13 +308,13 @@ WASA does not support audiovisual content, so this is out-of-scope.
 
 # Citations
 
-[1]
+[1] https://www.w3.org/TR/WCAG22/
 
-[2]
+[2] https://www.a11yproject.com/checklist/
 
-[3]
+[3] https://webaim.org/
 
-[4]
+[4] https://developer.mozilla.org/en-US/docs/Web/Accessibility
 
 [5] https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html
 
