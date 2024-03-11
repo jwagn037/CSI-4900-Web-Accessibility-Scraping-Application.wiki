@@ -58,19 +58,6 @@ Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-pro
 
 This typeface was selected because it was designed for users with low vision, incorporating recognizable footprints, differentiated letterforms, unambiguous characters, in addition to other techniques [9].
 
-### Colour contrast for users with visual disabilities
-Each WASA theme is comprised of specialized CSS classes for styling primary, secondary, accent, and highlight. These are each associated with a main background colour and whichever text colour is most appropriate (white or black) to maximize colour contrast:
-> ❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
-
-To meet WCAG AAA compliance, all text must have a contrast of 5:1 or greater with its background colour for large text, and 7:1 or greater for all other text. We exceed these ratios for every text + background colour combination in all of our themes:
-> ❌ We need a table here to show all of the colour contrast scores for text + background colour and how we obtained them.
-
-One area where we exceed the WCAG AAA standard is by ensuring that there is also high colour contrast for shapes on the page. For example, textboxes, buttons, and text containers also have a contrast exceeding 5:1 so users with some visual impairment have an easier time seeing these shapes:
-> ❌ We need a table showing the contrast score of these elements.
-
-### Colour considerations for users with colour blindness
-> ❌ todo -- this has special considerations and might necessitate its own theming options [3]
-
 # WCAG 2.2 Compliance
 WCAG 2.2 provides a list of detailed criteria for Level A, AA, and AAA compliance with the WCAG standard, where Level A compliance is the "easiest" and level AAA compliance is the "hardest" accessibility level. This is the densest section in the wiki. The list below lists WCAG accessibility criteria in order of compliance level. For each criterion, we provide an explanation for why the criteria is either outside of scope, met, and not met by WASA.
 
