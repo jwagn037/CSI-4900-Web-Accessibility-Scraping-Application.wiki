@@ -1,9 +1,80 @@
 # Accessibility
-## WCAG 2.2
+Accessibility is not just a buzzword: it is the soul of this project. The purpose of this page is to provide context on the accessibility design decisions that shaped WASA's development. Some accessibility guidelines we kept in mind for this project were to:
 
-WCAG (Web Content Accessibility Guidelines) 2.2 is the current "stable" version of the WCAG standard [1]. These sections contain checklists demonstrating how WASA complies with these accessibility standards. Each section corresponds to a WCAG 2.2 section, organized in the order they appear in the guideline and grouped in order of A, AA, and AAA compliance.
+1. Adhere to accessibility guidelines as prescribed by law. In Ontario, developers should be Level AA WCAG (Web Content Accessibility Guidelines) compliant. WCAG 2.2 is the current "stable" version of the WCAG standard [1].
+2. Listen to advice and recommendations made by the disability community, in particular, advice from organizations focused on accessible web design. Two organizations which provided valuable information for this project were the A11y Project [2] and the Braille Institute [3].
+3. Use the latest best practices in accessible design as described by professional organizations. The Mozilla Development Network [4] provided many useful technical articles for applying accessibility techniques.
+4. Define clear, actionable, testable accessibility design requirements based on the previous considerations.
 
-### Icon legend
+In the following sections, we provide information about how WASA conforms to the above criteria. Many of these sections are directly related to design requirements published on the requirements section of this wiki, _Z) Project Requirements "Backlog"_.
+
+# Colour
+One of the most important accessibility decisions is the use of colour. 
+
+Not only should our colour palette be attractive, it be should be unobtrusive and usable for readers with visual disabilities. Users with visual disabilities are a diverse group with individual needs depending on their type of visual impairment. For example: the needs of a user with glaucoma are different than those with protanopia (people who cannot perceive red light.)
+
+In the section _WCAG 2.2 Compliance_ we also see that colour requirement concerns at Level A and Level AA can be broadly summarized as:
+1. You need enough contrast between background colour and foreground text.
+2. You need enough contrast between adjacent colour sections, for example, between an information card and a website's background.
+3. You should avoid using colour on its own to communicate important information (for example: by using only colour to tell the user that a checkbox is selected.)
+
+Understanding of good design practices makes colour requirement compliance a lot easier. One common guideline used by web developers is to use a restricted colour palette of four colours or fewer, but in the spirit of the guideline we also wanted to provide users with a range of colour palette options according to their needs. 
+
+Therefore, WASA provides four themes to the user (Seaside/"Lightmode", Astral/"Darkmode", Pickle, and Blood Orange), each with just four background colours: a primary, secondary, accent, and highlight colour. The hex codes for each colour scheme are provided in the following table:
+
+<p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/3d153da7-e88f-4eda-80d3-dfe011d8ab8c"></p>
+
+For Level AAA compliance, regular-size text needs to have a 7:1 ratio with the background and large-sized text needs to have a 4.5:1 ratio [5].
+
+Here, webpage structure matters. By ensuring that regular-size text is presented against a secondary colour, and that large-size text is presented with a primary, accent, or highlight colour, we need a 7:1 ratio or greater for secondary vs. text and a 4.5:1 for all other colours vs. text. The following table demonstrates that this is the case for each theme and colour:
+
+<p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/4aadc5a0-6b65-404a-b3c8-61b243298ead"></p>
+
+Moving on to colour contrast between adjacent non-text elements, we are specifically concerned with contrast between the primary and secondary, secondary and accent, and lastly, secondary and highlight colours. Other colour combinations are not considered here because they are not used by WASA to display adjacent non-text elements.
+
+WCAG's most restrictive success criterion for this [6] requires a colour contrast of 3:1. From the following table, we see that WASA is compliant with this by providing two themes (Seaside and Blood Orange) with a minimum 3:1 contrast between our important colour combinations:
+
+<p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/1a49b447-8f0c-4c0e-bcdf-d279c88c2f78"></p>
+
+For this criterion, the highlight colour is prioritized to help users locate important information (such as links) more easily).
+
+Our reasoning for allowing the Astral and Pickle themes to fail this success criterion is threefold:
+1. The purpose of the Astral theme is to act as a "dark" theme for the website. For users who need a dark mode theme, contrast between adjacent non-text elements is often less important than ensuring that the theme prevents eye strain. Testing this theme directly is also unfair. By simply placing white borders around elements, the Astral theme arguably has the greatest contrast between non-text sections (i.e. its textual contrast).
+2. The purpose of the Pickle theme is to provide an alternative for users who prefer earthy colours. Like the dark theme, we also fall back on using borders to provide acceptable contrast levels (i.e. it's textual contrast).
+3. The Pickle theme is a candidate for replacement by a colourblindness friendly theme.
+
+One area WCAG provides no direct criteria for is criteria for improving content access for colourblind users, because (1) the previous criteria discussed in this section often incidentally benefits colourblind users, and (2) colourblindness describes a wide range of conditions which can be counterintuitive to design for. For two colourblind users, the same colour palette can be perceived entirely differently.
+
+Designing for colourblind users is a current area of concern. Instead of pre-optimizing all of our themes, the Pickle theme is a current candidate for replacement by a colourblindness friendly theme such as [7] _or_ the application's theme options could be modified to allow users to choose their own theme colours; the main reason for not doing this in the first place is that manually selecting website colours is a frustrating task!
+
+# Font
+Notably, WCAG specifies no specific font or font size. The purpose for this may be because there is no consensus on what constitutes an accessible font amongst accessibility experts [8].
+
+Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ede237c3-fd7d-473a-bd4b-d78ee3ad289d)
+
+(image from [9])
+
+This typeface was selected because it was designed for users with low vision, incorporating recognizable footprints, differentiated letterforms, unambiguous characters, in addition to other techniques [9].
+
+### Colour contrast for users with visual disabilities
+Each WASA theme is comprised of specialized CSS classes for styling primary, secondary, accent, and highlight. These are each associated with a main background colour and whichever text colour is most appropriate (white or black) to maximize colour contrast:
+> ❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
+
+To meet WCAG AAA compliance, all text must have a contrast of 5:1 or greater with its background colour for large text, and 7:1 or greater for all other text. We exceed these ratios for every text + background colour combination in all of our themes:
+> ❌ We need a table here to show all of the colour contrast scores for text + background colour and how we obtained them.
+
+One area where we exceed the WCAG AAA standard is by ensuring that there is also high colour contrast for shapes on the page. For example, textboxes, buttons, and text containers also have a contrast exceeding 5:1 so users with some visual impairment have an easier time seeing these shapes:
+> ❌ We need a table showing the contrast score of these elements.
+
+### Colour considerations for users with colour blindness
+> ❌ todo -- this has special considerations and might necessitate its own theming options [3]
+
+# WCAG 2.2 Compliance
+WCAG 2.2 provides a list of detailed criteria for Level A, AA, and AAA compliance with the WCAG standard, where Level A compliance is the "easiest" and level AAA compliance is the "hardest" accessibility level. This is the densest section in the wiki. The list below lists WCAG accessibility criteria in order of compliance level. For each criterion, we provide an explanation for why the criteria is either outside of scope, met, and not met by WASA.
+
+## Icon legend
 * ⚠️ The criterion is outside of the scope of WASA.
 * ✅ The criterion is within scope and met by WASA.
 * ❌ The criterion is within scope and is not met by WASA.
@@ -246,34 +317,24 @@ WASA does not support audiovisual content, so this is out-of-scope.
 
 ### 3.3.9 Accessible Authentication (Enhanced)
 
-## Accessibility beyond WCAG
 
-### Font
-Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
-
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ede237c3-fd7d-473a-bd4b-d78ee3ad289d)
-
-(image from [1])
-
-This typeface was selected because it was designed for users with low vision, incorporating recognizable footprints, differentiated letterforms, unambiguous characters, in addition to other techniques [2].
-
-### Colour contrast for users with visual disabilities
-Each WASA theme is comprised of specialized CSS classes for styling primary, secondary, accent, and highlight. These are each associated with a main background colour and whichever text colour is most appropriate (white or black) to maximize colour contrast:
-> ❌ We need a table here showing off all of the colours used in WASA. TODO, because these are not finalized.
-
-To meet WCAG AAA compliance, all text must have a contrast of 5:1 or greater with its background colour for large text, and 7:1 or greater for all other text. We exceed these ratios for every text + background colour combination in all of our themes:
-> ❌ We need a table here to show all of the colour contrast scores for text + background colour and how we obtained them.
-
-One area where we exceed the WCAG AAA standard is by ensuring that there is also high colour contrast for shapes on the page. For example, textboxes, buttons, and text containers also have a contrast exceeding 5:1 so users with some visual impairment have an easier time seeing these shapes:
-> ❌ We need a table showing the contrast score of these elements.
-
-### Colour considerations for users with colour blindness
-> ❌ todo -- this has special considerations and might necessitate its own theming options [3]
 
 # Citations
 
-[1] https://www.w3.org/TR/WCAG22/
+[1]
 
-[2] https://brailleinstitute.org/freefont (Accessed 29 January 2024)
+[2]
 
-[3] https://www.accessibilitychecker.org/blog/color-blind-accessibility/ (Accessed 19 February 2024)
+[3]
+
+[4]
+
+[5] https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html
+
+[6] https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html
+
+[7] https://brailleinstitute.org/freefont
+
+[8] https://webaim.org/techniques/fonts/
+
+[9] https://brailleinstitute.org/freefont
