@@ -251,58 +251,39 @@ In addition to Level A and Level B compliance, compliance with all of the criter
 
 ### 1.3.6 [Level AAA] Identify Purpose
 
-### 1.4.6 ❌ Contrast (Enhanced)
-Regular-sized text must have a contrast of 7:1 for regular sized text and 4.5:1 for large text. This requirement applies to all WASA themes, so discussion is saved for the _Colour contrast for users with visual disabilities_ section on this page.
-* Criterion completion is subject to review
+Some AAA compliance criterion of future interest are detailed here, but as a general rule, AAA compliance is considered outside of scope for this project. This was a careful decision. Although some Level AAA criterion are worth noting anyway since they relate to core features of this project, many of these criteria relate to features WASA does not support (e.g. _1.4.7 Low or No Background Audio_, _2.2.5 Re-authenticating_). Some other requirements are not testable (e.g. _3.1.5 Reading Level_) or can be obtrusive outside of specific conditions (e.g. _3.1.3 Unusual Words_, _3.1.4 Pronunciation_).
 
-### 1.4.7 ⚠️ Low or No Background Audio
-WASA does not support audiovisual content, so this is out-of-scope.
+With that being said: criteria which is directly related to WASA's core features are still listed here so that they can be considered for future iterations of the project. Explanations are provided for criterion WASA fulfills.
 
-### 1.4.8 Visual Presentation
+### 1.4.6 ✅  Contrast (Enhanced)
+Regular-sized text must have a contrast of 7:1 for regular sized text and 4.5:1 for large text. See the colour section at the top of this page for details on how we meet this criteria for each theme. The short version: using smart, consistent font sizes for different text + background colours makes compliance much easier across all themes.
 
-### 1.4.9 Images of Text (No Exception)
+### Out of scope, related criteria (high intention to revisit)
+* 1.4.8 Visual Presentation
+* 1.4.9 Images of Text (No Exception)
+* 2.1.3 Keyboard (No Exception)
+* 2.2.3 No Timing
+* 2.2.4 Interruptions
+* 2.5.5 Section Headings
+* 2.5.6 Concurrent Input Mechanisms
+* 3.3.5 Help
+* 3.1.3 Unusual Words
+* 3.1.4 Abbreviations
+* 3.1.5 Reading Level
+* 3.1.6 Pronunciation
 
-### 2.1.3 Keyboard (No Exception)
-
-### 2.2.3 No Timing
-
-### 2.2.4 Interruptions
-
-### 2.2.5 Re-authenticating
-
-### 2.2.6 Timeouts
-
-### 2.3.2 Three Flashes
-
-### 2.3.3 Animation from Interactions
-
-### 2.4.8 Location
-
-### 2.4.9 Link Purpose (Link Only)
-
-### 2.4.12 Focus Not Obscured (Enhanced)
-
-### 2.4.13 Focus Appearance
-
-### 2.5.5 Section Headings
-
-### 2.5.6 Concurrent Input Mechanisms
-
-### 3.1.3 Unusual Words
-
-### 3.1.4 Pronunciation
-
-### 3.1.5 Reading Level
-
-### 3.1.6 Pronunciation
-
-### 3.2.5 Change on Request
-
-### 3.3.5 Help
-
-### 3.3.6 Error Prevention (All)
-
-### 3.3.9 Accessible Authentication (Enhanced)
+### Out of scope, unrelated criteria (low intention to revisit)
+* 1.4.7 Low or No Background Audio
+* 2.2.5 Re-authenticating
+* 2.3.2 Three Flashes
+* 2.3.3 Animation from Interactions
+* 2.4.8 Location
+* 2.4.9 Link Purpose (Link Only)
+* 2.4.12 Focus Not Obscured (Enhanced)
+* 2.4.13 Focus Appearance
+* 3.2.5 Change on Request
+* 3.3.6 Error Prevention (All)
+* 3.3.9 Accessible Authentication (Enhanced)
 
 
 
