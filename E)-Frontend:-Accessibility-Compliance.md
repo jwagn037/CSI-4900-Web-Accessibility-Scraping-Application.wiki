@@ -110,7 +110,7 @@ Accessible webpages should not contain flashing content that flashes more than t
 
 WASA does not contain features with purposefully flashing content, but by a literal reading of the criterion we could fail it if the user switched between themes more than three times in one second. We explored locking the theme to three changes per second so that the user could not to do this but decided against it. Indeed, by using a simple lock function this is a trivial task:
 
-<p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/751dcfbf-3a96-470c-bf18-f2346e186b87"></p>
+<p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/384ebfab-ba4f-44e2-b036-0f8e1d3f402d"></p>
 
 However, in-practice this is very frustrating to the user! There are legitimate reasons a user would want to rapidly switch between themes, including photosensitive users. Instead of imposing our will on these users and creating a worse experience for them, we leave it up to them to switch between themes at whatever pace is reasonable for their needs.
 
