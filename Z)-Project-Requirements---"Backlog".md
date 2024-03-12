@@ -95,3 +95,8 @@ Requirements are the result of analysis in the previous sections:
 
 # Stretch requirements
 * Section under construction ...
+
+# Known issues
+* wasa_db_handler.py incorrectly saves images to the image_element table by saving an image's alt-text to the
+* app.py has numerous JSON functions. Needs refactoring.
+* As a stopgap, some of the JSON functions in app.py read alt-text from the caption field. This is undesirable because when wasa_db_handler is fixed to save images appropriately, this will break alt-text support.
