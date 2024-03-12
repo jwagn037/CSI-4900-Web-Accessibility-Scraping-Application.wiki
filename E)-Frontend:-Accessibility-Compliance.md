@@ -52,7 +52,7 @@ Notably, WCAG specifies no specific font or font size. The purpose for this may 
 
 Atkinson Hyperlegible is a typeface released by the Braille Institute, a non-profit providing free services for improving the lives of those experiencing vision loss. In the following graphic, the Braille institute demonstrates how a user with high vs. low vision would see the font on a webpage:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ede237c3-fd7d-473a-bd4b-d78ee3ad289d)
+<p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ede237c3-fd7d-473a-bd4b-d78ee3ad289d8"></p>
 
 (image from [9])
 
@@ -62,8 +62,9 @@ This typeface was selected because it was designed for users with low vision, in
 WCAG 2.2 provides a list of detailed criteria for Level A, AA, and AAA compliance with the WCAG standard, where Level A compliance is the "easiest" and level AAA compliance is the "hardest" accessibility level. This is the densest section in the wiki. The list below lists WCAG accessibility criteria in order of compliance level. For each criterion, we provide an explanation for why the criteria is either outside of scope, met, and not met by WASA.
 
 ## Icon legend
-* ⚠️ The criterion is outside of the scope of WASA.
+* ⛔ The criterion is out of scope.
 * ✅ The criterion is within scope and met by WASA.
+* ⚠️ The criterion is within scope and purposefully unmet.
 * ❌ The criterion is within scope and is not met by WASA.
 
 ## WCAG 2.2: Level A Compliance
@@ -75,7 +76,7 @@ Compliance with all of the crtieria in this section is sufficient to achieve Lev
 
 * Requirements added to main requirements list..
 
-### ⚠️ 1.2: Time-based media
+### ⛔ 1.2: Time-based media
 This section pertains to audiovisual content. WASA does not support audiovisual media, and is thus compliant with the entire section.
 
 ### ❌ 1.3.1 Info and Relationships
@@ -92,22 +93,26 @@ Accessible webpages should not solely rely on shape, colour, or other graphical 
 
 * Requirements added to main requirements list.
 
-### ⚠️ 1.4.2 Audio Control
+### ⛔  1.4.2 Audio Control
 WASA does not support audio content.
 
-### ❌ 2.1.1 Keyboard
-* Requirements added to main requirements list.
+### ✅  2.1.1 Keyboard
+This section pertains to keyboard navigation. It seems that for a simple site like WASA (where data is all presented in a single column from top-to-bottom) the easiest way to implement tabbing is to set tabindex=0 for each tabbable element and to let the browser decide which order to use when tabbing between content. It is unclear whether this is the "Angular way" to do things, but it is what we use for now.
 
-### ❌ 2.1.2 No Keyboard Trap
-* Requirements added to main requirements list.
+### ✅ 2.1.2 No Keyboard Trap
+Accessible webpages shall not have an element that tabs get stuck on, so-called "keyboard traps." That is the whole requirement. WASA does not have any of these.
 
-### ⚠️ 2.2 Enough Time 
+### ⛔ 2.2 Enough Time 
 The section pertains to timed content. WASA does not implement any kind of time limits on the user, excepting emergent interruptions (in the form of an alert) for invalid URLs. Thus, this section is considered out-of-scope.
 
-### ❌ 2.3.1 Three Flashes of Below Threshold 
-Accessible webpages should not contain flashing content that flashes more than three times in one second. WASA does not inherently contain flashing content, but could fail this criteria if the user switched between themes more than three times in one second.
+### ⚠️ 2.3.1 Three Flashes or Below Threshold 
+Accessible webpages should not contain flashing content that flashes more than three times in one second.
 
-* Requirements added to main requirements list.
+WASA does not contain features with purposefully flashing content, but by a literal reading of the criterion we could fail it if the user switched between themes more than three times in one second. We explored locking the theme to three changes per second so that the user could not to do this but decided against it. Indeed, by using a simple lock function this is a trivial task:
+
+<p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/751dcfbf-3a96-470c-bf18-f2346e186b87"></p>
+
+However, in-practice this is very frustrating to the user! There are legitimate reasons a user would want to rapidly switch between themes, including photosensitive users. Instead of imposing our will on these users and creating a worse experience for them, we leave it up to them to switch between themes at whatever pace is reasonable for their needs.
 
 ### ✅ 2.4.1 Bypass Blocks 
 WASA is a single page application. Using technique G1, WASA meets this criterion by providing the user with an anchor tag linked to the URL submission form.
@@ -153,10 +158,8 @@ The intention of this criterion is for help mechanisms to appear in the same ord
 
 As an SPA, WASA is passes this criterion by default. The criterion specifically refers to the order in which data is serialized. Although a user could initiate a change in layout by triggering a CSS breakpoint or resizing the page, care has been taken that each section in WASA is essentially a self-contained card element appearing in the same order regardless of device.
 
-### ❌ 3.3.1 Error Identification
-This criterion specifies that input errors must be identified and described to the user in text. Currently, the application passes this criterion using an alert. However, this section is marked with a warning sign so that it can be revisited in the future since (1) our method for alerting errors is subject to change, (2) our error identification might be inaccessible for screen readers.
-
-* Requirements added to main requirements list.
+### ✅  3.3.1 Error Identification
+Input errors should be identified and described to the user in a text format suitable for mobile, desktop, and screen reader users. WASA fulfills this requirements by raising an alert dialog for invalid input errors.
 
 ### ❌ 3.3.2 Labels of Instructions
 This criterion specifies that user input fields need to provide the user with labels or instructions. WASA achieves the criterion by providing labels and instructions for each input in the Options card and URL submission card, but this section is marked with a warning sign so that it can be revisited after extending better support for screen readers.
@@ -209,7 +212,7 @@ For content that becomes available by hovering, the content should be dismissibl
 
 This is pertinent to a CSS styling rule used by WASA to allow the user to underline hovered text in the dynamically generated article. This styling is is applied until the user moves their cursor off of the hovered text. This feature is not dismissible, but WASA still meets this criterion by an exception to the dismissible requirement that only content that obscures or replaces other content needs to be dismissible.
 
-### ⚠️ 2.4.5 [Level AA] Multiple Ways
+### ⛔ 2.4.5 [Level AA] Multiple Ways
 Because WASA is an SPA, this is criterion is outside of scope. The purpose of this criterion is to provide multiple ways of locating a webpage within a set of webpages. Some common ways to meet this requirement are by providing a table of contents (technique 64), a site map (G63), or providing a search function (G161).
 
 ### ❌  2.4.6 Headings and Labels
@@ -221,7 +224,7 @@ The intention of this criterion is that header and label elements on a webpage s
 
 From these, the following requirements need fulfillment:
 * ❌ Requirement: The options card must provide explanation for each content customization option. Each explanation must be accessible for screen readers and sighted users.
-* ⚠️ Requirement: WASA provides the user with an option to re-write headers in a declarative style.
+* ⛔ Requirement: WASA provides the user with an option to re-write headers in a declarative style.
 
 ### 2.4.7 Focus Visible
 
