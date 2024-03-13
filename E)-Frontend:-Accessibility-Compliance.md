@@ -111,7 +111,7 @@ This section pertains to keyboard navigation. It seems that for a simple site li
 Accessible webpages shall not have an element that tabs get stuck on, so-called "keyboard traps." That is the whole requirement. WASA does not have any of these.
 
 ### ⛔ 2.2 Enough Time 
-The section pertains to timed content. WASA does not implement any kind of time limits on the user, excepting emergent interruptions (in the form of an alert) for invalid URLs. Thus, this section is considered out-of-scope.
+The section pertains to timed content. WASA does not implement any kind of time limits on the user, excepting emergent interruptions (in the form of an alert) for invalid URLs.
 
 ### ⚠️ 2.3.1 Three Flashes or Below Threshold 
 Accessible webpages should not contain flashing content that flashes more than three times in one second.
@@ -120,7 +120,7 @@ WASA does not contain features with purposefully flashing content, but by a lite
 
 <p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/384ebfab-ba4f-44e2-b036-0f8e1d3f402d"></p>
 
-However, in-practice this is very frustrating to the user! There are legitimate reasons a user would want to rapidly switch between themes, including photosensitive users. Instead of imposing our will on these users and creating a worse experience for them, we leave it up to them to switch between themes at whatever pace is reasonable for their needs.
+However, in-practice this is very frustrating to the user! There are legitimate reasons a user would want to rapidly switch between themes (e.g. quickly deciding which theme the user wants to use), including photosensitive users. Instead of imposing our will on these users and creating a worse experience for them, we leave it up to them to switch between themes at whatever pace is reasonable for their needs.
 
 ### ✅ 2.4.1 Bypass Blocks 
 WASA is a single page application. Using technique G1, WASA meets this criterion by providing the user with an anchor tag linked to the URL submission form.
@@ -128,25 +128,27 @@ WASA is a single page application. Using technique G1, WASA meets this criterion
 ### ✅ 2.4.2 Page Titled
 WASA provides a title at the top of the Landing component, which is the main component of the single page application. This is sufficient to meet this criterion by technique G88.
 
-### ❌ 2.4.3 Focus Order
-More information is required.
+### ✅ 2.4.3 Focus Order
+Focusable elements are identified using tabindex.
 
 ### ✅ 2.4.4 [Level A] Link Purpose (In Context)
 WASA has two links, both of which bring the user to the URL submission field. These links provide text that describe the purpose of the link. This is sufficient to meet this criterion by technique G91.
 
-### ❌ 2.5.1 Pointer Gestures
-More information is required.
+### ⛔ 2.5.1 Pointer Gestures
+WASA does not use path-based pointer gestures.
 
 ### ✅ 2.5.2 [Level A] Pointer Cancellation
 The purpose of this criterion is to provide users operating an application with a "single pointer" (such as clicking with a mouse or tapping a screen with a finger) the operating is reversible. In particular, functionality operated with a single pointer must meet one of the following criteria: (1) it is not executed on a down-event, (2) an abort or undo operation is provided, (3) the up-event reverses the outcome of the previous down-event, (4) completing the function of the down-event is essential.
 
 WASA fulfills this requirement by not executing anything on a down-event until after an up-event occurs within the trigger area. This is standard functionality of the buttons and radio buttons provided in the Options card and the URL submission card.
 
-### ❌ 2.5.3 Label in Name
-More information is required.
+### ✅ 2.5.3 Label in Name
+Text used to visually label a component should be the same as text used to label a component programmatically. 
 
-### ❌ 2.5.4 Motion Actuation
-More information is required.
+We are not aware of any sections which need modification to fulfill this requirement.
+
+### ⛔ 2.5.4 Motion Actuation
+WASA does not implement any features accessed by motion activation.
 
 ### ✅ 3.1.1 Language of Page
 WASA identifies its language with the lang attribute of an html element, meeting this criterion per technique H57.
@@ -169,13 +171,11 @@ As an SPA, WASA is passes this criterion by default. The criterion specifically 
 ### ✅  3.3.1 Error Identification
 Input errors should be identified and described to the user in a text format suitable for mobile, desktop, and screen reader users. WASA fulfills this requirements by raising an alert dialog for invalid input errors.
 
-### ❌ 3.3.2 Labels of Instructions
-This criterion specifies that user input fields need to provide the user with labels or instructions. WASA achieves the criterion by providing labels and instructions for each input in the Options card and URL submission card, but this section is marked with a warning sign so that it can be revisited after extending better support for screen readers.
-
-* Requirements added to main requirements list.
+### ✅ 3.3.2 Labels of Instructions
+This criterion specifies that user input fields need to provide the user with labels or instructions. WASA achieves the criterion by providing labels and instructions for each input in the Options card and URL submission card.
 
 ### ❌ 3.3.7 Redundant Entry
-This criterion specifies that accessible applications must provide previously entered input to the user, either by auto-population of the data or by making the data available for the user to select. An exception applies in our case to the URL submission field, since previously entered information for this field is not assumed to be valid.
+This criterion specifies that accessible applications must provide previously entered input to the user, either by auto-population of the data or by making the data available for the user to select. An exception applies in to the URL submission field, since previously entered information for this field is not assumed to be valid.
 
 The Options card contains several pertinent fields to meet this criterion. The application uses localStorage to remember which theme the user has selected in the past, but it does not remember content customization options. Therefore, this section has not been met until after those features are implemented and WASA can remember these selections between sessions.
 
