@@ -77,13 +77,19 @@ Compliance with all of the crtieria in this section is sufficient to achieve Lev
 * Requirements added to main requirements list..
 
 ### ⛔ 1.2: Time-based media
-This section pertains to audiovisual content. WASA does not support audiovisual media, and is thus compliant with the entire section.
+WASA does not support audiovisual media, so section 1.2 does not apply.
 
-### ❌ 1.3.1 Info and Relationships
-More information is required.
+### ✅  1.3.1 Info and Relationships
+Webpage structure can visually imply information and relationships between content elements on the page. We need to programmatically define this information so that it is available to non-sighted users who use screen reader devices.
 
-### ❌ 1.3.2 Meaningful Sequence
-More information is required.
+There are numerous strategies to meet this requirement, but for our application these techniques boil town to this: use semantic HTML to convey meaning, use labels for inputs in a form, and consistently use colour and text to provide context to the user.
+
+### ✅  1.3.2 Meaningful Sequence
+The intention of this section is to provide screen reader users with a linearized version of non-linear webpages. For example, a webpage with two articles side-by-side is non-linear, and the order the user encounters these matters.
+
+WASA fulfills this requirement by always producing a linear webpage with a single article. In more technical terms, we use [technique C27](https://www.w3.org/WAI/WCAG22/Techniques/css/C27) wherein the DOM order matches the visual order of the content on the webpage.
+
+One thing we do need to watch out for is how tabindex is used because it can impact of assistive technology interprets content ordering. To fulfill _2.1.1 Keyboard_ we set tabindex for elements on the webpage to make them navigable using a keyboard.
 
 ### ❌ 1.3.3 Sensory Characteristics
 More information is required.
