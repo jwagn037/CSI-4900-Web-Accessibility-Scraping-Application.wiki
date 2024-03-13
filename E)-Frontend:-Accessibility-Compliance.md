@@ -91,11 +91,13 @@ WASA fulfills this requirement by always producing a linear webpage with a singl
 
 One thing we do need to watch out for is how tabindex is used because it can impact of assistive technology interprets content ordering. To fulfill _2.1.1 Keyboard_ we set tabindex for elements on the webpage to make them navigable using a keyboard.
 
-### ❌ 1.3.3 Sensory Characteristics
-More information is required.
+### ✅ 1.3.3 Sensory Characteristics
+Instructions to use an accessible webpage must not rely solely on shape, color, size, visual location, or orientation of components, or on sound. [Technique G96](https://www.w3.org/WAI/WCAG22/Techniques/general/G96) is employed to address this criterion. Specifically, we label form controls and provide textual instructions to the user.
 
-### ❌ 1.4.1 Use of Color
+### ✅ 1.4.1 Use of Color
 Accessible webpages should not solely rely on shape, colour, or other graphical information to convey information. Neither should applications solely rely on graphical information to provide instructions to the user.
+
+WASA uses colour to differentiate different types of text, but we still meet the criterion by ensuring screen readers can identify these sections using semantic HTML (for example, by using h1, h2, etc. tags for headers, or anchor tags for links).
 
 * Requirements added to main requirements list.
 
