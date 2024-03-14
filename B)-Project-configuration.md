@@ -21,7 +21,7 @@ Create your new environment with the command:
 > virtualenv venv
 
 One Windows devices, start the virtual environment with:
-> env\Scripts\activate.bat
+> venv\Scripts\activate.bat
 
 Install the included dependencies:
 > pip install -r requirements.txt
