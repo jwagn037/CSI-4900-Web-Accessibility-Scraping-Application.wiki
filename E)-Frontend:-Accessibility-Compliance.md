@@ -188,21 +188,25 @@ Semantic HTML should be used properly. Basically: don't use the wrong element fo
 In addition to Level A compliance, compliance with all of the criteria in this section is sufficient to achieve Level AA WCAG compliance.
 
 ### ❌ 1.3.4 Orientation
-WASA is responsive to different screen orientations for screens with 440px width or greater. However, it is desirable to accommodate screens as small as 320px wide, so this criteria should be revisited after WASA can do that.
+WASA properly displays content for devices with screens between 320px and 1920px wide.
 
-* Requirement: WASA formatting is contained within the display window with consistent formatting for screens at least as wide as 320px.
+* requirements added to main requirements list
 
 ### ❌ 1.3.5 Identify Input Purpose
-More information required. This criterion should be revisited with screen readers in-mind.
+The WUI provides a mechanism for screen readers to programmatically determine the purpose of the URL field.
+
+* requirements added to main requirements list
 
 ### ✅ 1.4.3 Contrast (Minimum)
 Regular-sized text must have a contrast of 4.5:1 for regular sized text and 3:1 for large text. This requirement applies to all WASA themes, so discussion is saved for the _Colour contrast for users with visual disabilities_ section on this page.
 
-### 1.4.4 Resize Text
-More information required.
+### ❌ 1.4.4 Resize Text
+The WUI allows users to resize text without assistive technology up to 200 percent without loss of content or functionality.
 
-### ⚠️ 1.4.5 Images of Text
-We tie this criterion in with 1.1.1 for non-text content. WASA does not natively include any images of text, so the only source for images of text are from URLs submitted by users. Should these images include text, then WASA should either attach appropriate alt-text to the image, or omit the image if it is irrelevant to the webpage.
+* Requirement added to main requirements list.
+
+### ⛔ 1.4.5 Images of Text
+WASA does not natively include any images of text, so the only source for images of text are from URLs submitted by users. Ideally WASA would attach identify these images and attach suitable alternative text, but this is a complicated feature to implement.
 
 ### ✅ 1.4.10 Reflow
 This criterion is intended to reduce the amount of scrolling a user has to do in two-dimensions. WASA meets the requirement by providing all content in a vertical center column that adjusts to fit all content in one dimension (i.e. the user does not need to scroll left or right on the screen.)
@@ -224,15 +228,7 @@ This is pertinent to a CSS styling rule used by WASA to allow the user to underl
 Because WASA is an SPA, this is criterion is outside of scope. The purpose of this criterion is to provide multiple ways of locating a webpage within a set of webpages. Some common ways to meet this requirement are by providing a table of contents (technique 64), a site map (G63), or providing a search function (G161).
 
 ### ❌ 2.4.6 Headings and Labels
-The intention of this criterion is that header and label elements on a webpage should be clearly named. An incidental advantage of using Angular is that to meet this requirement, it is sufficient to check that headers and labels are appropriately used within each component's HTML:
-* ✅ App component: the app component is a redundant routing component that does not use any labels or headers.
-* ✅ URL submission form component: the URL submission form has an h1 element marked "Submit your URL here" and a labeled input field for the user-supplied URL. The label reads: "Enter the URL of your inaccessible webpage here and we will fix the format for you!"
-* ✅ Dynamic article component: the dynamic article component generates many different header tags depending on the scraped web content. The content of these headers depends on the article submitted by the user. An improvement made on this component is the addition of an h1 tag to name the entire section.
-* ❌ Landing component: the landing component consists of three main cards with user-navigable content. Each card has a header defining a clear purpose of the card. The Options card is worth consideration because it contains multiple inputs and associated labels. These labels clearly define what each input does, but the radio buttons for content customization options require further explanation.
-
-From these, the following requirements need fulfillment:
-* ❌ Requirement: The options card must provide explanation for each content customization option. Each explanation must be accessible for screen readers and sighted users.
-* ⛔ Requirement: WASA provides the user with an option to re-write headers in a declarative style.
+Headers and labels should be clearly named.
 
 ### ✅ 2.4.7 Focus Visible
 When an element receives keyboard focus, there should be an indictor. We generally let the browser handle this, but have added a button:focus css rule to add a bright yellow outline when buttons receive focus since the effect can be too subtle without it:
