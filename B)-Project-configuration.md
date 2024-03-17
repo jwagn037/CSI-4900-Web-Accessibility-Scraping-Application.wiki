@@ -3,10 +3,6 @@ To get WASA up and running on your machine, you will need to clone this reposito
 
 The Angular project contained in WASA -> Frontend uses only CSR (Client Side Rendering) for now, as opposed to SSR and SSG which are superior for SEO.
 
-# Postgres configuration
-
-For the Flask API to scrape the web politely, you need to configure a Postgres database. **If you do not do this, then every query you make will be a new request to a target URL, even if you have queried that URL before.** Instructions for this are forthcoming.
-
 # API configuration
 ## Flask Configuration
 
@@ -16,12 +12,12 @@ Navigate to the backend folder of the project and install virtualenv with the co
 > pip install virtualenv
 
 Create your new environment with the command:
-> virtualenv venv
+> python -m virtualenv venv
 
 One Windows devices, start the virtual environment with:
 > venv\Scripts\activate.bat
 
-Install the included dependencies:
+Install the required dependencies:
 > pip install -r requirements.txt
 
 To run the API within your newly installed virtual environment, run Flask with the command:
@@ -30,6 +26,8 @@ To run the API within your newly installed virtual environment, run Flask with t
 You can navigate to the default port 500 at http://localhost:5000/ to see the API's status. 
 
 ## PostgreSQL Database
+For the Flask API to scrape the web politely, you need to configure a Postgres database. **The API will not function without this!**
+
 To begin making requests to the API, you will need to configure a PostgreSQL database.
 1. Install PostgreSQL.
 2. Create a new database.
