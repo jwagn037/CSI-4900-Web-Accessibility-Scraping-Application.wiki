@@ -79,6 +79,8 @@ Verify that node.js is installed correctly with the command:
 Install the Angular CLI globally:
 `npm install -g @angular/cli`
 
+You might have some troubleshooting you need to do at this stage. For example, I found that I needed to run `ng update` before returning to the previous step.
+
 Navigate to the frontend Angular project folder. This is at /frontend/WASA-frontent/
 
 Start the project:
@@ -86,10 +88,7 @@ Start the project:
 
 Navigate to http://localhost:4200/ in a web browser. You will see the light or dark theme version of the project depending on your computer's theme settings. The following is an example of the light theme:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/35f5b46c-cd92-416f-9a6e-2c3bc38133ae)
-
-Dependencies for this Angular project are located at frontend -> WASA-frontend -> src -> package.json and can be installed by navigating the project folder and running:
-`npm install`
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/a6124331-e9ba-4e56-9f12-0ec76780442b)
 
 # Sources
 
