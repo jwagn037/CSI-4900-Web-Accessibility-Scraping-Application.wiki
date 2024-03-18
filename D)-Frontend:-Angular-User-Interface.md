@@ -11,7 +11,7 @@ Angular was selected as the frontend framework for this project.
 
 Angular was selected to support this project because it is a well-defined, well-supported framework, with an active development team continually improving it (i.e. it is unlikely to become "abandonware.") Second to that, I had some experience working with Angular already. Angular's component-driven design also helps to maintain separation of concerns between the frontend and backend API.
 
-## CSS styling
+## Tailwind CSS
 
 Tailwind CSS is a "utility-first CSS framework" which provides a litany of predefined classes for defining element styling [1]. Whereas a CSS library such as bootstrap provides a component library which can be styled using vanilla CSS, Tailwind was selected because it is highly customizable without heavily modifying .css files. Customizability is a concern for this project in order to maximize accessibility for the greatest number of users.
 
