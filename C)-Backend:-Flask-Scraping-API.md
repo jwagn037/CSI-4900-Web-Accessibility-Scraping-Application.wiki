@@ -11,7 +11,7 @@ The default behaviour of the API is to return JSON with relevant textual and ima
 
 To use the API, the caller submits a GET request of the following form:
 
-`http://localhost:5000/url?data=[url]&[get_images]&[generate_alt_text]`
+`http://localhost:5000/url?url=[url]&get_images=[get_images]&generate_alt_text=[generate_alt_text]`
 
 Where:
 * [url] is the target URL to scrape. Obviously, this field is required.
