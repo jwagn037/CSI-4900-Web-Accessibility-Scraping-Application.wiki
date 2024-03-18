@@ -3,6 +3,21 @@ WASA consists of two modules. The first module is a frontend module using Angula
 
 In particular, we need an API capable of scraping relevant images and text from a target URL and returning this data to the client. This module is also responsible for interfacing with any relevant databases and invalidating old data.
 
+# Using the API
+
+Refer to [B) Project configuration](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/B)-Project-configuration) for instructions on configuring the Flask scraping API.
+
+The default behaviour of the API is to return JSON with relevant textual and image data scraped from the target webpage. 
+
+To use the API, the caller submits a GET request of the following form:
+
+`http://localhost:5000/url?data=[url]&[get_images]&[generate_alt_text]`
+
+Where:
+* [url] is the target URL to scrape. Obviously, this field is required.
+* [get_images] is an optional boolean flag specifying whether to return images. By default, this is set to True, specifying that the API shall return textual data and image data to the calling entity. False indicates that the API shall omit image data from the return JSON.
+* [generate_alt_text] is an optional boolean flag specifying whether to only return images with their original alt-text, or to also return images with generated alt-text. By default, this is set to False, meaning the API only returns images with original alt-text unless otherwise specified by the caller. True indicates that the API should also return images with generated alt-text.
+
 # Challenges in HTML text extraction
 The most technically challenging part of this project is to extract relevant information from articles on the internet. Although we are only scraping a single URL at a time, the HTML makeup of each URL is likely to be unique from the last. Some relevant factors are:
 
