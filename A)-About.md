@@ -1,19 +1,20 @@
 # About
-WASA (Web Accessibility Scraping Application) is an ongoing CSI 4900 project for the development of an application intended to parse inaccessible content for users with disabilities, serving up the scraped content in an accessible way for each user's individual needs.
+WASA (Web Accessibility Scraping Application) is a CSI 4900 honours project for an application which parses inaccessible web content for users with disabilities. The application allows users to submit a URL, from which it scrapes and serves the content back to users in a WCAG Level AA compliant format. This project was completed in the winter semester of 2024, by Jared Wagner under the kind supervision of Dr. Stéphane Sotèg Somé.
 
-# Foreword
-Language used herein follows guidance from the Government of Canada's *A Way with Words and Images* suggestions guide for the portrayal of people with disabilities [1].
+Language used herein follows guidance from the Government of Canada's *A Way with Words and Images* guide for the portrayal of people with disabilities [1].
 
 # Background
-As of the latest Canada Survey of Disability collected in 2022 by Statistics Canada [1], 27% of Canadians aged 15 or older reported having some form of disability, according to the most recent Canada Survey on Disability reported by Statistics Canada. The single largest cohort of people with disabilities identified by the report were seniors aged 65 or older, of which 40.4% reported living with at least one disability. The study considered 10 types of disabilities, of which four are identified as a particular interest to this project: seeing (7.4% of Canadians), hearing (5.6%), dexterity (5.0%), and memory disabilities (4.9%).
+As of the latest Canada Survey of Disability collected in 2022 by Statistics Canada [1], 27% of Canadians aged 15 or older report having some form of disability. The single largest cohort of people with disabilities identified by the report were seniors aged 65 or older, of which 40.4% reported living with at least one disability. The study considered 10 types of disabilities, of which we identified four as a particular interest to this project: seeing (7.4% of Canadians), hearing (5.6%), dexterity (5.0%), and memory disabilities (4.9%).
 
-Multiple technology accessibility guidelines exist around the world. In 2011, the Government of Canada published their Standard of Web Accessibility [3], superseded by the Harmonize European Standard (EN 301 549) [4], in addition to the Guideline on Making Information Technology Usable by All [4]. Another pertinent disability guideline is the most recent version of Web Content Accessibility Guidelines (WCAG), which organizations are encouraged to follow for web-based project per guidance contained in [3] and [4]. In Ontario, the AODA (Accessibility for Ontarians with Disabilities Act) requires compliance with WCAG 2.0 AA success criteria [5]. The most recent version of WCAG, WCAG 2.2 [6], is used as a web disability guidance standard for this project.
+Accessibility guidance is everchanging in the Canadian technology sector. In 2011, the Government of Canada published their Standard of Web Accessibility [3], which  was superseded by the Harmonize European Standard (EN 301 549) [4] in addition to the Government of Canada document: Guideline on Making Information Technology Usable by All [4].
+
+Another relevant disability guideline is the most recent version of Web Content Accessibility Guidelines (WCAG), which organizations are encouraged to follow for web-based project per guidance contained in [3] and [4]. In Ontario, the AODA (Accessibility for Ontarians with Disabilities Act) specifically requires compliance with WCAG 2.0 AA success criteria for most medium-to-large organizations [5]. The most recent version of WCAG, WCAG 2.2 [6], was used as a web disability guidance standard for this project.
 
 # Problem statement
 Many web applications, in particular web-hosted articles, fail to meet WCAG accessibility guidelines.
 
 # Goal
-WASA is a tool that converts inaccessible web-hosted articles into a format adhering to WCAG guidelines. Intended users for this tool are users with low technical skill who have disabilities, in particular those described under the Background section: seeing, hearing, dexterity, and memory disabilities.
+WASA is a tool for converting inaccessible web-hosted articles into a format adhering to WCAG guidelines. Intended users for this tool are users possessing low technical skill who have disabilities, in particular those disability described under the Background section: seeing, hearing, dexterity, and memory disabilities.
 
 # Requirements
 WASA is a system capable of retrieving a webpage from a user, scraping content from the submitted webpage, and serving it back to the user in a WCAG-compliant format. From this description, three overarching requirements are clear:
