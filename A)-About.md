@@ -11,19 +11,24 @@ Accessibility guidance is everchanging in the Canadian technology sector. In 201
 Another relevant disability guideline is the most recent version of Web Content Accessibility Guidelines (WCAG), which organizations are encouraged to follow for web-based project per guidance contained in [3] and [4]. In Ontario, the AODA (Accessibility for Ontarians with Disabilities Act) specifically requires compliance with WCAG 2.0 AA success criteria for most medium-to-large organizations [5]. The most recent version of WCAG, WCAG 2.2 [6], was used as a web disability guidance standard for this project.
 
 # Problem statement
-Many web applications, in particular web-hosted articles, fail to meet WCAG accessibility guidelines.
+Some web applications, in particular web-hosted articles, fail to meet WCAG accessibility guidelines. When applications fail to meet accessibility standards, users with disabilities are excluded from reading and interacting with this content.
 
 # Goal
 WASA is a tool for converting inaccessible web-hosted articles into a format adhering to WCAG guidelines. Intended users for this tool are users possessing low technical skill who have disabilities, in particular those disability described under the Background section: seeing, hearing, dexterity, and memory disabilities.
 
+Reformulating this goal, we can imagine what WASA should look like at the end of the project:
+
+> WASA is a system capable of retrieving a webpage from a user, scraping content from the submitted webpage, and serving it back to the user in a WCAG-compliant format. 
+
 # Requirements
-WASA is a system capable of retrieving a webpage from a user, scraping content from the submitted webpage, and serving it back to the user in a WCAG-compliant format. From this description, three overarching requirements are clear:
+
+From our description of WASA, we reach three clear requirements guiding this project:
 
 1. The application must have accessible user interface (UI) for submitting URLs associated with inaccessible webpages. 
 2. WASA must be capable of scraping these webpages for important information, serving this content back to the user. 
 3. WASA generated article must be customizable enough to empower the user while also being usable to users with low technical literacy.
 
-Building on our description from before, we might describe WASA instead as an SPA (Single Page Application) with a URL submission field and a button. After pressing the button, the web application scrapes data from the target URL and displays an accessible version of the webpage containing pertinent information (title, headers, text, etc.):
+We used these requirements to ideate on a (crude) description of what WASA looks like. For example, WASA could be an SPA (Single Page Application) with a URL submission field and a button. After pressing the button, the web application scrapes data from the target URL and displays an accessible version of the webpage containing pertinent information (title, headers, text, etc.):
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/47a0020f-043d-4cdc-b35e-f7777c743cc4)
 _figma diagram_
