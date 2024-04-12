@@ -1,15 +1,22 @@
-# Goal
-WASA consists of two modules. The first module is a frontend module using Angular to provide clients with access to the application. The second module, described here, is a Flask-based web scraping API responsible for scraping target URLs and handling the associated data. 
+# Description
+WASA consists of two modules. The first module is a frontend module using Angular to provide clients with access to the application (see [D) Frontend: Angular User Interface](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/D)-Frontend:-Angular-User-Interface)). The second module, described here, is a Flask based web scraping API responsible for scraping target URLs and handling the associated data.
 
-In particular, we need an API capable of scraping relevant images and text from a target URL and returning this data to the client. This module is also responsible for interfacing with any relevant databases and invalidating old data.
+From a design perspective, we needed an API capable of scraping relevant images and text from a target URL and returning this data to the client. This module is also responsible for caching requests, invalidating data, and generating alt-text for images which do not already have alt-text.
 
-# Using the API
+# Why Flask?
+Before development, we considered using Django to develop the WAPI (WASA API). The criteria we used to choose Flask is as follows.
+
+First, there are several freely available, well-supported web scraping and natural language processing libraries which are easiest to support on Python. Therefore, we would like to use a Python-based web framework for the WAPI. Django or Flask would be appropriate for this task.
+
+Second, whichever framework we choose should be flexible. Flask is better for this task. Whereas Django is a "batteries included" framework, Flask is easier to configure with whichever tools we want to use.
+
+Third, time is an important constraint on this project. With only 4 months to design, build, and test WASA, Flask's simpler learning curve was an attractive selling point.
+
+# Using the WAPI
 
 Refer to [B) Project configuration](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/B)-Project-configuration) for instructions on configuring the Flask scraping API.
 
-The default behaviour of the API is to return JSON with relevant textual and image data scraped from the target webpage. 
-
-To use the API, the caller submits a GET request of the following form:
+The WAPI is designed to return JSON with relevant textual and image data scraped from the target webpage. To use the API, the caller submits a GET request of the following form:
 
 `http://localhost:5000/url?url=[url]&get_images=[get_images]&generate_alt_text=[generate_alt_text]`
 
@@ -33,12 +40,14 @@ The most technically challenging part of this project is to extract relevant inf
 
 # Technologies used
 
+One way we can simplify HTML content extraction is by using pre-built content extraction libraries.
+
 Several Python libraries exist for scaping web-based content. Some of these that we considered were Selenium, Scrapy, and Beautiful Soup. Beautiful Soup was chosen as the basis for the API for its "no-frills" offerings, allowing us to rapidly prototype a mockup of the project.
 
-One disadvantage to using Beautiful Soup for scraping data is that it includes a lot of noise in the data it scrapes (e.g. irrelevant header text.) Therefore, we incorporated Trafilatura, a Python text extraction library designed to extract relevant text from a webpage.
+One disadvantage to using Beautiful Soup for scraping data is that it captures too much noise (e.g. irrelevant header text) to be used on its own. To overcome this, we incorporated Trafilatura into our main extraction pipeline, a Python text extraction library designed to extract relevant text and images from a webpage.
 
-# RESTful API
-The Flask module shall be a RESTful API capable of scraping webpages from a given target URL, returning data in JSON to be consumed by the frontend module. There are several ways the data could be structured, but our basic use case involves just headers, sub-headers, and text. The JSON format used now is of the form:
+# Return data
+The Flask module is designed to return data in the following JSON format:
 
 ```
 {
@@ -82,11 +91,11 @@ The Flask module shall be a RESTful API capable of scraping webpages from a give
 
 ## Database selection
 
-Scraping webpages requires us to save information received by our previous requests: it is impolite to query a webpage 100 times when 1 request would do.
+Caching previous requests is a matter of both efficiency and politeness. There is no reason to query a webpage (and parse its response) 10 times if we could have done this just once.
 
-In an early mockup of the project, our cache solution was a simple "pseudocache" folder where the API would read/write retrieved HTML pages to using Python's os module. Webpage files were named using the SHA-256 encryption of their URL such that each filename is unique and legal. Using this solution, we could make a single request to a webpage for its HTML, and then use this HTML for each subsequent request for the same URL. An incidental advantage of this approach is that because we save the received HTML, it could be re-processed using many different parsing libraries.
+In an early mockup of the project, our cache solution was a simple "pseudocache" folder where the API would read/write retrieved HTML pages to using Python's os module. Webpage files were named using the SHA-256 encryption of their URL so that each filename would be unique and legal. Using this solution, we could make a single request to a webpage for its HTML, and then use this HTML for each subsequent request for the same URL. An incidental advantage of this approach is that because we save the received HTML, we could compare the performance of different parsing libraries on the HTML without extraneous requests to the target webpage.
 
-This approach is simple, fast, and inelegant. It provides no structure for associating HTML webpages with its images, and it provides no mechanism for invalidating old data. We also waste time and storage space. Why are we re-processing requests from HTML after we have done this work in the first request? Why are we saving the whole HTML file when we only return a subset of this data to the client?
+This approach is simple, fast, and inelegant. It provides no structure for associating HTML webpages with its images, and it provides no mechanism for invalidating old data. We also waste time and storage space. Why are we re-processing requests from HTML after we have done this work in the first request? Why are we saving the whole HTML file when we only return a small portion of this data to the client?
 
 We needed a better solution. These are the requirements we decided a replacement for the pseudocache needed to satisfy:
 1. The cache must we capable of storing previously constructed JSON responses, such that all related content elements are clearly associated with the request.
@@ -130,12 +139,16 @@ The Postgres database is noticeably faster than the pseudocache solution, both f
 2. Parsing HTML is an expensive operation. Saving the HTML associated with a webpage allows us to re-process data using the same URL, but it also means that we are parsing data multiple times when we do not need to. The Postgres database only stores parsed data.
 3. Reading from the filesystem _can_ be slower than querying a database.
 
-# Scraping strategy
-When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library.
+# What happens when the WAPI is queried?
+![Handing a URL request(2)](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/421810a5-99e5-4e8d-a852-dc38a4a86c55)
 
-Next, the API checks if the target webpage's HTML is already saved in a "pseudocache" folder. If it is, then the HTML is read from that folder to reduce the number of queries made to test webpages. If an html file does not exist, then it makes a request using the request Python library and saves the received HTML to the pseudocache. In the pseudocache, each HTML .txt file is named using a SHA-256 hash of the URL to ensure that each document name is legal and unique.
+When the API receives a GET request for a URL, it validates the request method with a simple if statement. Additionally, it validates the provided URL with the validators Python library. Invalid requests return some customized error JSON depending on what the client did wrong.
 
-After the required HTML is received, the API parses data according to its type.
+If the URL is valid, then the API checks to see if the URL has been previously cached. The wasa_db_handler.py module is responsible for handling calls with the Postgres database, which helps to keep the core parsing code as separate as possible from the logic that handles database queries.
+
+If the URL has been cached, then wasa_db_handler.py rebuilds the previous response from the database. The core app.py module returns this JSON. WASA does not invalidate old caches, but functions exist in wasa_db_handler.py exist to add this functionality trivially to the "public" methods called by app.py.
+
+If the URL has not been cached, then the main module requests HTML from the URL using the Python requests library. Upon receipt of some HTML, it begins the process of parsing the received textual and image data contained in that HTML.
 
 ## Textual parsing
 
@@ -148,14 +161,14 @@ After parsing, the parsed text is passed to a function that converts the capture
 ## Image parsing
 Images are encoded in base64 before being saved to the database or served to the requester as JSON. Trafilatura conveniently offers an option for scraping relevant images at the same time we scrape text, but using this alone includes some noise (mainly pertaining to the webpage itself: author headshots, website logos, etc.) 
 
-To remove this noise, we apply some heuristics suggested by the literature review of [4] taking into account the size, number of pixels, and aspect ratio of each image. In the API, this is a simple linter function that amends the JSON provided by the database before returning the data to the user.
+To remove this noise, we apply some heuristics suggested by the literature review of [4] taking into account the size, number of pixels, and aspect ratio of each image. In the API, this is a simple linter function that amends the JSON provided by the database before returning the data to the user. 
 
 Alt-text is saved to the database if it is available on the original image. The database includes a field identifying what "type" of alt-text is stored. The purpose for this is that we may want to expand the capability of the application to generate alt-text for the user.
 
-# Testing tools
-Insomnia is an API testing tool I have been using for making manual, ad-hoc queries to the Flask API. Another tool to be considered in the future is Postman, which provides similar features. The correct testing tool for this job should be simple to use but also capable of making multiple automatic queries, so that I can test many API calls across multiple organizations' articles.
+One way to improve the performance of the heuristic module would be to train a heuristics model (e.g. a simple decision tree learning model), but there was not enough time to do this since it would require us to collect and sort data to train the model.
 
-One web scraping tool that might be relevant for a wider area test would be Scrapy (to scrape a large sample of articles from the internet), but since verification of each API response still requires inspection by a human, it might be simpler to collate this sample manually.
+# Testing tools
+Insomnia is an API testing tool used to make queries to the Flask API. However, the same requests can be made in a web browser address bar.
 
 [1] https://www.promptcloud.com/blog/data-extraction-from-dynamic-websites-challenges-and-solutions/
 
