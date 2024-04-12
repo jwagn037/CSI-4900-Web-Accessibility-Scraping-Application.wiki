@@ -1,4 +1,4 @@
-# Preamble
+# General information
 To get WASA up and running on your machine, you will need to clone this repository. Then, follow the rest of the steps herein.
 
 The Angular project contained in WASA -> Frontend uses only CSR (Client Side Rendering) for now, as opposed to SSR and SSG which are superior for SEO.
