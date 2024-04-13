@@ -15,7 +15,7 @@ Angular was selected to support this project because it is a well-defined, well-
 
 Tailwind CSS is a "utility-first CSS framework" which provides a litany of predefined classes for defining element styling [1]. Whereas a CSS library such as bootstrap provides a component library which can be styled using vanilla CSS, Tailwind was selected because it is highly customizable without heavily modifying .css files. Customizability is a concern for this project in order to maximize accessibility for the greatest number of users.
 
-## Angular architecture
+# Project architecture
 The Angular SPA consists of four components:
 * App: the root component responsible for routing between components.
 * Landing: a simple landing page consisting of the components UrlSubmission and DynamicArticle.
