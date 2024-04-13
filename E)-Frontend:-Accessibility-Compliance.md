@@ -6,19 +6,21 @@ Accessibility is not just a buzzword: it is the soul of this project. The purpos
 3. Use the latest best practices in accessible design as described by professional organizations. The Mozilla Development Network [4] provided many useful technical articles for applying accessibility techniques.
 4. Define clear, actionable, testable accessibility design requirements based on the previous considerations.
 
-In the following sections, we provide information about how WASA conforms to the above criteria. Many of these sections are directly related to design requirements published on the requirements section of this wiki, _Z) Project Requirements "Backlog"_.
+In the following sections, we provide information about how WASA conforms to the above criteria. Many of these sections have been directly converted into project requirements you can find at [X) Project Requirements](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/X)-Project-Requirements)
 
 # Colour
-One of the most important accessibility decisions is the use of colour. 
+Colour is inseparable from accessibility.
 
-Not only should our colour palette be attractive, it be should be unobtrusive and usable for readers with visual disabilities. Users with visual disabilities are a diverse group with individual needs depending on their type of visual impairment. For example: the needs of a user with glaucoma are different than those with protanopia (people who cannot perceive red light.)
+Not only should a colour palette be attractive, it be should be unobtrusive and usable for readers with visual disabilities. Users with visual disabilities are a diverse group with individual needs depending on their type of visual impairment. For example: the needs of a user with glaucoma are different than those with protanopia (people who cannot perceive red light.)
 
-In the section _WCAG 2.2 Compliance_ we also see that colour requirement concerns at Level A and Level AA can be broadly summarized as:
+In the section _WCAG 2.2 Compliance_ we also see that colour requirement concerns at Level A and Level AA which can be broadly summarized as:
 1. You need enough contrast between background colour and foreground text.
 2. You need enough contrast between adjacent colour sections, for example, between an information card and a website's background.
 3. You should avoid using colour on its own to communicate important information (for example: by using only colour to tell the user that a checkbox is selected.)
 
-Understanding of good design practices makes colour requirement compliance a lot easier. One common guideline used by web developers is to use a restricted colour palette of four colours or fewer, but in the spirit of the guideline we also wanted to provide users with a range of colour palette options according to their needs. 
+Understanding of good design practices makes colour requirement compliance a lot easier. One common guideline used by web developers is to use a restricted colour palette of four colours or fewer. However, adopting one colour palette might make a design feel restrictive or plain.
+
+We wanted to provide users with a range of colour palette options according to their needs and preferences.
 
 Therefore, WASA provides four themes to the user (Seaside/"Lightmode", Astral/"Darkmode", Pickle, and Blood Orange), each with just four background colours: a primary, secondary, accent, and highlight colour. The hex codes for each colour scheme are provided in the following table:
 
@@ -26,7 +28,7 @@ Therefore, WASA provides four themes to the user (Seaside/"Lightmode", Astral/"D
 
 For Level AAA compliance, regular-size text needs to have a 7:1 ratio with the background and large-sized text needs to have a 4.5:1 ratio [5].
 
-Here, webpage structure matters. By ensuring that regular-size text is presented against a secondary colour, and that large-size text is presented with a primary, accent, or highlight colour, we need a 7:1 ratio or greater for secondary vs. text and a 4.5:1 for all other colours vs. text. The following table demonstrates that this is the case for each theme and colour:
+Webpage structure is also relevant. By ensuring that regular-size text is presented against a secondary colour, and that large-size text is presented with a primary, accent, or highlight colour, we need a 7:1 ratio or greater for secondary vs. text and a 4.5:1 for all other colours vs. text. The following table demonstrates that this is the case for each theme and colour:
 
 <p align="center"><img src="https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/4aadc5a0-6b65-404a-b3c8-61b243298ead"></p>
 
@@ -71,10 +73,10 @@ WCAG 2.2 provides a list of detailed criteria for Level A, AA, and AAA complianc
 
 Compliance with all of the crtieria in this section is sufficient to achieve Level A WCAG compliance.
 
-### ❌ 1.1.1 Non-text Content
-> Non-text content that is presented to the user has a text alternative that serves the equivalent purpose, with some exceptions.
+### ✅ 1.1.1 Non-text Content
+This requirement primarily applies to images displayed by WASA. The user's content preferences have been designed to account for the presence of alt-text.
 
-* Requirements added to main requirements list..
+If a user requests images, WASA returns only images which have alt-text. If the user requests generated alt-text, WASA also returns relevant images with some alt-text generated by an external API call to the Azure Vision service.
 
 ### ⛔ 1.2: Time-based media
 WASA does not support audiovisual media, so section 1.2 does not apply.
@@ -174,10 +176,10 @@ Input errors should be identified and described to the user in a text format sui
 ### ✅ 3.3.2 Labels of Instructions
 This criterion specifies that user input fields need to provide the user with labels or instructions. WASA achieves the criterion by providing labels and instructions for each input in the Options card and URL submission card.
 
-### ❌ 3.3.7 Redundant Entry
+### ✅ 3.3.7 Redundant Entry
 This criterion specifies that accessible applications must provide previously entered input to the user, either by auto-population of the data or by making the data available for the user to select. An exception applies in to the URL submission field, since previously entered information for this field is not assumed to be valid.
 
-The Options card contains several pertinent fields to meet this criterion. The application uses localStorage to remember which theme the user has selected in the past, but it does not remember content customization options. Therefore, this section has not been met until after those features are implemented and WASA can remember these selections between sessions.
+Some options this applies to are the user's theme and content selections. These are saved to localStorage between sessions, such that a user will not have to select these options manually on their next visit. WASA will simply load them for the user.
 
 * Requirements added to main requirements list.
 
@@ -187,23 +189,17 @@ Semantic HTML should be used properly. Basically: don't use the wrong element fo
 ## WCAG 2.2: Level AA Compliance
 In addition to Level A compliance, compliance with all of the criteria in this section is sufficient to achieve Level AA WCAG compliance.
 
-### ❌ 1.3.4 Orientation
-WASA properly displays content for devices with screens between 320px and 1920px wide.
+### ✅ 1.3.4 Orientation
+WASA properly displays content for devices with screens between 320px and 1920px wide. This has been tested on Edge and Brave in Developer Mode.
 
-* requirements added to main requirements list
-
-### ❌ 1.3.5 Identify Input Purpose
+### ✅ 1.3.5 Identify Input Purpose
 The WUI provides a mechanism for screen readers to programmatically determine the purpose of the URL field.
-
-* requirements added to main requirements list
 
 ### ✅ 1.4.3 Contrast (Minimum)
 Regular-sized text must have a contrast of 4.5:1 for regular sized text and 3:1 for large text. This requirement applies to all WASA themes, so discussion is saved for the _Colour contrast for users with visual disabilities_ section on this page.
 
-### ❌ 1.4.4 Resize Text
-The WUI allows users to resize text without assistive technology up to 200 percent without loss of content or functionality.
-
-* Requirement added to main requirements list.
+### ✅ 1.4.4 Resize Text
+The WUI allows users to resize text without assistive technology up to 200 percent without loss of content or functionality. This has been tested in-browser successfully.
 
 ### ⛔ 1.4.5 Images of Text
 WASA does not natively include any images of text, so the only source for images of text are from URLs submitted by users. Ideally WASA would attach identify these images and attach suitable alternative text, but this is a complicated feature to implement.
@@ -216,8 +212,8 @@ The criterion specifies that visual presentations must have a contrast of at lea
 
 Like with criterion 1.4.3, we reserve discussion about these contrast requirements for the _Colour contrast for users with visual disabilities_ section further down on this page.
 
-### ❌ 1.4.12 Text Spacing
-More testing is required.
+### ✅ 1.4.12 Text Spacing
+Text spacing is defined with rem units such that the user should be able to override these units if they wish to do so without being affected by other styles.
 
 ### ✅  1.4.13 Content on Hover or Focus
 For content that becomes available by hovering, the content should be dismissible (the user can dismiss the additional content), hoverable (hovering over the additional content does not dismiss it), and persistent (the additional content remains until focus is removed).
@@ -227,8 +223,8 @@ This is pertinent to a CSS styling rule used by WASA to allow the user to underl
 ### ⛔ 2.4.5 Multiple Ways
 Because WASA is an SPA, this is criterion is outside of scope. The purpose of this criterion is to provide multiple ways of locating a webpage within a set of webpages. Some common ways to meet this requirement are by providing a table of contents (technique 64), a site map (G63), or providing a search function (G161).
 
-### ❌ 2.4.6 Headings and Labels
-Headers and labels should be clearly named.
+### ✅ 2.4.6 Headings and Labels
+Headers and labels are clearly named.
 
 ### ✅ 2.4.7 Focus Visible
 When an element receives keyboard focus, there should be an indictor. We generally let the browser handle this, but have added a button:focus css rule to add a bright yellow outline when buttons receive focus since the effect can be too subtle without it:
@@ -252,8 +248,21 @@ WASA is an SPA, so it is not possible for navigation links to change order on di
 ### ⛔ 3.2.4 Consistent Identification
 WASA is an SPA, so it is not possible for elements to have inconsistent identification.
 
-### ❌ 3.3.3 Error Suggestion
-If an input error is detected, WASA should provide suggestions for fixing the input. WASA does this to some extent by telling the user why a provided URL is invalid, but we could improve on this by giving more specific feedback ("missing https," "too short," "blocked domain," etc.)
+### ✅ 3.3.3 Error Suggestion
+If an input error is detected, WASA should provides suggestions for fixing the input in one of two ways.
+
+If the error is on the frontend, then the user has submitted some incorrect input. Depending on the input, WASA will throw an alert with specific suggestions for the type of error detected:
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/7e52a9c5-be8e-41f7-8d3d-9735b066c179)
+
+If the error is on the backend (for example, a timeout to the target URL) then the WAPI will return some pre-formed JSON with what it believes the problem is. These are contained in the /backend/stanard_responses folder:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/a67439cd-3c01-4c91-8022-78f8bba86422)
+
+We can simulate an error by passing the backend a URL that passes our checks on the frontend, but clearly does not exist once we try to query it. Then, the user will get some information on their screen instead of a generated article:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/62401d9c-ae58-4ff3-93a5-973093313077)
+
+Note also that the error has an attached Error ID. The Error ID corresponds to a random number associated with this request. This is provided so that an administrator could look at an error log to see what may have gone wrong.
 
 ### ⛔ 3.3.4 Error Prevention (Legal, Financial, Data)
 WASA does not handle legal, financial, or test data.
