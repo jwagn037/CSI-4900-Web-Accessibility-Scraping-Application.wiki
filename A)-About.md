@@ -44,7 +44,7 @@ With a well-defined goal in mind, we might concretely define WASA as an applicat
 
 # Requirements
 
-Three clear requirements guided this project:
+Three initial requirements guided this project:
 
 1. WASA must have accessible user interface (UI) for submitting URLs associated with inaccessible webpages. 
 2. WASA must be capable of scraping these webpages for important information, serving this content back to the user. 
@@ -79,22 +79,26 @@ Stemming from that description of the problem, some technical challenges for thi
 At the start of the project, Flask was selected as the full stack framework for this project and Beautiful Soup was selected to parse HTML documents scraped from the internet.
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/7c13d3e7-f91f-4af1-b32c-18dd0c73d2f5)
-_draw.io diagram_
 
+However, **this is not an accurate depiction of the project as it is today.** The following diagram illustrates how each of WASA's modules have heavily evolved from their initial inception:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/5551aa02-1982-4b31-8b14-8265d72d4a56)
+
+These diagrams were produced using _draw.io_ (attribution is located at the end of this page).
 
 ## Discussion
-Per the stages discussed above, the first step in this project is choosing which frameworks and libraries to use. Technologies for the core application are concerned with:
+The first real step in this project is choosing which frameworks and libraries to use. Technologies for the core application are concerned with:
 
 1. Libraries for scraping and parsing HTML.
 2. The "backend" of the web application (what we use to process user requests).
 3. The "frontend" of the web application (what the user sees). 
 
-Ideally, we should choose extensible frameworks and libraries capable of accommodating some advanced content delivery technologies. In our case, the specific we may be interested in adding support to the application for task queuing (e.g. using Celery or Huey) and response caching.
+Ideally, we should choose extensible frameworks and libraries capable of accommodating some advanced content delivery technologies. Early in the project we were also interested in supporting task queuing (e.g. using Celery or Huey), but these were ultimately outside of scope.
 
 ## Libraries for scraping and parsing HTML
-The terms "web scraping" and "HTML parsing" are closely related (but often used interchangeably in literature). Whereas scraping describes "the process of extracting data from a specific web page," [8] HTML parsing is any process by which an HTML document is read and converted into another representation (*usually* as a part of the Document Object Model) [8]. In the context of this project, web scraping is how we extract HTML from a webpage, whereas HTML parsing is how we navigate the HTML document after it has been scraped.
+The terms "web scraping" and "HTML parsing" are closely related (but often used interchangeably in literature). Whereas scraping describes "the process of extracting data from a specific web page," [8] HTML parsing is any process by which an HTML document is read and converted into another representation (*usually* as a part of the Document Object Model) [8]. In the context of this project, web scraping is how we extract HTML from a webpage, whereas HTML parsing is how we navigate and prune content after it has been extracted.
 
-Python dominates the world of web scraping. Some libraries considered for this project were Beautiful Soup, Scrapy, and Selenium, three open source Python web scraping libraries.
+Python dominates the world of web scraping/parsing. Web scraping is easy to achieve using the built-in requests library (for making HTTPS requests to web pages), but web parsing is more complicated. Some libraries initially considered for this project were Beautiful Soup, Scrapy, and Selenium, three open source Python web scraping libraries.
 
 **Beautiful Soup:** "a Python library for pulling data out of HTML and XML files," [9] from a single webpage at a time.
 
@@ -102,45 +106,49 @@ Python dominates the world of web scraping. Some libraries considered for this p
 
 **Selenium:** "is for automating web applications for testing purposes," [11] but is a popular "last choice" scraping library for webpages that are difficult to scrape without some form of automation.
 
-Given that only a single web page is to be parsed per user request, and because the core problem in this project is extracting relevant text from HTML webpages, Beautiful Soup was chosen as a starting point for this project. Selenium is also noted here because it may be useful for building automatic testing tools for this project later (but it requires too much customization to use on arbitrary webpages).
+Given that only a single web page is parsed per user request, and because the core problem in this project is extracting relevant text from HTML webpages, Beautiful Soup was chosen as a starting point for web parsing. Later, we incorporated Trafilatura into the main design of the WAPI (WASAP API) to specifically extract _relevant _text/image content from a target webpage (see [C) Backend: Flask Scraping API](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/C)-Backend:-Flask-Scraping-API)).
+
+Scrapy was not considered for long, since it takes a long time to configure. This is a good tool for scraping an entire website, but is not suited to the precise, small-scale scraping we needed.
+
+Selenium was explored experimentally, but was ultimately eliminated from consideration because it is too "heavy" of an application. Specifically, using Selenium required opening a headless web browser instance (at least) per webpage. Opening and closing a web browser is just too expensive an operation to seriously considering using Selenium as the basis for a scraper API; it may be more useful for automated testing, which is its original purpose anyway.
 
 ## Backend frameworks
 Two backend frameworks were considered for this project, Flask and Django. In one exploration of the two frameworks [12], Django is described as an "all-inclusive" framework with more features available "out of the box" as compared to Flask, which is a flexible microframework requiring more customization to support advanced features. Python's official documentation [13] echoes this sentiment, listing Django as a full-stack framework and Flask as a non full-stack framework.
 
-We selected Flask for this project because of its flexibility
+We selected Flask for this project because of its flexibility. See [C) Backend: Flask Scraping API](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/C)-Backend:-Flask-Scraping-API) for a more in-depth comparison.
 
 ## Frontend frameworks
-Angular was selected as the frontend framework for this project.
+Angular was selected as the frontend framework for this project. This decision was purely practical, on the basis that the sole developer of this project only had experience with Angular. However, the frontend and backend of this project have been insulated so that another developer could re-write the frontend if they so chose without touching the backend at all (that is to say WASA is highly adaptable and maintainable. The only direct interface between the frontend and backend is where the frontend makes a GET request to the backend module.)
 
 # Citations
-[1] https://www.canada.ca/en/employment-social-development/programs/disability/arc/words-images.html (Accessed 12 January 2024)
+[1] https://www.canada.ca/en/employment-social-development/programs/disability/arc/words-images.html
 
-[2] https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2023063-eng.htm (Accessed 12 January 2024)
+[2] https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2023063-eng.htm
 
-[3] https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=23601 (Accessed 12 January 2024)
+[3] https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=23601
 
-[4] https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32620 (Accessed 12 January 2024)
+[4] https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32620
 
-[5] https://www.ontario.ca/page/how-make-websites-accessible (Accessed 10 February 2024)
+[5] https://www.ontario.ca/page/how-make-websites-accessible
 
-[6] https://www.w3.org/TR/WCAG22/ (Accessed 11 January 2024)
+[6] https://www.w3.org/TR/WCAG22/
 
-[7] https://www.techopedia.com/definition/5212/web-scraping (Accessed 14 January 2024)
+[7] https://www.techopedia.com/definition/5212/web-scraping
 
-[8] https://scientyficworld.org/what-does-html-parsing-mean/ (Accessed 14 January 2024)
+[8] https://scientyficworld.org/what-does-html-parsing-mean/
 
-[9] https://www.crummy.com/software/BeautifulSoup/bs4/doc/ (Accessed 14 January 2024)
+[9] https://www.crummy.com/software/BeautifulSoup/bs4/doc/
 
-[10] https://docs.scrapy.org/en/latest/ (Accessed 14 January 2024)
+[10] https://docs.scrapy.org/en/latest/
 
-[11] https://www.selenium.dev/ (Accessed 14 January 2024)
+[11] https://www.selenium.dev/
 
-[12] https://blog.jetbrains.com/pycharm/2023/11/django-vs-flask-which-is-the-best-python-web-framework/ (Accessed 14 January 2024)
+[12] https://blog.jetbrains.com/pycharm/2023/11/django-vs-flask-which-is-the-best-python-web-framework/
 
-[12] https://wiki.python.org/moin/WebFrameworks (Accessed 14 January 2024)
+[12] https://wiki.python.org/moin/WebFrameworks
 
-Graphics were made with Canva per their Free Media License Agreement and draw.io per their usage terms:
+Trafilatura was used extensively by this project. Per the authors' request, we use their citation as follows:
 
-**Canva Free Media License Agreement:** https://www.canva.com/policies/free-media-license-agreement-2022-01-03/
+Barbaresi, A. “[Trafilatura: A Web Scraping Library and Command-Line Tool for Text Discovery and Extraction](https://aclanthology.org/2021.acl-demo.15/)”, in Proceedings of ACL/IJCNLP 2021: System Demonstrations, 2021, p. 122-131. DOI: 10.18653/v1/2021.acl-demo.15
 
-**draw.io usage terms:** https://www.drawio.com/doc/faq/usage-terms
+Graphics were produced using draw.io. **draw.io usage terms:** https://www.drawio.com/doc/faq/usage-terms
