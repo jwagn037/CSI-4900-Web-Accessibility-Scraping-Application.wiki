@@ -1,7 +1,7 @@
 # Description
 The WUI (WASA User Interface) is an SPA (Single Page Application) capable of receiving a target URL from the user, querying the Flask web scraping API for a JSON representation of that webpage, and building an accessible version of the webpage from the provided JSON displayed on the user's browser.
 
-The purpose of this page is to provide technical details on the WUI. See [E) Frontend: Accessibility Compliance](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/E)-Frontend:-Accessibility-Compliance#-144-resize-text) for a detailed explanation on the WUI's accessibility features.
+The purpose of this page is to provide technical details on the WUI. See [E) Frontend: Accessibility Compliance](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/E\)-Frontend:-Accessibility-Compliance) for a detailed explanation on the WUI's accessibility features.
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/a6124331-e9ba-4e56-9f12-0ec76780442b)
 
