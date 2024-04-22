@@ -252,6 +252,7 @@ WASA is an SPA, so it is not possible for elements to have inconsistent identifi
 If an input error is detected, WASA should provides suggestions for fixing the input in one of two ways.
 
 If the error is on the frontend, then the user has submitted some incorrect input. Depending on the input, WASA will throw an alert with specific suggestions for the type of error detected:
+
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/7e52a9c5-be8e-41f7-8d3d-9735b066c179)
 
 If the error is on the backend (for example, a timeout to the target URL) then the WAPI will return some pre-formed JSON with what it believes the problem is. These are contained in the /backend/stanard_responses folder:
