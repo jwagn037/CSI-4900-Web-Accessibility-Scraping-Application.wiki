@@ -1,5 +1,19 @@
 # About
-WASA (Web Accessibility Scraping Application) is a CSI 4900 honours project for the development of an application which parses inaccessible web content for users with disabilities. The application allows users to reformat web content to meet the WCAG Level AA standard. This project was completed in the winter semester of 2024 by Jared Wagner, under the kind supervision of Dr. Stéphane Sotèg Somé.
+WASA (Web Accessibility Scraping Application) is a CSI 4900 honours project at the University of Ottawa, completed in the Winter 2024 term by Jared Wagner (student) under the kind supervision of Dr. Stéphane Sotèg Somé.
+
+Web accessibility is a critical element of modern web design. Think for a moment about how the internet might have helped you today. You may have ordered lunch, messaged a friend, checked for a package, completed researched, or otherwise accessed many more online amenities which exist to make your life easier. Most people can probably think of at least one way the internet helps them on a day-to-day basis.
+
+Some of these activities are conveniences, and some are essential to how we live. Think about just these essential applications, such as a banking website, a health monitoring app, or an app used to monitor your sleeping infant. Are these applications accessible? Could a person with a vision disability, cognitive disability, or some other disability use these applications? Or, would they require assistance from an abled person? 
+
+Perhaps you yourself live with a disability. In that case, there is a good chance you are already thinking of an exact application and its frustrating "quirks" that make it difficult or almost impossible to use effectively.
+
+Whereas most internet users do not need to worry about how they access the internet, users with disabilities represent a significant portion of the population who are dependent on accessible design to get around the web. Poorly designed websites might be frustrating to use at best. At worst, they might be completely unusable, meaning users with disabilities cannot use these applications at all.
+
+The crux of the problem is this: although practitioners today usually have some familiarity with accessible design concepts, there are still an uncountable number of inaccessible web applications in common usage. The reasons for this are complicated. Many web applications predate today's commonly recognized accessibility standards, in which case they are unlikely to be updated to meet accessibility standards. Another component to consider is that this problem may also endemic to web development itself. Whenever there is pressure to "get to market" fastest, practitioners might feel obligated to push inaccessible applications out into the wild internet before these applications can be properly vetted for accessibility compliance regardless of their accessibility knowledge.
+
+WASA is a tool to provide some baseline access to inaccessible applications. Users are provided with a simple interface to submit URLs to inaccessible websites. The target website is scraped by WASA for relevant text and image content and displayed back to the user in a WCAG Level AA compliant format. 
+
+To be clear, this is not a replacement for accessible design. No application can magically transform every inaccessible article into an accessible one. However, this project does provide these users with a bandage for what could otherwise be a bleeding wound (or in less dramatic terms: the possibility of accessing a wider array or web content).
 
 Language used herein follows guidance from the Government of Canada's *A Way with Words and Images* guide for the portrayal of people with disabilities [1].
 
