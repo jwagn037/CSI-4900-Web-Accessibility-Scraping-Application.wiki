@@ -38,6 +38,8 @@ The most technically challenging part of this project is to extract relevant inf
 
 * What is the best way to handle different website structures, i.e. what is there on a website to differentiate article text, headers, pictures, and other relevant content from extraneous details (advertisements, other article anchors, etc.)?
 
+Trafilatura is a smart Python library designed to perform relevant HTML extraction without us worrying about how a target webpage is structured.
+
 # Technologies used
 
 One way we can simplify HTML content extraction is by using pre-built content extraction libraries.
@@ -62,9 +64,9 @@ The Flask module is designed to return data in the following JSON format:
       },
       {
         "type": "img",
-        "alt-text": "Elmo, 44, handcuffed in the custody of two police officers wearing blue U.S. State Trooper uniforms."
-        "meta-info": "Original alt-text" / "Generated alt-text"
-        "path": "https://original-img-path.com/subpath/123456"
+        "text": "JJMJggdg...MZsCV8GEljX" (base 64 image as a string)
+        "alt-text": "Elmo, 44, handcuffed in the custody of two police officers wearing blue U.S. State Trooper uniforms.",
+        "alt-text-type": "Original",
       },
       {
         "type": "h2",
@@ -89,15 +91,35 @@ The Flask module is designed to return data in the following JSON format:
 
 # Database design
 
-## Database selection
+## Why cache?
 
-Caching previous requests is a matter of both efficiency and politeness. There is no reason to query a webpage (and parse its response) 10 times if we could have done this just once.
+Caching previous requests is a matter of efficiency and politeness. In the following sequence diagram, we can see what a single API call looks like if we do not cache requests.
 
-In an early mockup of the project, our cache solution was a simple "pseudocache" folder where the API would read/write retrieved HTML pages to using Python's os module. Webpage files were named using the SHA-256 encryption of their URL so that each filename would be unique and legal. Using this solution, we could make a single request to a webpage for its HTML, and then use this HTML for each subsequent request for the same URL. An incidental advantage of this approach is that because we save the received HTML, we could compare the performance of different parsing libraries on the HTML without extraneous requests to the target webpage.
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/0d98c06a-cce3-4b23-b84b-9bf8a2e6db43)
 
-This approach is simple, fast, and inelegant. It provides no structure for associating HTML webpages with its images, and it provides no mechanism for invalidating old data. We also waste time and storage space. Why are we re-processing requests from HTML after we have done this work in the first request? Why are we saving the whole HTML file when we only return a small portion of this data to the client?
+Some of these steps are notably expensive in terms of CPU usage (Trafilatura parsing) or are indeterminately expensive (we have no control over how long a target webpage or the Azure Vision API will take to respond to each request.) 
 
-We needed a better solution. These are the requirements we decided a replacement for the pseudocache needed to satisfy:
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/7082dc51-fcaf-4bd8-8e6f-1d432d5ede87)
+
+Also imagine what a high volume of requests look like for a popular target webpage. If 1000 users request the same webpage, then our service will make 1000 requests to this webpage. We could be used to DDOS them!
+
+If we simply add a step to save our response JSON before returning it to the user, we can fulfill the request more efficiently the next time by querying a database for our previous request:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/799aaa58-20cb-42da-a2ff-6d7585256b05)
+
+Here, we only perform cheap operations to complete each subsequence request made by a user. An incidental benefit is that since we own this database, we have some control over its performance, which requests to give priority to, and cache validation. This could also be built out to service webpages which are no long available on the web, provided we cache the website for long enough and decide to give users access to this information.
+
+In short: there is no reason to bash your head against the wall 10 times if you only need to do it once.
+
+## Database Design
+
+One aspect of this design we have glossed over so far is the decision of when to cache a response. If we had access to powerful CPUs and only wanted to reduce our load on the target webpage, we could cache the HTML instead, couldn't we? When we cache our response data is a tradeoff between flexibility (what if we come up with a better parsing strategy sometime in the future? Without caching the original HTML, we can't do that,) and performance (on the other hand: by only caching what we intend to return to the user, we do not use as much memory. We also avoid expensive operations, which was our goal here.)
+
+In an early mockup of the project, our cache solution emphasized flexibility using a simple "pseudocache" folder where the API would read/write retrieved HTML pages to using Python's os module. Webpage files were named using the SHA-256 encryption of their URL so that each filename would be unique and legal. Using this solution, we could make a single request to a webpage for its HTML, and then use this HTML for each subsequent request for the same URL. The core advantage of this approach is that because we saved the received HTML, we could compare the performance of different parsing libraries on the HTML without overloading a target webpage with requests.
+
+This approach is simple, fast, and inelegant. Parser development and testing is easier, but it provides no structure for associating HTML webpages with its images. There is also no mechanism for invalidating old data or tracking usage statistics. We waste computation time and storage space by caching HTML and re-processing it! Why are we re-processing requests from HTML after we have done this work in the first request? Why are we saving the whole HTML file when we only return a small portion of this data to the client?
+
+We needed a better cleaner. These are the requirements we decided a replacement for the pseudocache needed to satisfy:
 1. The cache must we capable of storing previously constructed JSON responses, such that all related content elements are clearly associated with the request.
 2. The cache must be capable of storing both images and textual data.
 3. The cache must store some bare-level usage data, in particular, which websites users are requesting and when these websites were requested.
@@ -118,7 +140,7 @@ Given these requirements, Postgres is the clear winner since it supports both lo
 
 The Postgres database uses the following relational model:
 
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/295b375a-f79a-4a44-a025-d2edce42f809)
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/9746660c-834f-473f-82d2-736efa9c3d9d)
 
 Here, we have a unique "root" table for each JSON response, webpage_json. We use another table webpage_src to map each webpage_json.webpage_id to its source URL. There are 2 reasons for this. First, this allows us to maintain entries in request_record for a particular URL even if the original JSON response is deleted. Secondly, integer-type primary keys can be faster to search for than if we used the URL for the primary key of webpage_json.
 
@@ -161,11 +183,9 @@ After parsing, the parsed text is passed to a function that converts the capture
 ## Image parsing
 Images are encoded in base64 before being saved to the database or served to the requester as JSON. Trafilatura conveniently offers an option for scraping relevant images at the same time we scrape text, but using this alone includes some noise (mainly pertaining to the webpage itself: author headshots, website logos, etc.) 
 
-To remove this noise, we apply some heuristics suggested by the literature review of [4] taking into account the size, number of pixels, and aspect ratio of each image. In the API, this is a simple linter function that amends the JSON provided by the database before returning the data to the user. 
+To remove this noise, we apply some heuristics suggested by the literature review of [4] taking into account the size, number of pixels, and aspect ratio of each image. In the API, this is a simple linter function that amends the JSON provided by the database before returning the data to the user. One way to improve the performance of the heuristic module would be to train a heuristics model (e.g. a simple decision tree learning model), but there was not enough time to do this since it would require us to collect and sort data to train the model.
 
-Alt-text is saved to the database if it is available on the original image. The database includes a field identifying what "type" of alt-text is stored. The purpose for this is that we may want to expand the capability of the application to generate alt-text for the user.
-
-One way to improve the performance of the heuristic module would be to train a heuristics model (e.g. a simple decision tree learning model), but there was not enough time to do this since it would require us to collect and sort data to train the model.
+Alt-text is saved to the database alongside the original image. The database also includes a field indicating what type of alt-text is saved, which could be either "Generated" or "Original". WASA provides support for generated alt-text by passing relevant images (determined using Trafilatura and our heuristics) to an Azure Vision API instance. The Vision API returns a caption for each image, which can be used as alternative text for relvant images lacking this text.
 
 # Testing tools
 Insomnia is an API testing tool used to make queries to the Flask API. However, the same requests can be made in a web browser address bar.
