@@ -46,9 +46,19 @@ The Angular SPA consists of four components:
 * UrlSubmissionForm: used for getting target URLs from the user and querying the Flask API for the resultant JSON described in [Backend: Flask Scraping API](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/Flask-Scraping-API).
 * DynamicArticle: for dynamically generating accessible articles from JSON retrieved by UrlSubmissionForm.
 
-The second entity to understand
+The second Angular entity to understand are services. Services are more abstract than components in the sense that they do not define "things on the page" as opposed to providing functions an application depends on to operate properly. Components access services to do work. To make a real-world analogy: if you were an Angular component, then your mechanic is an Angular service whom you call upon to take your broken car and provide you with a fixed car.
 
-In addition, two service classes exist to facilitate different operations by UrlSubmissionForm and DynamicArticle:
+Often, we would like to keep as much component logic as possible located in the component TypeScript file defining its behaviour. Sometimes this is the right approach because it can improve application maintainability for simple applications. It is easy to check where a single component's logic is located, because in Angular, it is always located in the component's TypeScript file.
+
+However, there are many cases where this can be counterproductive.
+
+An Angular service can perform a wide array of tasks. Some of these could be validating input, performing complex calculations, or accessing data from a server. These are common tasks! If we placed this logic inside each component, then we are doing more work than we have to. Worse, some components may handle these tasks differently when we do not want them to. What if we correct an error in one component's calculation logic without knowing that another component uses the same code? By placing all of this logic on a single callable service, we ensure that each component always uses unified logic for the same task.
+
+Using a real example, imagine if an application contained multiple form components with complex validation methods. Repeating this validation code on each component is unmaintainable. Changes to one form's validation logic would need to be manually applied to every other component using the same logic (and locating these components on a large project is hard.) Not only are we repeating work, but it is easy to make a mistake and fail to update a component's bad logic.
+
+If each form component called the same service instead, then the work involved to fix a small bug is easy. The programmer simply updates the single service responsible for this logic and every component will use this updated logic.
+
+The WUI uses two service classes exist to facilitate different operations by UrlSubmissionForm and DynamicArticle:
 * HandleUrlService: handles click events on the submission form by checking that the URL is valid. Sometimes we repeat ourselves elsewhere for simple URL checks, but alerts are made solely through this service to avoid duplication.
 * ConfigService: handles (1) communication between the Angular application and the Flask API by by making GET requests in the appropriate format to receive JSON, and (2) passing of data between UrlSubmissionForm and DynamicArticle. This is a shared singleton service; queries by UrlSubmissionForm update the service's internal state to store the JSON returned by the last Flask API request and DynamicArticle subscribes to the service to get the stored JSON. This JSON is used by DynamicArticle to build its HTML on the SPA.
 
