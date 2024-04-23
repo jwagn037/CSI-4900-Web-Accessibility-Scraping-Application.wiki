@@ -18,15 +18,48 @@ Angular was selected to support this project because it is a well-defined, well-
 Tailwind CSS is a "utility-first CSS framework" which provides a litany of predefined classes for defining element styling [1]. Whereas a CSS library such as bootstrap provides a component library which can be styled using vanilla CSS, Tailwind was selected because it is highly customizable without heavily modifying .css files. Customizability is a concern for this project in order to maximize accessibility for the greatest number of users.
 
 # Project architecture
+
+## Overview
+The totality of the Angular framework is out of scope of this documentation However, to effectively understand how WASA is implemented on the frontend, some base-level understanding of the Angular framework is important to have.
+
+_Components_ and _services_ are the molecules binding each and every Angular application together. Components are custom, reusable elements defined by the programmer, each made up of four files:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/a5aacda4-dccf-4330-98ca-cdf6cac2e640)
+
+Two of these files are important for the reader to understand. The first is the .html file, containing markup to represent the component in a user's browser. Angular components can be placed into the HTML markup of other components where the programmer would like to re-use them. Wherever we do this, the markup contained in that component's HTML file will be generated in-place of the shorthand used to tell Angular "put X component here!" For example, in the Landing component we specify to use the UrlSubmissionForm component in the following line of HTML markup:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/0751646b-9fa6-4b60-a08d-c1b587620002)
+
+When the project is rendered, this shorthand will be replaced the the 21 lines of HTML associated with the UrlSubmissionForm component:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/f2cb9f2a-5eb1-4271-948a-15640940ce46)
+
+Do not bother trying to read the text contained in the image above. The specific HTML of this component is not what matters here. The main point is that components: (1) allow the programmer to re-use their work and (2) provide the programmer with a convenient way to group related elements together when they are meant to form a cohesive, re-usable element on the page.
+
+The second import Component file to understand is the TypeScript file, defining behaviour for each component. One should think of components as nouns, meaning "things that take and respond to stimulus from the user." The component's TypeScript file defines how each component should act. Bearing on our "noun" analogy, this TypeScript files defines the "verbs" of the components, or how the components behave once they receive input.
+
+The final two files associated with a component specify custom css styling for each component. These are important for understanding how to use Angular to design your own project, but not to understand WASA. We specifically avoided defining custom component css since this inherently leads to inconsistent styling between components, which can lead to violation of various accessibility criteria explored in the next section (See: [E) Frontend: Accessibility Compliance](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/E\)-Frontend:-Accessibility-Compliance)).
+
 The Angular SPA consists of four components:
-* App: the root component responsible for routing between components.
+* App: a root component which is first loaded upon visiting the WUI. One commonly used strategy (also adopted by this project) is to use this component for routing between components and nothing else.
 * Landing: a simple landing page consisting of the components UrlSubmission and DynamicArticle.
 * UrlSubmissionForm: used for getting target URLs from the user and querying the Flask API for the resultant JSON described in [Backend: Flask Scraping API](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/Flask-Scraping-API).
 * DynamicArticle: for dynamically generating accessible articles from JSON retrieved by UrlSubmissionForm.
+
+The second entity to understand
 
 In addition, two service classes exist to facilitate different operations by UrlSubmissionForm and DynamicArticle:
 * HandleUrlService: handles click events on the submission form by checking that the URL is valid. Sometimes we repeat ourselves elsewhere for simple URL checks, but alerts are made solely through this service to avoid duplication.
 * ConfigService: handles (1) communication between the Angular application and the Flask API by by making GET requests in the appropriate format to receive JSON, and (2) passing of data between UrlSubmissionForm and DynamicArticle. This is a shared singleton service; queries by UrlSubmissionForm update the service's internal state to store the JSON returned by the last Flask API request and DynamicArticle subscribes to the service to get the stored JSON. This JSON is used by DynamicArticle to build its HTML on the SPA.
 
+## Components
+### App
+### Landing
+### UrlSubmissionForm
+### DynamicArticle
+
+## Services
+### HandleUrlService
+### ConfigService
 # Sources
 [1] https://tailwindcss.com/
