@@ -41,15 +41,29 @@ To begin making requests to the API, you will need to configure a PostgreSQL dat
 4. Set up a service user for the database with appropriate permissions. First, create a user with superuser permissions:
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/2b9f16b9-188e-4b84-82bf-16c12b2d4aa8)
 
-Then, grant the service user CTc permissions on the database:
+Grant the service user CTc permissions on the database:
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/316c77f7-cabf-4919-be75-3f955f99aba1)
 
-5. Go to ./backend/app.py and configure this section of code with your service user's login credentials (**Note:** this isn't a secure way to do this; it is the easiest way. You might prefer e.g. using an environment variable or a secrets file to store and pull your credentials so that your username and password don't end up on GitHub):
-![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/b8435469-8ad0-4559-a497-972abc1d6e75)
+5. Create a folder "credentials" at ./backend/credentials:
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/14d010aa-73f2-4237-8e6c-653e88e70000)
 
-Now you are ready to make a request. There are two options you can choose from:
-1. (**discouraged**) You could continue to configuring the frontend in the following section. Then, you can use the provided form to try to make a query. I suggest you **don't** do this, because if something goes wrong, it won't be clear what the problem is.
-2. (**recommended**) You could submit make a request through your browser, or using an API testing tool like Insomnia. The advantage of this approach is that you will know right away if something is wrong with your API configuration. Using the sample query `http://localhost:5000/url?data=https://www.cbc.ca/arts/q/r-l-stine-says-writing-from-your-heart-is-overrated-1.7083973` you should get a JSON response in-browser:
+Add your service user's login credentials. **Make sure that this folder is added to your .gitignore file, or it could be committed to GitHub, leaking your credentials.** The credentials file will look like this:
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/d610994b-1824-4e38-b38f-989755f8653f)
+
+An alternative way to store credentials is with environment variables. This still isn't really secure, but it does prevent you from uploading them to GitHub if your .gitignore does not exclude the credentials folder properly. If that is your preference, you will need to configure app.py to read your credentials from whichever environment variables you set. This is done here in app.py:
+
+![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/d9ab2a3a-cd94-4815-bbc9-e0cc42861884)
+
+6. Visit portal.azure.com and configure a "Computer vision" endpoint. This service is only available in some locations (you will need to determine which to use on your own because this is subject to change on Microsoft's terms of service.) Once you have configured the service, you will take the endpoint and one of the keys provided in the Azure portal and place them in the credentials folder using the following format:
+
+![Screenshot 2024-04-23 204212](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/945314d6-d3e6-4ea5-8250-4b19a866b67a)
+
+
+FYI: Azure provides you with two keys, but WASA only needs one. It does not matter which key. One reason Azure provides you with two keys is that you could theoretically use one as an active service key and another as a fallback key (e.g. if the service key needs to be regenerated.) WASA does not do this since breaching one key (e.g. through GitHub) would result in breaching both keys if they are stored in a file like this.
+
+You are ready to make a request to the WAPI to confirm it is functional. There are two options you can choose from to do this:
+1. (**discouraged**) Configure the frontend in the following section. Use the provided form to try to make a query. I suggest you **don't** do this, because if something goes wrong, it won't be clear if the problem is with the frontend or backend module.
+2. (**recommended**) You could submit make a request through your browser, or using an API testing tool like Insomnia, Postman, etc. The advantage of this approach is that it isolates the problem to the backend, if a problem exists. There is no question of whether the problem might be related to the frontend. For example, using the sample query `http://localhost:5000/url?data=https://www.cbc.ca/arts/q/r-l-stine-says-writing-from-your-heart-is-overrated-1.7083973` you should get a JSON response in your browser like this:
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/ce7d89ad-5cde-4fb8-8843-5e879b5cfe8f)
 
