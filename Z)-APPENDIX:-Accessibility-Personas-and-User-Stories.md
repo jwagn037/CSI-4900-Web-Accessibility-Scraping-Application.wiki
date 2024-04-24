@@ -1,6 +1,6 @@
 Requirements establish when technical goals for a project have been met, but a disadvantage to using requirements alone is that these can can leave gaps in describing how the application works from the perspective of our target users. 
 
-To illustrate how WASA should look, feel, and operate, we construct user personas from guidance in [1] using the data in the [Home -> Background](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki) section regarding Canadians with disabilities. With these personas, we can write strong user stories to shape our application.
+To illustrate how WASA should look, feel, and operate, we construct user personas from guidance in [1] using the data in [A) About](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/A\)-About) regarding Canadians with disabilities. With these personas, we can write strong user stories to shape our application.
 
 # Persona 1: Claudette
 
