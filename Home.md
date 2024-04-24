@@ -1,4 +1,12 @@
-Welcome to the WASA (Web Accessibility Scraping Application) wiki! You can use the links in the sidebar to navigate between sections, or you can jump to a relevant section using the list below.
+# CSI 4900: Web Accessibility Scraping Application
+
+Welcome to the WASA (Web Accessibility Scraping Application) wiki! You can use the links in the sidebar to navigate between sections, or you can jump to a relevant section using the list below. This is the final report for this CSI 4900 project.
+
+## Team Structure
+**Supervisor:** Dr. Stéphane Sotèg Somé
+
+**Team Members:** Jared Wagner
+
 
 # Navigation
 
