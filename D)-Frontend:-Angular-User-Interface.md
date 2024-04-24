@@ -20,21 +20,25 @@ Tailwind CSS is a "utility-first CSS framework" which provides a litany of prede
 # Project architecture
 
 ## Overview
-The totality of the Angular framework is out of scope of this documentation However, to effectively understand how WASA is implemented on the frontend, some base-level understanding of the Angular framework is important to have.
+The totality of the Angular framework is out of scope of this documentation. However, to effectively understand how WASA is implemented on the frontend, some base-level understanding of the Angular framework is necessary.
 
-_Components_ and _services_ are the molecules binding each and every Angular application together. Components are custom, reusable elements defined by the programmer, each made up of four files:
+_Components_ and _services_ are the molecules binding each and every Angular application together. Angular takes a highly modular approach to project organization, which promotes consistency across the project. Recall that this consistency was an advantage we considered when selecting Angular. However, consistency comes at a cost: if one does not understand the purpose and structure of components and services, then making changes to an existing Angular project is difficult.
+
+Components are custom, reusable elements defined by the programmer. In an Angular project, these elements are each made up of four files:
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/a5aacda4-dccf-4330-98ca-cdf6cac2e640)
 
-Two of these files are important for the reader to understand. The first is the .html file, containing markup to represent the component in a user's browser. Angular components can be placed into the HTML markup of other components where the programmer would like to re-use them. Wherever we do this, the markup contained in that component's HTML file will be generated in-place of the shorthand used to tell Angular "put X component here!" For example, in the Landing component we specify to use the UrlSubmissionForm component in the following line of HTML markup:
+Two of these files are essential for the reader's understanding of _this_ project. The first is a .html file, containing markup to represent the component in a user's browser. Angular components can be re-used in the HTML markup of another component wherever the programmer places some shorthand referring to the component. For example, in the Landing component we specify to use the UrlSubmissionForm component in the following line of HTML markup:
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/0751646b-9fa6-4b60-a08d-c1b587620002)
 
-When the project is rendered, this shorthand will be replaced the the 21 lines of HTML associated with the UrlSubmissionForm component:
+Wherever we use this shorthand, the markup contained in the referenced component's HTML file will be generated in-place of the shorthand. This is like telling Angular: "put X component here!"
+
+When the Landing component rendered, the shorthand showed above will be replaced the the 21 lines of HTML associated with the UrlSubmissionForm component:
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/f2cb9f2a-5eb1-4271-948a-15640940ce46)
 
-Do not bother trying to read the text contained in the image above. The specific HTML of this component is not what matters here. The main point is that components: (1) allow the programmer to re-use their work and (2) provide the programmer with a convenient way to group related elements together when they are meant to form a cohesive, re-usable element on the page.
+Do not bother trying to read the text contained in the image above. The specific HTML of this component is not what matters here. The main point is that components allow the programmer to re-use their work, in addition to providing the programmer with a convenient way to group related elements together when these element groups are meant to form a cohesive, re-usable element on the page. For example, we might construct a component for a navbar, calculator, or input form, since these elements are likely to be re-used across the application. This is just one example of how Angular enforces consistency across the application.
 
 The second important Component file to understand is the TypeScript file, which defines behaviour for each component. Components are nouns, meaning "things that take and respond to stimulus from the user." The component's TypeScript file defines how each component should act in the presence of this stimulus. Bearing on the "noun" analogy, this TypeScript files defines the "verbs" of the components, its actions and behaviour upon receiving input or data.
 
@@ -61,5 +65,16 @@ If each form component called the same service instead, then the work involved t
 The WUI uses two service classes exist to facilitate different operations by UrlSubmissionForm and DynamicArticle:
 * HandleUrlService: handles click events on the submission form by checking that the URL is valid. Alerts for invalid submissions are solely generated here to avoid duplication.
 * ConfigService: handles communication between the frontend and the Flask API. This includes making GET requests in the appropriate format and returning the returns JSON to components that need it, i.e. UrlSubmissionForm and DynamicArticle. This is a shared singleton service based on an observer pattern. Queries issued by UrlSubmissionForm update the service's internal state to store the JSON returned by the most recent Flask API request. DynamicArticle subscribes to the service to receive this stored JSON whenever it is updated. DynamicArticle uses this JSON to generate an article for the user to read.
+
+## Components
+### App
+### Landing
+### UrlSubmissionForm
+### DynamicArticle
+
+## Services
+### HandleUrlService
+### ConfigService
+# Sources
 
 [1] https://tailwindcss.com/
