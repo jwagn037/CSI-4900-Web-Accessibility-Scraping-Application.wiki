@@ -59,17 +59,7 @@ Using a real example, imagine if an application contained multiple form componen
 If each form component called the same service instead, then the work involved to fix a small bug is easy. The programmer simply updates the single service responsible for this logic and every component will use this updated logic.
 
 The WUI uses two service classes exist to facilitate different operations by UrlSubmissionForm and DynamicArticle:
-* HandleUrlService: handles click events on the submission form by checking that the URL is valid. Sometimes we repeat ourselves elsewhere for simple URL checks, but alerts are made solely through this service to avoid duplication.
-* ConfigService: handles (1) communication between the Angular application and the Flask API by by making GET requests in the appropriate format to receive JSON, and (2) passing of data between UrlSubmissionForm and DynamicArticle. This is a shared singleton service; queries by UrlSubmissionForm update the service's internal state to store the JSON returned by the last Flask API request and DynamicArticle subscribes to the service to get the stored JSON. This JSON is used by DynamicArticle to build its HTML on the SPA.
+* HandleUrlService: handles click events on the submission form by checking that the URL is valid. Alerts for invalid submissions are solely generated here to avoid duplication.
+* ConfigService: handles communication between the frontend and the Flask API. This includes making GET requests in the appropriate format and returning the returns JSON to components that need it, i.e. UrlSubmissionForm and DynamicArticle. This is a shared singleton service based on an observer pattern. Queries issued by UrlSubmissionForm update the service's internal state to store the JSON returned by the most recent Flask API request. DynamicArticle subscribes to the service to receive this stored JSON whenever it is updated. DynamicArticle uses this JSON to generate an article for the user to read.
 
-## Components
-### App
-### Landing
-### UrlSubmissionForm
-### DynamicArticle
-
-## Services
-### HandleUrlService
-### ConfigService
-# Sources
 [1] https://tailwindcss.com/
