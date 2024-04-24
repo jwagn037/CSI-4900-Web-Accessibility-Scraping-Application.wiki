@@ -23,6 +23,7 @@ The totality of the Angular framework is out of scope of this documentation. How
 
 _Components_ and _services_ are the molecules binding each and every Angular application together. Angular takes a highly modular approach to project organization, which promotes consistency across the project. Recall that this consistency was an advantage we considered when selecting Angular. However, consistency comes at a cost: if one does not understand the purpose and structure of components and services, then making changes to an existing Angular project is difficult.
 
+## Components
 Components are custom, reusable elements defined by the programmer. In an Angular project, these elements are each made up of four files:
 
 ![image](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/a5aacda4-dccf-4330-98ca-cdf6cac2e640)
@@ -48,6 +49,12 @@ The Angular SPA consists of four components:
 * Landing: a simple landing page consisting of the components UrlSubmission and DynamicArticle.
 * UrlSubmissionForm: used for getting target URLs from the user and querying the Flask API for the resultant JSON described in [Backend: Flask Scraping API](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/wiki/Flask-Scraping-API).
 * DynamicArticle: for dynamically generating accessible articles from JSON retrieved by UrlSubmissionForm.
+
+The App component is not visible to the user. The following diagram illustrates where each component appears on the page:
+
+![313502973-a6124331-e9ba-4e56-9f12-0ec76780442b](https://github.com/jwagn037/CSI-4900-Web-Accessibility-Scraping-Application/assets/123516567/839b0f82-e246-4cba-b60a-23340a0d33d1)
+
+## Services
 
 The second Angular entity to understand are services. Services are more abstract than components in the sense that they do not define "things on the page" as opposed to providing functions an application depends on to operate properly. Components access services to do work. To make a real-world analogy: if you were an Angular component, then your mechanic is an Angular service whom you call upon to take your broken car and provide you with a fixed car.
 
