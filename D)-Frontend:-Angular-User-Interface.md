@@ -19,7 +19,6 @@ Tailwind CSS is a "utility-first CSS framework" which provides a litany of prede
 
 # Project architecture
 
-## Overview
 The totality of the Angular framework is out of scope of this documentation. However, to effectively understand how WASA is implemented on the frontend, some base-level understanding of the Angular framework is necessary.
 
 _Components_ and _services_ are the molecules binding each and every Angular application together. Angular takes a highly modular approach to project organization, which promotes consistency across the project. Recall that this consistency was an advantage we considered when selecting Angular. However, consistency comes at a cost: if one does not understand the purpose and structure of components and services, then making changes to an existing Angular project is difficult.
@@ -65,16 +64,5 @@ If each form component called the same service instead, then the work involved t
 The WUI uses two service classes exist to facilitate different operations by UrlSubmissionForm and DynamicArticle:
 * HandleUrlService: handles click events on the submission form by checking that the URL is valid. Alerts for invalid submissions are solely generated here to avoid duplication.
 * ConfigService: handles communication between the frontend and the Flask API. This includes making GET requests in the appropriate format and returning the returns JSON to components that need it, i.e. UrlSubmissionForm and DynamicArticle. This is a shared singleton service based on an observer pattern. Queries issued by UrlSubmissionForm update the service's internal state to store the JSON returned by the most recent Flask API request. DynamicArticle subscribes to the service to receive this stored JSON whenever it is updated. DynamicArticle uses this JSON to generate an article for the user to read.
-
-## Components
-### App
-### Landing
-### UrlSubmissionForm
-### DynamicArticle
-
-## Services
-### HandleUrlService
-### ConfigService
-# Sources
 
 [1] https://tailwindcss.com/
